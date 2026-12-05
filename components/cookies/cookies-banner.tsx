@@ -55,7 +55,11 @@ export function CookiesBanner() {
   return (
     <div
       className={cn(
-        "fixed bottom-4 left-4 right-4 md:left-6 md:right-6 z-10",
+        "fixed left-4 right-4 md:left-6 md:right-6 z-10",
+        // Phones: full width, so it sits above Reem's 44px launcher (bottom-left,
+        // same safe-area offset) instead of under it. From sm it is a corner
+        // card on the right and clears the launcher.
+        "bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.5rem)] sm:bottom-4",
         "animate-in slide-in-from-bottom-5 duration-500",
         // Kept to a narrow corner card: the section titles are centred, and a
         // wider banner sat on top of them until the visitor chose.

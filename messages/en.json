@@ -12,7 +12,13 @@
       "poweredBy": "Powered by Google PageSpeed Insights",
       "lastUpdated": "Last updated",
       "liveLabel": "Live",
-      "analyzingPortfolio": "Scores for coldbydefault.com"
+      "analyzingPortfolio": "Scores for coldbydefault.com",
+      "categories": {
+        "performance": "Performance",
+        "accessibility": "Accessibility",
+        "best-practices": "Best Practices",
+        "seo": "SEO"
+      }
     }
   },
   "Hero": {
@@ -59,7 +65,10 @@
     "language": "Language",
     "languagePreviewHint": "Point at a language to preview the intro.",
     "toggleTheme": "Switch between light and dark mode",
-    "openMenu": "Open navigation menu"
+    "openMenu": "Open navigation menu",
+    "skipToContent": "Skip to main content",
+    "languageCurrent": "Current language: {language}. Click to change language",
+    "languageMenu": "Language selection menu"
   },
   "Contact": {
     "title": "Let's talk",
@@ -740,7 +749,18 @@
     "legal": "Legal",
     "poweredBy": "Powered by",
     "rights": "All rights reserved.",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "links": {
+      "work": "Work",
+      "about": "About",
+      "blog": "Blog",
+      "feedback": "Feedback",
+      "aboutSite": "About This Site",
+      "mcp": "MCP Playground",
+      "docs": "Documentation",
+      "impressum": "Impressum",
+      "privacy": "Privacy"
+    }
   },
   "Loading": {
     "root": {
@@ -755,5 +775,12 @@
       "title": "Loading content…",
       "description": "Preparing the page"
     }
+  },
+  "NotFound": {
+    "title": "Page Not Found",
+    "description": "Hey it's me Reem, I couldn't find the page you're looking for. Maybe the page is just taking a coffee break.",
+    "home": "Return Home",
+    "back": "Go Back",
+    "blogTitle": "Blog Not Found"
   }
 }

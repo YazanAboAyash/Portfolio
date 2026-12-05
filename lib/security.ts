@@ -55,6 +55,21 @@ export class RateLimiter {
     return recent.length >= this.maxRequests;
   }
 
+  /**
+   * Whole seconds until `identifier` may make another request, for a
+   * `Retry-After` header: when the oldest request in the window drops out.
+   * 0 when it is not limited.
+   */
+  retryAfterSeconds(identifier: string): number {
+    const now = Date.now();
+    const recent = (this.requests.get(identifier) ?? []).filter(
+      (time) => now - time < this.windowMs,
+    );
+    if (recent.length < this.maxRequests) return 0;
+    const oldest = Math.min(...recent);
+    return Math.max(1, Math.ceil((oldest + this.windowMs - now) / 1000));
+  }
+
   private cleanup(): void {
     const now = Date.now();
     for (const [identifier, requests] of this.requests.entries()) {

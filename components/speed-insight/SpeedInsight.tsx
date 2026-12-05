@@ -18,7 +18,10 @@ import { SiGoogle } from "react-icons/si";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { ThinkingOrb } from "thinking-orbs";
-import type { SpeedInsightScore } from "@/types/configs/speed-insight";
+import type {
+  SpeedInsightResult,
+  SpeedInsightScore,
+} from "@/types/configs/speed-insight";
 import { useSpeedInsight } from "./SpeedInsight.logic";
 import {
   LOADING_ORB,
@@ -117,8 +120,22 @@ function StrategyLoading({ label }: { label: string }) {
 
 export default function SpeedInsight({ className }: { className?: string }) {
   const t = useTranslations("Home.speedInsight");
-  const { desktop, mobile, loading, error, refetch, cooldownRemaining } =
-    useSpeedInsight();
+  const speed = useSpeedInsight();
+  const { loading, error, refetch, cooldownRemaining } = speed;
+
+  // Lighthouse titles arrive in English; a known category id gets our label.
+  const localize = (
+    result: SpeedInsightResult | null,
+  ): SpeedInsightResult | null =>
+    result && {
+      ...result,
+      categories: result.categories.map((cat) => {
+        const key = `categories.${cat.id}`;
+        return t.has(key) ? { ...cat, label: t(key) } : cat;
+      }),
+    };
+  const desktop = localize(speed.desktop);
+  const mobile = localize(speed.mobile);
 
   const tabTrigger =
     "cursor-pointer gap-1.5 rounded-none border-0 px-3 text-sm font-semibold shadow-none data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none dark:data-[state=active]:border-0 dark:data-[state=active]:bg-primary dark:data-[state=active]:text-primary-foreground";

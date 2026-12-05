@@ -16,7 +16,11 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { BLOG_LICENSE_TYPES, type Blog } from "@/types/hubs/blogs";
+import {
+  BLOG_CONSTANTS,
+  BLOG_LICENSE_TYPES,
+  type Blog,
+} from "@/types/hubs/blogs";
 import type { BlogFormData } from "@/types/main/admin";
 
 interface BlogFormDialogProps {
@@ -115,7 +119,19 @@ export function BlogFormDialog({
               value={formData.content}
               onChange={(e) => onFormChange("content", e.target.value)}
               placeholder="Blog content (Markdown supported)"
+              aria-describedby="blog-content-count"
             />
+            <p
+              id="blog-content-count"
+              className={`text-xs ${
+                formData.content.length < BLOG_CONSTANTS.MIN_CONTENT_LENGTH
+                  ? "text-red-600"
+                  : "text-muted-foreground"
+              }`}
+            >
+              {formData.content.length} characters (minimum{" "}
+              {BLOG_CONSTANTS.MIN_CONTENT_LENGTH})
+            </p>
           </div>
 
           <div>

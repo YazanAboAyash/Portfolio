@@ -8,9 +8,12 @@
 
 import Link from "next/link";
 import { Home } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
+  const t = useTranslations("NotFound");
+
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="text-center space-y-6 max-w-md mx-auto">
@@ -18,21 +21,19 @@ export default function NotFound() {
           <div className="flex items-center text-6xl font-bold justify-center">
             404
           </div>
-          <h2 className="text-2xl font-semibold">Page Not Found</h2>
-          <p className="text-muted-foreground">
-            Hey it&apos;s me Reem, I couldn&apos;t find the page you&apos;re looking for. Maybe the page is just taking a coffee break.
-          </p>
+          <h2 className="text-2xl font-semibold">{t("title")}</h2>
+          <p className="text-muted-foreground">{t("description")}</p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Button asChild>
             <Link href="/">
               <Home className="w-4 h-4 mr-2" />
-              Return Home
+              {t("home")}
             </Link>
           </Button>
           <Button variant="ghost" onClick={() => window.history.back()}>
-            Go Back
+            {t("back")}
           </Button>
         </div>
       </div>

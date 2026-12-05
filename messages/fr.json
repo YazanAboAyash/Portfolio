@@ -12,7 +12,13 @@
       "poweredBy": "Propulsé par Google PageSpeed Insights",
       "lastUpdated": "Dernière mise à jour",
       "liveLabel": "En direct",
-      "analyzingPortfolio": "Scores de coldbydefault.com"
+      "analyzingPortfolio": "Scores de coldbydefault.com",
+      "categories": {
+        "performance": "Performances",
+        "accessibility": "Accessibilité",
+        "best-practices": "Bonnes pratiques",
+        "seo": "SEO"
+      }
     }
   },
   "Hero": {
@@ -59,7 +65,10 @@
     "language": "Langue",
     "languagePreviewHint": "Pointez une langue pour y voir l'introduction.",
     "toggleTheme": "Basculer entre mode clair et sombre",
-    "openMenu": "Ouvrir le menu de navigation"
+    "openMenu": "Ouvrir le menu de navigation",
+    "skipToContent": "Aller au contenu principal",
+    "languageCurrent": "Langue actuelle : {language}. Cliquez pour changer de langue",
+    "languageMenu": "Menu de sélection de la langue"
   },
   "Contact": {
     "title": "Parlons-en",
@@ -740,7 +749,18 @@
     "legal": "Mentions légales",
     "poweredBy": "Propulsé par",
     "rights": "Tous droits réservés.",
-    "backToTop": "Retour en haut"
+    "backToTop": "Retour en haut",
+    "links": {
+      "work": "Travaux",
+      "about": "À propos",
+      "blog": "Blog",
+      "feedback": "Avis",
+      "aboutSite": "À propos de ce site",
+      "mcp": "Bac à sable MCP",
+      "docs": "Documentation",
+      "impressum": "Mentions légales",
+      "privacy": "Confidentialité"
+    }
   },
   "Loading": {
     "root": {
@@ -755,5 +775,12 @@
       "title": "Chargement du contenu…",
       "description": "Préparation de la page"
     }
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "description": "Bonjour, c'est Reem. Je n'ai pas trouvé la page que vous cherchez. Elle fait peut-être une pause café.",
+    "home": "Retour à l'accueil",
+    "back": "Retour",
+    "blogTitle": "Article introuvable"
   }
 }

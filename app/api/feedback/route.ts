@@ -63,10 +63,14 @@ const burstLimiter = new RateLimiter(
   FEEDBACK_BURST_MAX,
 );
 
-function errorResponse(code: FeedbackErrorCode, status: number): NextResponse {
+function errorResponse(
+  code: FeedbackErrorCode,
+  status: number,
+  headers: Record<string, string> = {},
+): NextResponse {
   return new NextResponse(code, {
     status,
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: { "Content-Type": "text/plain; charset=utf-8", ...headers },
   });
 }
 
@@ -146,7 +150,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   const clientIP = getClientIP(request);
   if (!burstLimiter.isAllowed(clientIP)) {
-    return errorResponse("RATE_LIMIT_EXCEEDED", 429);
+    return errorResponse("RATE_LIMIT_EXCEEDED", 429, {
+      "Retry-After": String(burstLimiter.retryAfterSeconds(clientIP)),
+    });
   }
 
   // The media type itself, not a substring: `text/plain; x=application/json`

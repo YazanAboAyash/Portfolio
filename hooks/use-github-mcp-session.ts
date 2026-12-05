@@ -7,7 +7,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import type { FetchLike } from "@modelcontextprotocol/client";
+import type { Client, FetchLike } from "@modelcontextprotocol/client";
 import { mcpConfig } from "@/data/configs/mcp";
 import { getPortfolioVersion } from "@/lib/utils";
 import type { GitHubFetchMeta } from "@/types/configs/github";
@@ -89,18 +89,22 @@ export function useGitHubMcpSession() {
       return response;
     };
 
-    const { Client, StreamableHTTPClientTransport } =
-      await import("@modelcontextprotocol/client");
-    const client = new Client(
-      { name: mcpConfig.clientName, version: getPortfolioVersion() },
-      { versionNegotiation: { mode: "auto" } },
-    );
-    const transport = new StreamableHTTPClientTransport(
-      new URL(mcpConfig.endpointPath, window.location.origin),
-      { fetch: loggingFetch },
-    );
+    // Inside the try: a failed chunk load must end the run, or `running` stays
+    // set and the button never works again until a reload.
+    let client: Client | null = null;
 
     try {
+      const { Client, StreamableHTTPClientTransport } =
+        await import("@modelcontextprotocol/client");
+      client = new Client(
+        { name: mcpConfig.clientName, version: getPortfolioVersion() },
+        { versionNegotiation: { mode: "auto" } },
+      );
+      const transport = new StreamableHTTPClientTransport(
+        new URL(mcpConfig.endpointPath, window.location.origin),
+        { fetch: loggingFetch },
+      );
+
       await client.connect(transport);
       const server = client.getServerVersion();
       append({
@@ -142,7 +146,7 @@ export function useGitHubMcpSession() {
       append({ kind: "failed" });
       setStatus("error");
     } finally {
-      await client.close().catch(() => undefined);
+      await client?.close().catch(() => undefined);
       running.current = false;
     }
   }, []);
@@ -170,17 +174,21 @@ export function useMcpToolCall() {
     setState((prev) => ({ ...prev, status: "running", toolName }));
     const started = performance.now();
 
-    const { Client, StreamableHTTPClientTransport } =
-      await import("@modelcontextprotocol/client");
-    const client = new Client(
-      { name: mcpConfig.clientName, version: getPortfolioVersion() },
-      { versionNegotiation: { mode: "auto" } },
-    );
-    const transport = new StreamableHTTPClientTransport(
-      new URL(mcpConfig.endpointPath, window.location.origin),
-    );
+    // Inside the try, so a failed chunk load shows an error instead of leaving
+    // the console on "calling …" forever.
+    let client: Client | null = null;
 
     try {
+      const { Client, StreamableHTTPClientTransport } =
+        await import("@modelcontextprotocol/client");
+      client = new Client(
+        { name: mcpConfig.clientName, version: getPortfolioVersion() },
+        { versionNegotiation: { mode: "auto" } },
+      );
+      const transport = new StreamableHTTPClientTransport(
+        new URL(mcpConfig.endpointPath, window.location.origin),
+      );
+
       await client.connect(transport);
       const result = await client.callTool({ name: toolName, arguments: {} });
       if (id !== latest.current) return;
@@ -215,7 +223,7 @@ export function useMcpToolCall() {
         result: null,
       });
     } finally {
-      await client.close().catch(() => undefined);
+      await client?.close().catch(() => undefined);
     }
   }, []);
 

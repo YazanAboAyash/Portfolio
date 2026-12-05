@@ -19,6 +19,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import VersionDisplay from "@/components/VersionDisplay";
 import type { LinkItem } from "@/data/main/footerLinks";
+import type { FooterLink } from "@/types/main/footer";
 
 const COLUMN_LINK =
   "inline-block py-1 text-base text-foreground underline decoration-transparent underline-offset-4 transition-colors hover:decoration-foreground";
@@ -52,6 +53,11 @@ export default async function Footer() {
   const tHero = await getTranslations("Hero");
   const currentYear = new Date().getFullYear();
   const github = socialLinks.find((link) => link.label === "GitHub");
+  const localize = (links: FooterLink[]): LinkItem[] =>
+    links.map(({ labelKey, ...link }) => ({
+      ...link,
+      label: t(`links.${labelKey}`),
+    }));
 
   return (
     <footer className="w-full bg-surface">
@@ -121,12 +127,15 @@ export default async function Footer() {
             <FooterColumn
               key={columnIndex}
               title={t("navigation")}
-              links={columnLinks}
+              links={localize(columnLinks)}
             />
           ))}
-          <FooterColumn title={t("developers")} links={developerLinks} />
+          <FooterColumn
+            title={t("developers")}
+            links={localize(developerLinks)}
+          />
           <FooterColumn title={t("elsewhere")} links={elsewhereLinks} />
-          <FooterColumn title={t("legal")} links={legalLinks} />
+          <FooterColumn title={t("legal")} links={localize(legalLinks)} />
         </nav>
 
         {/* Powered by, version, copyright */}

@@ -56,6 +56,7 @@ function parseResult(
   const categories: SpeedInsightScore[] = Object.values(cats).map((cat) => {
     const pct = Math.round((cat.score ?? 0) * 100);
     return {
+      id: cat.id,
       label: cat.title,
       score: pct,
       color: getScoreColor(pct),

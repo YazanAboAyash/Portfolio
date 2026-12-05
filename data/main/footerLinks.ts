@@ -5,6 +5,7 @@
  */
 
 import { feedbackSectionHref } from "@/data/configs/feedback";
+import type { FooterLink } from "@/types/main/footer";
 
 export interface LinkItem {
   href: string;
@@ -15,26 +16,26 @@ export interface LinkItem {
   variant?: "text" | "social" | "credit";
 }
 
-export const legalLinks: LinkItem[] = [
-  { href: "/impressum", label: "Impressum" },
-  { href: "/privacy", label: "Privacy" },
+export const legalLinks: FooterLink[] = [
+  { href: "/impressum", labelKey: "impressum" },
+  { href: "/privacy", labelKey: "privacy" },
 ];
 
-export const footerNavLinks: LinkItem[][] = [
+export const footerNavLinks: FooterLink[][] = [
   [
-    { href: "/projects", label: "Work" },
-    { href: "/about", label: "About" },
-    { href: "/blog", label: "Blog" },
-    { href: feedbackSectionHref, label: "Feedback" },
+    { href: "/projects", labelKey: "work" },
+    { href: "/about", labelKey: "about" },
+    { href: "/blog", labelKey: "blog" },
+    { href: feedbackSectionHref, labelKey: "feedback" },
   ],
 ];
 
-export const developerLinks: LinkItem[] = [
-  { href: "/about-portfolio", label: "About This Site" },
-  { href: "/mcp", label: "MCP Playground" },
+export const developerLinks: FooterLink[] = [
+  { href: "/about-portfolio", labelKey: "aboutSite" },
+  { href: "/mcp", labelKey: "mcp" },
   {
     href: "https://docs.coldbydefault.com/",
-    label: "Documentation",
+    labelKey: "docs",
     isExternal: true,
   },
 ];

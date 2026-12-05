@@ -12,7 +12,13 @@
       "poweredBy": "Drivs av Google PageSpeed Insights",
       "lastUpdated": "Senast uppdaterad",
       "liveLabel": "Live",
-      "analyzingPortfolio": "Resultat för coldbydefault.com"
+      "analyzingPortfolio": "Resultat för coldbydefault.com",
+      "categories": {
+        "performance": "Prestanda",
+        "accessibility": "Tillgänglighet",
+        "best-practices": "Bästa praxis",
+        "seo": "SEO"
+      }
     }
   },
   "Hero": {
@@ -59,7 +65,10 @@
     "language": "Språk",
     "languagePreviewHint": "Peka på ett språk för att se introduktionen på det.",
     "toggleTheme": "Växla mellan ljust och mörkt läge",
-    "openMenu": "Öppna navigeringsmenyn"
+    "openMenu": "Öppna navigeringsmenyn",
+    "skipToContent": "Hoppa till huvudinnehållet",
+    "languageCurrent": "Nuvarande språk: {language}. Klicka för att byta språk",
+    "languageMenu": "Språkval"
   },
   "Contact": {
     "title": "Hör av dig",
@@ -740,7 +749,18 @@
     "legal": "Juridiskt",
     "poweredBy": "Drivs av",
     "rights": "Alla rättigheter förbehållna.",
-    "backToTop": "Till toppen"
+    "backToTop": "Till toppen",
+    "links": {
+      "work": "Arbeten",
+      "about": "Om mig",
+      "blog": "Blogg",
+      "feedback": "Feedback",
+      "aboutSite": "Om den här sajten",
+      "mcp": "MCP-lekplats",
+      "docs": "Dokumentation",
+      "impressum": "Juridisk information",
+      "privacy": "Integritet"
+    }
   },
   "Loading": {
     "root": {
@@ -755,5 +775,12 @@
       "title": "Laddar innehåll…",
       "description": "Förbereder sidan"
     }
+  },
+  "NotFound": {
+    "title": "Sidan hittades inte",
+    "description": "Hej, det är Reem. Jag hittade inte sidan du letar efter. Den kanske tar en kafferast.",
+    "home": "Till startsidan",
+    "back": "Tillbaka",
+    "blogTitle": "Inlägget hittades inte"
   }
 }

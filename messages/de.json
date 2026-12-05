@@ -12,7 +12,13 @@
       "poweredBy": "Bereitgestellt von Google PageSpeed Insights",
       "lastUpdated": "Zuletzt aktualisiert",
       "liveLabel": "Live",
-      "analyzingPortfolio": "Ergebnisse für coldbydefault.com"
+      "analyzingPortfolio": "Ergebnisse für coldbydefault.com",
+      "categories": {
+        "performance": "Leistung",
+        "accessibility": "Barrierefreiheit",
+        "best-practices": "Best Practices",
+        "seo": "SEO"
+      }
     }
   },
   "Hero": {
@@ -59,7 +65,10 @@
     "language": "Sprache",
     "languagePreviewHint": "Zeig auf eine Sprache, um die Einleitung darin zu sehen.",
     "toggleTheme": "Zwischen hellem und dunklem Modus wechseln",
-    "openMenu": "Navigationsmenü öffnen"
+    "openMenu": "Navigationsmenü öffnen",
+    "skipToContent": "Zum Hauptinhalt springen",
+    "languageCurrent": "Aktuelle Sprache: {language}. Klicken, um die Sprache zu ändern",
+    "languageMenu": "Sprachauswahl"
   },
   "Contact": {
     "title": "Kontakt aufnehmen",
@@ -740,7 +749,18 @@
     "legal": "Rechtliches",
     "poweredBy": "Betrieben mit",
     "rights": "Alle Rechte vorbehalten.",
-    "backToTop": "Nach oben"
+    "backToTop": "Nach oben",
+    "links": {
+      "work": "Arbeiten",
+      "about": "Über mich",
+      "blog": "Blog",
+      "feedback": "Feedback",
+      "aboutSite": "Über diese Seite",
+      "mcp": "MCP-Playground",
+      "docs": "Dokumentation",
+      "impressum": "Impressum",
+      "privacy": "Datenschutz"
+    }
   },
   "Loading": {
     "root": {
@@ -755,5 +775,12 @@
       "title": "Inhalte werden geladen…",
       "description": "Die Seite wird vorbereitet"
     }
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Hallo, hier ist Reem. Die Seite, die Sie suchen, konnte ich nicht finden. Vielleicht macht sie gerade Kaffeepause.",
+    "home": "Zur Startseite",
+    "back": "Zurück",
+    "blogTitle": "Beitrag nicht gefunden"
   }
 }

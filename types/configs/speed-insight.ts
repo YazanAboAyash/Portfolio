@@ -16,6 +16,8 @@ export interface SpeedInsightCategory {
 
 /** Parsed result for a single category */
 export interface SpeedInsightScore {
+  /** Lighthouse category id (e.g., "best-practices"); absent in older cached responses */
+  id?: string;
   /** Category name (e.g., "Performance") */
   label: string;
   /** Score as percentage (0–100) */
