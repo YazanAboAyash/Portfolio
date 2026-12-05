@@ -172,7 +172,7 @@ components/[Feature]/
 | `codeql.yml`            | push / PR / schedule | CodeQL security analysis                                                      |
 | `dependency-review.yml` | PR                   | Dependency vulnerability check                                                |
 
-The bump workflow commits with `[skip ci]` to prevent loops. The patch counts up to 10, then rolls into the next minor (7.0.10 → 7.1.0); for a major release, set the version in `package.json` in the PR. Releases are published by `.github/scripts/create-release.sh` (preview with `DRY_RUN=1 bash .github/scripts/create-release.sh <tag>`).
+The bump workflow commits with `[skip ci]` to prevent loops, and always commits (even with nothing staged), because `vercel.json`'s `ignoreCommand` deploys production only from that bump commit: the site shows the `package.json` version baked in at build time, so the merge commit's build would be one version behind. The patch counts up to 10, then rolls into the next minor (7.0.10 → 7.1.0); for a major release, set the version in `package.json` in the PR. Releases are published by `.github/scripts/create-release.sh` (preview with `DRY_RUN=1 bash .github/scripts/create-release.sh <tag>`).
 
 Playwright is **not** wired into CI — `npm run test:e2e` runs locally only. The Lighthouse CI
 workflow was retired in v6.0.10; performance is tracked via Vercel Speed Insights instead.
