@@ -127,17 +127,16 @@ const LanguageSwitcher = ({ className = "" }: LanguageSwitcherProps) => {
         <button
           type="button"
           className={`inline-flex h-10 min-w-10 cursor-pointer items-center justify-center gap-1.5 px-3 text-[0.9375rem] font-semibold transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${className}`}
-          aria-label={`Current language: ${getCurrentName()}. Click to change language`}
+          aria-label={t("languageCurrent", { language: getCurrentName() })}
         >
           <Languages className="h-4 w-4" aria-hidden="true" />
           <span aria-hidden="true">{currentLocale.toUpperCase()}</span>
-          <span className="sr-only">Change language</span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
         sideOffset={6}
-        aria-label="Language selection menu"
+        aria-label={t("languageMenu")}
         className="min-w-56 rounded-none border-0 p-1.5 shadow-[0_12px_40px_oklch(0_0_0/0.18),0_0_0_1px_var(--surface-2)]"
         onPointerLeave={() => setLocalePreview(null)}
       >

@@ -6,7 +6,7 @@
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { BlogView } from "@/components/blog";
 import { generateBlogSEO } from "@/lib/configs/seo";
 import { getBlogBySlug } from "@/lib/hubs/blogs";
@@ -49,8 +49,9 @@ export async function generateMetadata({
     const blog = await getBlogBySlug(slug);
 
     if (!blog) {
+      const t = await getTranslations("NotFound");
       return {
-        title: "Blog Not Found",
+        title: t("blogTitle"),
       };
     }
 

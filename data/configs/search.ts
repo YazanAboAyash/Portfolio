@@ -35,6 +35,8 @@ export const HOME_SECTION_IDS = [
   "github",
   "cert",
   "speed-insight",
+  "contact",
+  "feedback",
 ] as const;
 
 /** Queries shorter than this don't hit the blog API. */

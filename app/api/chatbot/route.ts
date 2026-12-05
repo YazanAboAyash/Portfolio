@@ -453,6 +453,9 @@ async function logChatToDB(
   clientIP: string,
   userMessage: ReemUIMessage,
   assistantMessage: ReemUIMessage,
+  // Server clock, both of them: the stamps in the messages' metadata are on the
+  // browser's clock and can be anything a client chooses to send.
+  times: { questionAt: number; replyAt: number },
   context: ChatBotRequestContext | undefined,
   consentGiven: boolean,
 ): Promise<void> {
@@ -515,7 +518,7 @@ async function logChatToDB(
           sessionId,
           role: "user",
           content: extractText(userMessage),
-          timestamp: new Date(userMessage.metadata?.createdAt ?? Date.now()),
+          timestamp: new Date(times.questionAt),
           status: "sent",
           pageContext: context?.page || null,
           errorDetails: null,
@@ -525,9 +528,7 @@ async function logChatToDB(
           sessionId,
           role: "assistant",
           content: extractText(assistantMessage),
-          timestamp: new Date(
-            assistantMessage.metadata?.createdAt ?? Date.now(),
-          ),
+          timestamp: new Date(times.replyAt),
           status: "sent",
           pageContext: context?.page || null,
           errorDetails: null,
@@ -550,6 +551,10 @@ async function logChatToDB(
 
 // API Routes
 export async function POST(request: NextRequest): Promise<Response> {
+  // Server clock at arrival. The logged question time comes from here, not from
+  // the browser's stamp, so both logged turns share one clock.
+  const receivedAt = Date.now();
+
   // Check if chatbot is enabled
   if (!CHATBOT_ENABLED || !OPENAI_CHAT_MODEL) {
     return errorResponse("SERVICE_UNAVAILABLE", 503);
@@ -760,11 +765,28 @@ export async function POST(request: NextRequest): Promise<Response> {
     providerOptions: { openai: { store: false } },
   });
 
+  // The transcript shows the question at the browser's clock, so the reply is
+  // stamped on that clock too: the question's time plus how long the server
+  // took to start answering. A server-clock stamp could read earlier than the
+  // question whenever the visitor's clock runs ahead. Without a usable browser
+  // stamp, the server clock is all there is.
+  const questionAt = lastMessage.metadata?.createdAt;
+  const hasQuestionStamp =
+    typeof questionAt === "number" && Number.isFinite(questionAt);
+  let replyStartedAt = receivedAt;
+
   return result.toUIMessageStreamResponse<ReemUIMessage>({
     originalMessages: conversation,
     generateMessageId,
-    messageMetadata: ({ part }) =>
-      part.type === "start" ? { createdAt: Date.now() } : undefined,
+    messageMetadata: ({ part }) => {
+      if (part.type !== "start") return undefined;
+      replyStartedAt = Date.now();
+      return {
+        createdAt: hasQuestionStamp
+          ? questionAt + (replyStartedAt - receivedAt)
+          : replyStartedAt,
+      };
+    },
     onFinish: ({ responseMessage, isAborted }) => {
       // `isAborted` alone is not enough. It only turns true when the SDK's abort
       // chunk travels the whole pipeline, and a client disconnect does not do
@@ -791,6 +813,7 @@ export async function POST(request: NextRequest): Promise<Response> {
           clientIP,
           sanitizedLastMessage,
           responseMessage,
+          { questionAt: receivedAt, replyAt: replyStartedAt },
           context,
           consentGiven ?? false,
         ),

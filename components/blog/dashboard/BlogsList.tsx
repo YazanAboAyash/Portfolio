@@ -110,6 +110,8 @@ export function BlogsList({
                       size="sm"
                       onClick={() => onEdit(blog)}
                       disabled={loading}
+                      aria-label="Edit post"
+                      title="Edit post"
                     >
                       <Edit className="h-4 w-4" />
                     </Button>
@@ -124,6 +126,8 @@ export function BlogsList({
                         )
                       }
                       disabled={loading}
+                      aria-label={blog.isPublished ? "Unpublish post" : "Publish post"}
+                      title={blog.isPublished ? "Unpublish post" : "Publish post"}
                     >
                       {blog.isPublished ? (
                         <EyeOff className="h-4 w-4" />
@@ -142,6 +146,8 @@ export function BlogsList({
                         )
                       }
                       disabled={loading}
+                      aria-label={blog.isFeatured ? "Unfeature post" : "Feature post"}
+                      title={blog.isFeatured ? "Unfeature post" : "Feature post"}
                     >
                       {blog.isFeatured ? (
                         <StarOff className="h-4 w-4" />
@@ -155,6 +161,8 @@ export function BlogsList({
                       size="sm"
                       onClick={() => onDelete(blog.id)}
                       disabled={loading}
+                      aria-label="Delete post"
+                      title="Delete post"
                     >
                       <Trash2 className="h-4 w-4 text-red-500" />
                     </Button>

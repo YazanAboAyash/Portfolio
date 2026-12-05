@@ -29,7 +29,7 @@ import {
   generateStructuredData,
 } from "@/lib/configs/seo";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import { Urbanist } from "next/font/google";
 import Link from "next/link";
@@ -75,6 +75,7 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const messages = await getMessages();
   const locale = await getLocale();
+  const tNav = await getTranslations("Navigation");
   // Set per request by proxy.ts; the CSP blocks next-themes' script without it
   const nonce = (await headers()).get("x-nonce") ?? "";
   const seoConfig = locale === "de" ? seoConfigDE : seoConfigEN;
@@ -150,7 +151,7 @@ export default async function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-9999 focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
-          Skip to main content
+          {tNav("skipToContent")}
         </Link>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider

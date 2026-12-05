@@ -13,7 +13,11 @@ import type {
   ApiErrorResponse,
   BlogFormData,
 } from "@/types/main/admin";
-import type { Blog, BlogListResponse } from "@/types/hubs/blogs";
+import {
+  BLOG_CONSTANTS,
+  type Blog,
+  type BlogListResponse,
+} from "@/types/hubs/blogs";
 
 const initialFormData: BlogFormData = {
   title: "",
@@ -233,27 +237,33 @@ export function useBlogAdmin() {
     }));
   };
 
+  // The limits BlogValidationService enforces after the API's zod schema, so
+  // the form catches what the server would refuse.
   const validateForm = useCallback((): string[] => {
     const errors: string[] = [];
+    const { MAX_TITLE_LENGTH, MIN_CONTENT_LENGTH, MAX_EXCERPT_LENGTH } =
+      BLOG_CONSTANTS;
 
     if (!formData.title.trim()) {
       errors.push("Title is required");
     } else if (formData.title.length < 3) {
       errors.push("Title must be at least 3 characters long");
-    } else if (formData.title.length > 200) {
-      errors.push("Title must be less than 200 characters");
+    } else if (formData.title.length > MAX_TITLE_LENGTH) {
+      errors.push(`Title must be at most ${MAX_TITLE_LENGTH} characters`);
     }
 
     if (!formData.content.trim()) {
       errors.push("Content is required");
-    } else if (formData.content.length < 10) {
-      errors.push("Content must be at least 10 characters long");
+    } else if (formData.content.length < MIN_CONTENT_LENGTH) {
+      errors.push(
+        `Content must be at least ${MIN_CONTENT_LENGTH} characters long`,
+      );
     } else if (formData.content.length > 50000) {
       errors.push("Content must be less than 50,000 characters");
     }
 
-    if (formData.excerpt && formData.excerpt.length > 500) {
-      errors.push("Excerpt must be less than 500 characters");
+    if (formData.excerpt && formData.excerpt.length > MAX_EXCERPT_LENGTH) {
+      errors.push(`Excerpt must be at most ${MAX_EXCERPT_LENGTH} characters`);
     }
 
     if (formData.metaTitle && formData.metaTitle.length > 60) {
