@@ -257,16 +257,12 @@
       "compliance": "RR. HH. y cumplimiento"
     },
     "descriptions": {
-      "berichHub": "Plataforma de aprendizaje digital full-stack con autenticación de usuarios, páginas de perfil y funcionalidades de blog. Integración de IA para aprendizaje personalizado. Completamente gratuita y de código abierto. Soporta 4 idiomas: inglés, alemán, español y sueco.",
-      "llmAgent": "Chatbot de IA local basado en ollama, personalizable para usar cualquier modelo LLM y cualquier modelo de embeddings, con 2 opciones de base de datos vectorial: Postgres local o DataStax Astra. Puede leer páginas web y responder preguntas basadas en el contenido. Próximamente habrá más... Código abierto.",
-      "subsApi": "API para gestionar suscripciones de usuarios, incluyendo funciones de facturación, emisión de facturas y procesamiento de pagos. Construida con Next.js e integrada con Stripe para pagos seguros.",
       "voiceToNotion": "Transforma notas de voz y grabaciones de reuniones en páginas estructuradas de Notion con transcripciones, resúmenes y elementos de acción. Automatiza el trabajo administrativo post-reunión en menos de 30 segundos.",
       "nextJsSeoOptimization": "Un asistente SEO ligero y sin dependencias de runtime para el App Router de Next.js. Convierte props simples en un objeto Metadata completo — OpenGraph, Twitter Cards, URLs canónicas, alternativas hreflang y datos estructurados JSON-LD. Publicado en npm como @coldbydefault/next-seo-lite.",
       "customizableBetterAuth": "Una solución de autenticación lista para usar y totalmente personalizable construida con Better Auth y Next.js. Soporta múltiples proveedores de autenticación y se integra fácilmente en cualquier proyecto.",
       "jsStudyAgentPlugin": "Un plugin socrático para aprender JavaScript con GitHub Copilot CLI y Claude Code. Cinco agentes especializados, skills de carga automática y una hoja de ruta de 8 etapas te guían hacia las respuestas con pistas y preguntas en lugar de darte la solución."
     },
     "summaries": {
-      "berichHub": "Plataforma de aprendizaje gratuita en cuatro idiomas.",
       "voiceToNotion": "Reuniones convertidas en páginas de Notion en 30 segundos.",
       "nextJsSeoOptimization": "Ayudante SEO sin dependencias para Next.js, en npm.",
       "customizableBetterAuth": "Autenticación Better Auth lista para Next.js.",
@@ -283,11 +279,7 @@
     "featuredProject": "Proyecto destacado",
     "availableToBuy": "Disponible para compra",
     "licenses": {
-      "copyright": "Todos los derechos reservados",
-      "openSource": "Licencia MIT modificada",
-      "fullyOpen": "Completamente de código abierto",
       "mit": "Licencia MIT",
-      "agpl": "Licencia AGPL-3.0",
       "commercial": "Licencia comercial"
     }
   },

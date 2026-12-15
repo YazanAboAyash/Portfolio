@@ -36,7 +36,6 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "app/berichHub/page.tsx",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules", "temp-not-in-use"]

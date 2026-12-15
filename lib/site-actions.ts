@@ -15,8 +15,9 @@ import type { Project } from "@/data/hubs/projectsData";
 import type { SiteAction } from "@/types/configs/site-actions";
 
 /**
- * DOM id of a project's card on /projects. Products and projects share an id
- * space (LogiX and beRich.Hub are both 2), hence the kind in the id.
+ * DOM id of a project's card on /projects. Products and projects number their
+ * ids separately, so the same id can appear in both; the kind in the id keeps
+ * the two apart.
  */
 export function projectAnchorId(project: Pick<Project, "id" | "commercial">) {
   return `work-${project.commercial ? "product" : "project"}-${project.id}`;

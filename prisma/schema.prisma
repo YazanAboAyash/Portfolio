@@ -193,7 +193,7 @@ model Feedback {
 model KnowledgeChunk {
   id          String   @id @default(cuid())
   sourceType  String   // blog | data | note (KnowledgeSourceType in types/configs/rag.ts)
-  sourceId    String   // Blog id, or a stable key such as "project:berichHub"
+  sourceId    String   // Blog id, or a stable key for data and note sources
   blogId      String?
   title       String
   url         String?
