@@ -1,25 +1,6 @@
 {
   "Home": {
-    "companiesContributing": "Working with",
-    "speedInsight": {
-      "title": "Live PageSpeed Insights",
-      "subtitle": "Real-time Google Lighthouse scores for this website",
-      "desktop": "Desktop",
-      "mobile": "Mobile",
-      "loading": "Analyzing website performance...",
-      "error": "Unable to load PageSpeed data",
-      "retry": "Retry",
-      "poweredBy": "Powered by Google PageSpeed Insights",
-      "lastUpdated": "Last updated",
-      "liveLabel": "Live",
-      "analyzingPortfolio": "Scores for coldbydefault.com",
-      "categories": {
-        "performance": "Performance",
-        "accessibility": "Accessibility",
-        "best-practices": "Best Practices",
-        "seo": "SEO"
-      }
-    }
+    "companiesContributing": "Working with"
   },
   "Hero": {
     "fullStackDeveloper": "Full-Stack Developer & AI Engineer",
@@ -523,7 +504,7 @@
       "aiAct": {
         "label": "EU AI Act",
         "title": "Trained on the EU AI Act",
-        "description": "When a project includes AI, we look early at which obligations may apply — for example, telling people when they're talking to an AI — so they're part of the design, not a patch after launch."
+        "description": "When a project includes AI, I look early at which obligations may apply — for example, telling people when they're talking to an AI — so they're part of the design, not a patch after launch."
       },
       "note": "I'm a developer, not a lawyer. I build with these rules in mind; the legal assessment stays with you or your advisor."
     },
@@ -698,7 +679,6 @@
     "scrollTo": "Scroll to section {section}",
     "sections": {
       "home": "Home",
-      "speed-insight": "Performance",
       "collaboration": "Collaboration",
       "projects": "Projects",
       "products": "Products",

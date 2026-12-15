@@ -41,7 +41,7 @@ export function contentSecurityPolicy(nonce?: string): string {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://avatars.githubusercontent.com https://github.com",
     "font-src 'self' data:",
-    "connect-src 'self' https://api.github.com https://www.googleapis.com https://generativelanguage.googleapis.com https://vercel.live https://vitals.vercel-analytics.com",
+    "connect-src 'self' https://api.github.com https://generativelanguage.googleapis.com https://vercel.live https://vitals.vercel-analytics.com",
     "frame-src 'none'",
     "object-src 'none'",
     "base-uri 'self'",

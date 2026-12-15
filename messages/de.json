@@ -1,25 +1,6 @@
 {
   "Home": {
-    "companiesContributing": "Zusammenarbeit mit",
-    "speedInsight": {
-      "title": "Live PageSpeed-Ergebnisse",
-      "subtitle": "Echtzeit Google Lighthouse-Bewertungen für diese Website",
-      "desktop": "Desktop",
-      "mobile": "Mobil",
-      "loading": "Website-Leistung wird analysiert...",
-      "error": "PageSpeed-Daten konnten nicht geladen werden",
-      "retry": "Erneut versuchen",
-      "poweredBy": "Bereitgestellt von Google PageSpeed Insights",
-      "lastUpdated": "Zuletzt aktualisiert",
-      "liveLabel": "Live",
-      "analyzingPortfolio": "Ergebnisse für coldbydefault.com",
-      "categories": {
-        "performance": "Leistung",
-        "accessibility": "Barrierefreiheit",
-        "best-practices": "Best Practices",
-        "seo": "SEO"
-      }
-    }
+    "companiesContributing": "Zusammenarbeit mit"
   },
   "Hero": {
     "fullStackDeveloper": "Full-Stack-Entwickler & AI Engineer",
@@ -523,7 +504,7 @@
       "aiAct": {
         "label": "EU AI Act",
         "title": "Geschult zum EU AI Act",
-        "description": "Wenn ein Projekt KI enthält, klären wir früh, welche Pflichten greifen könnten — zum Beispiel, Menschen darauf hinzuweisen, dass sie mit einer KI sprechen — damit sie Teil des Designs sind und kein Nachtrag nach dem Launch."
+        "description": "Wenn ein Projekt KI enthält, kläre ich früh, welche Pflichten greifen könnten — zum Beispiel, Menschen darauf hinzuweisen, dass sie mit einer KI sprechen — damit sie Teil des Designs sind und kein Nachtrag nach dem Launch."
       },
       "note": "Ich bin Entwickler, kein Anwalt. Ich entwickle mit diesen Regeln im Blick; die rechtliche Bewertung liegt bei Ihnen oder Ihrer Beratung."
     },
@@ -698,7 +679,6 @@
     "scrollTo": "Zum Abschnitt {section} scrollen",
     "sections": {
       "home": "Startseite",
-      "speed-insight": "Performance",
       "collaboration": "Zusammenarbeit",
       "projects": "Projekte",
       "products": "Produkte",

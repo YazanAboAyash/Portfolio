@@ -1,25 +1,6 @@
 {
   "Home": {
-    "companiesContributing": "Je travaille avec",
-    "speedInsight": {
-      "title": "PageSpeed Insights en direct",
-      "subtitle": "Scores Google Lighthouse en temps réel pour ce site web",
-      "desktop": "Bureau",
-      "mobile": "Mobile",
-      "loading": "Analyse des performances du site web...",
-      "error": "Impossible de charger les données PageSpeed",
-      "retry": "Réessayer",
-      "poweredBy": "Propulsé par Google PageSpeed Insights",
-      "lastUpdated": "Dernière mise à jour",
-      "liveLabel": "En direct",
-      "analyzingPortfolio": "Scores de coldbydefault.com",
-      "categories": {
-        "performance": "Performances",
-        "accessibility": "Accessibilité",
-        "best-practices": "Bonnes pratiques",
-        "seo": "SEO"
-      }
-    }
+    "companiesContributing": "Je travaille avec"
   },
   "Hero": {
     "fullStackDeveloper": "Développeur Full-Stack & Ingénieur IA",
@@ -523,7 +504,7 @@
       "aiAct": {
         "label": "EU AI Act",
         "title": "Formé à l'AI Act européen",
-        "description": "Quand un projet inclut de l'IA, nous examinons tôt quelles obligations pourraient s'appliquer — par exemple informer les personnes qu'elles échangent avec une IA — pour qu'elles fassent partie de la conception et non d'un correctif après le lancement."
+        "description": "Quand un projet inclut de l'IA, j'examine tôt quelles obligations pourraient s'appliquer — par exemple informer les personnes qu'elles échangent avec une IA — pour qu'elles fassent partie de la conception et non d'un correctif après le lancement."
       },
       "note": "Je suis développeur, pas avocat. Je développe en tenant compte de ces règles ; l'évaluation juridique reste de votre ressort ou de celui de votre conseil."
     },
@@ -698,7 +679,6 @@
     "scrollTo": "Faire défiler jusqu'à la section {section}",
     "sections": {
       "home": "Accueil",
-      "speed-insight": "Performance",
       "collaboration": "Collaboration",
       "projects": "Projets",
       "products": "Produits",

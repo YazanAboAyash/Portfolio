@@ -117,7 +117,6 @@ export default async function RootLayout({
         {/* Non-critical: DNS prefetch for dynamically loaded resources */}
         <link rel="dns-prefetch" href="https://api.github.com" />
         <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
-        <link rel="dns-prefetch" href="https://www.googleapis.com" />
         <link
           rel="dns-prefetch"
           href="https://generativelanguage.googleapis.com"

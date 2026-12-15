@@ -34,7 +34,6 @@ export const HOME_SECTION_IDS = [
   "capabilities",
   "github",
   "cert",
-  "speed-insight",
   "contact",
   "feedback",
 ] as const;

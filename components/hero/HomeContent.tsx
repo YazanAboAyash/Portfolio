@@ -91,19 +91,6 @@ const ProductsHomeShowcase = dynamic(
   },
 );
 
-const SpeedInsight = dynamic(
-  () =>
-    import("@/components/speed-insight").then((mod) => ({
-      default: mod.SpeedInsight,
-    })),
-  {
-    loading: () => (
-      <LoadingSkeleton className="frame min-h-78 md:min-h-133 lg:min-h-87" />
-    ),
-    ssr: false,
-  },
-);
-
 const FeedbackSection = dynamic(
   () =>
     import("@/components/feedback").then((mod) => ({
@@ -159,9 +146,6 @@ export default function HomeContent() {
           </section>
 
           <CertificationShowcase className={`frame ${SECTION} pt-0 md:pt-0`} />
-
-          {/* PageSpeed Insights Section: supporting proof, last before the ask */}
-          <SpeedInsight className={`frame ${SECTION} pt-0 md:pt-0`} />
 
           {/* Contact closes the page; the navbar's Contact action lands here */}
           <ContactSection className={`frame ${SECTION} pt-0 md:pt-0`} />

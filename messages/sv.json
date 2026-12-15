@@ -1,25 +1,6 @@
 {
   "Home": {
-    "companiesContributing": "Arbetar med",
-    "speedInsight": {
-      "title": "Live PageSpeed-resultat",
-      "subtitle": "Google Lighthouse-poäng i realtid för denna webbplats",
-      "desktop": "Dator",
-      "mobile": "Mobil",
-      "loading": "Analyserar webbplatsens prestanda...",
-      "error": "Kunde inte ladda PageSpeed-data",
-      "retry": "Försök igen",
-      "poweredBy": "Drivs av Google PageSpeed Insights",
-      "lastUpdated": "Senast uppdaterad",
-      "liveLabel": "Live",
-      "analyzingPortfolio": "Resultat för coldbydefault.com",
-      "categories": {
-        "performance": "Prestanda",
-        "accessibility": "Tillgänglighet",
-        "best-practices": "Bästa praxis",
-        "seo": "SEO"
-      }
-    }
+    "companiesContributing": "Arbetar med"
   },
   "Hero": {
     "fullStackDeveloper": "Fullstack-utvecklare & AI-ingenjör",
@@ -523,7 +504,7 @@
       "aiAct": {
         "label": "EU AI Act",
         "title": "Utbildad i EU:s AI-förordning",
-        "description": "När ett projekt innehåller AI går vi tidigt igenom vilka skyldigheter som kan gälla — till exempel att tala om för människor att de pratar med en AI — så att de blir en del av designen och inte en efterhandslösning efter lanseringen."
+        "description": "När ett projekt innehåller AI går jag tidigt igenom vilka skyldigheter som kan gälla — till exempel att tala om för människor att de pratar med en AI — så att de blir en del av designen och inte en efterhandslösning efter lanseringen."
       },
       "note": "Jag är utvecklare, inte jurist. Jag bygger med de här reglerna i åtanke; den juridiska bedömningen ligger hos dig eller din rådgivare."
     },
@@ -698,7 +679,6 @@
     "scrollTo": "Rulla till avsnittet {section}",
     "sections": {
       "home": "Hem",
-      "speed-insight": "Prestanda",
       "collaboration": "Samarbete",
       "projects": "Projekt",
       "products": "Produkter",

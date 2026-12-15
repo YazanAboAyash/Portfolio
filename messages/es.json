@@ -1,25 +1,6 @@
 {
   "Home": {
-    "companiesContributing": "Trabajando con",
-    "speedInsight": {
-      "title": "PageSpeed Insights en vivo",
-      "subtitle": "Puntuaciones de Google Lighthouse en tiempo real para este sitio web",
-      "desktop": "Escritorio",
-      "mobile": "Móvil",
-      "loading": "Analizando el rendimiento del sitio web...",
-      "error": "No se pudieron cargar los datos de PageSpeed",
-      "retry": "Reintentar",
-      "poweredBy": "Impulsado por Google PageSpeed Insights",
-      "lastUpdated": "Última actualización",
-      "liveLabel": "En vivo",
-      "analyzingPortfolio": "Puntuaciones de coldbydefault.com",
-      "categories": {
-        "performance": "Rendimiento",
-        "accessibility": "Accesibilidad",
-        "best-practices": "Buenas prácticas",
-        "seo": "SEO"
-      }
-    }
+    "companiesContributing": "Trabajando con"
   },
   "Hero": {
     "fullStackDeveloper": "Desarrollador Full-Stack e Ingeniero de IA",
@@ -523,7 +504,7 @@
       "aiAct": {
         "label": "EU AI Act",
         "title": "Formación en el EU AI Act",
-        "description": "Cuando un proyecto incluye IA, revisamos pronto qué obligaciones podrían aplicarse — por ejemplo, avisar a las personas de que están hablando con una IA — para que formen parte del diseño y no sean un parche tras el lanzamiento."
+        "description": "Cuando un proyecto incluye IA, reviso pronto qué obligaciones podrían aplicarse — por ejemplo, avisar a las personas de que están hablando con una IA — para que formen parte del diseño y no sean un parche tras el lanzamiento."
       },
       "note": "Soy desarrollador, no abogado. Desarrollo teniendo en cuenta estas normas; la evaluación jurídica corresponde a usted o a su asesor."
     },
@@ -698,7 +679,6 @@
     "scrollTo": "Desplazarse a la sección {section}",
     "sections": {
       "home": "Inicio",
-      "speed-insight": "Rendimiento",
       "collaboration": "Colaboración",
       "projects": "Proyectos",
       "products": "Productos",
