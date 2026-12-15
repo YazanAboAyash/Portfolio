@@ -1,25 +1,6 @@
 {
   "Home": {
-    "companiesContributing": "Arbetar med",
-    "speedInsight": {
-      "title": "Live PageSpeed-resultat",
-      "subtitle": "Google Lighthouse-poäng i realtid för denna webbplats",
-      "desktop": "Dator",
-      "mobile": "Mobil",
-      "loading": "Analyserar webbplatsens prestanda...",
-      "error": "Kunde inte ladda PageSpeed-data",
-      "retry": "Försök igen",
-      "poweredBy": "Drivs av Google PageSpeed Insights",
-      "lastUpdated": "Senast uppdaterad",
-      "liveLabel": "Live",
-      "analyzingPortfolio": "Resultat för coldbydefault.com",
-      "categories": {
-        "performance": "Prestanda",
-        "accessibility": "Tillgänglighet",
-        "best-practices": "Bästa praxis",
-        "seo": "SEO"
-      }
-    }
+    "companiesContributing": "Arbetar med"
   },
   "Hero": {
     "fullStackDeveloper": "Fullstack-utvecklare & AI-ingenjör",
@@ -78,7 +59,7 @@
     "copy": "Kopiera",
     "copied": "Kopierad",
     "copyLabel": "Kopiera mejladress",
-    "availability": "Jag är heltidsanställd och tar inte emot frilans- eller kunduppdrag.",
+    "availability": "Jag är heltidsanställd och tar inte emot frilans- eller kunduppdrag. Men jag hör gärna om jobbmöjligheter.",
     "topicsTitle": "Eller börja från ett utkast",
     "topics": {
       "role": {
@@ -257,16 +238,12 @@
       "compliance": "HR & efterlevnad"
     },
     "descriptions": {
-      "berichHub": "Fullstack digital lärplattform med användarautentisering, profilsidor och bloggfunktioner. AI-integration för personligt lärande. Helt gratis och öppen källkod. Stöd för 4 språk: engelska, tyska, spanska och svenska.",
-      "llmAgent": "AI-chatbot baserad på lokal Ollama, anpassningsbar för att använda vilken LLM-modell som helst, valfri embedding-modell samt två alternativ för vektordatabas: lokal Postgres eller DataStax Astra. Kan läsa webbsidor och svara på frågor baserat på innehållet. Mer kommer snart... Öppen källkod.",
-      "subsApi": "API för att hantera användarprenumerationer, inklusive fakturering och betalningshantering. Byggt med Next.js och integrerat med Stripe för säkra betalningar.",
       "voiceToNotion": "Omvandlar röstmemon och mötesinspelningar till strukturerade Notion-sidor med transkriptioner, sammanfattningar och åtgärdspunkter. Automatiserar administrativt arbete efter möten på under 30 sekunder.",
       "nextJsSeoOptimization": "Ett lättviktigt SEO-hjälppaket utan körtidsberoenden för Next.js App Router. Omvandlar enkla props till ett komplett Metadata-objekt — OpenGraph, Twitter Cards, kanoniska URL:er, hreflang-alternativ och JSON-LD strukturerade data. Publicerat på npm som @coldbydefault/next-seo-lite.",
       "customizableBetterAuth": "En färdig, fullt anpassningsbar autentiseringslösning byggd med Better Auth och Next.js. Stöder flera autentiseringsleverantörer och kan enkelt integreras i vilket projekt som helst.",
       "jsStudyAgentPlugin": "Ett sokratiskt JavaScript-plugin för lärande i GitHub Copilot CLI och Claude Code. Fem specialiserade agenter, automatiskt laddade skills och en färdplan i 8 steg leder dig till svaren med ledtrådar och frågor i stället för att ge dig lösningen direkt."
     },
     "summaries": {
-      "berichHub": "Gratis lärplattform på fyra språk.",
       "voiceToNotion": "Möten blir Notion-sidor på 30 sekunder.",
       "nextJsSeoOptimization": "SEO-hjälpare för Next.js utan beroenden, på npm.",
       "customizableBetterAuth": "Färdig Better Auth-inloggning för Next.js.",
@@ -283,11 +260,7 @@
     "featuredProject": "Utvalt projekt",
     "availableToBuy": "Går att köpa",
     "licenses": {
-      "copyright": "Alla rättigheter förbehållna",
-      "openSource": "Modifierad MIT-licens",
-      "fullyOpen": "Helt öppen källkod",
       "mit": "MIT-licens",
-      "agpl": "AGPL-3.0-licens",
       "commercial": "Kommersiell licens"
     }
   },
@@ -531,7 +504,7 @@
       "aiAct": {
         "label": "EU AI Act",
         "title": "Utbildad i EU:s AI-förordning",
-        "description": "När ett projekt innehåller AI går vi tidigt igenom vilka skyldigheter som kan gälla — till exempel att tala om för människor att de pratar med en AI — så att de blir en del av designen och inte en efterhandslösning efter lanseringen."
+        "description": "När ett projekt innehåller AI går jag tidigt igenom vilka skyldigheter som kan gälla — till exempel att tala om för människor att de pratar med en AI — så att de blir en del av designen och inte en efterhandslösning efter lanseringen."
       },
       "note": "Jag är utvecklare, inte jurist. Jag bygger med de här reglerna i åtanke; den juridiska bedömningen ligger hos dig eller din rådgivare."
     },
@@ -615,7 +588,7 @@
       "label": "Testa att fråga",
       "projects": "Vad har Yazan byggt nyligen?",
       "blog": "Ta mig till bloggen",
-      "availability": "Är han öppen för nya projekt?",
+      "availability": "Kan jag anställa Yazan?",
       "site": "Hur byggdes den här webbplatsen?"
     },
     "typing": {
@@ -706,7 +679,6 @@
     "scrollTo": "Rulla till avsnittet {section}",
     "sections": {
       "home": "Hem",
-      "speed-insight": "Prestanda",
       "collaboration": "Samarbete",
       "projects": "Projekt",
       "products": "Produkter",

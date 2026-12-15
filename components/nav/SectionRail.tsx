@@ -25,7 +25,6 @@ const SECTION_IDS = [
   "capabilities",
   "github",
   "cert",
-  "speed-insight",
   "contact",
   "feedback",
 ] as const;
@@ -186,7 +185,7 @@ export default function SectionRail() {
 
       {SECTION_IDS.map((id) => {
         const isActive = id === activeId;
-        // The anchor ids are abbreviated (`cert`, `speed-insight`), so the chip
+        // The anchor ids can be abbreviated (`cert`), so the chip
         // shows a written-out title instead.
         const title = t(`sections.${id}`);
 

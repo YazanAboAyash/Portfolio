@@ -9,13 +9,11 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import {
-  BLOG_LANGUAGE_NAMES,
-  SUPPORTED_BLOG_LANGUAGES,
-  type BlogLanguage,
-} from "@/types/hubs/blogs";
+import { BLOG_LANGUAGE_NAMES, type BlogLanguage } from "@/types/hubs/blogs";
 
 interface LanguageFilterProps {
+  /** Only languages that have published posts. */
+  languages: BlogLanguage[];
   selectedLanguage?: BlogLanguage | "all";
   onLanguageChange: (language: BlogLanguage | "all") => void;
   className?: string;
@@ -27,12 +25,13 @@ const optionIdle = "bg-surface hover:bg-surface-2";
 const optionActive = "bg-primary text-primary-foreground";
 
 export function LanguageFilter({
+  languages,
   selectedLanguage = "all",
   onLanguageChange,
   className = "",
 }: LanguageFilterProps) {
   const t = useTranslations("Blog");
-  const options: (BlogLanguage | "all")[] = ["all", ...SUPPORTED_BLOG_LANGUAGES];
+  const options: (BlogLanguage | "all")[] = ["all", ...languages];
 
   return (
     <div className={cn("flex flex-wrap gap-2", className)}>

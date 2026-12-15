@@ -5,6 +5,18 @@
  */
 
 // Core Blog Types
+/** Newest published post for the home hero. `publishedAt` is an ISO string because the data cache stores JSON. */
+export interface LatestPost {
+  slug: string;
+  title: string;
+  publishedAt: string | null;
+}
+
+/** Threads the server-loaded latest post from the home page down to `HeroNow`. */
+export interface LatestPostProps {
+  latestPost: LatestPost | null;
+}
+
 export interface Blog {
   id: string;
   title: string;

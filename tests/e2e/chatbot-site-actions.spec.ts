@@ -96,26 +96,26 @@ test.describe("Reem site actions", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
   });
 
-  test("highlights the right card when project ids collide", async ({
+  test("highlights a product card by its kind-prefixed id", async ({
     page,
   }) => {
-    // beRich.Hub v5 shares id 2 with the LogiX product
+    // Products and projects number ids separately; the DOM id carries the kind
     await fakeChat(page, [
-      { toolName: "highlight_project", input: { title: "beRich.Hub v5" } },
+      { toolName: "highlight_project", input: { title: "LogiX" } },
     ]);
     await page.goto("/about");
 
-    await ask(page, "show me beRich.Hub");
+    await ask(page, "show me LogiX");
 
     await expect.poll(() => new URL(page.url()).pathname).toBe("/projects");
-    await expect(page.locator("#work-project-2")).toHaveAttribute(
+    await expect(page.locator("#work-product-2")).toHaveAttribute(
       "data-highlighted",
       "",
     );
-    await expect(page.locator("#work-product-2")).not.toHaveAttribute(
-      "data-highlighted",
-    );
-    await expect(actionChips(page)).toHaveText(["Showed beRich.Hub v5"]);
+    await expect(
+      page.locator("[id^='work-project-'][data-highlighted]"),
+    ).toHaveCount(0);
+    await expect(actionChips(page)).toHaveText(["Showed LogiX"]);
   });
 
   test("does not replay actions from a restored transcript", async ({

@@ -63,6 +63,10 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
+  // The navbar labels /projects "Work", so visitors guess /work.
+  async redirects() {
+    return [{ source: "/work", destination: "/projects", permanent: true }];
+  },
   async headers() {
     return [
       {

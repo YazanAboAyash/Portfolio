@@ -9,6 +9,7 @@ import type {
   SEOConfig,
   LegalPageType,
   MediaSectionType,
+  OgImageKey,
 } from "@/types/configs/seo";
 import {
   seoConfigEN,
@@ -19,6 +20,11 @@ import {
 
 // Re-export configurations for backward compatibility
 export { seoConfigEN, seoConfigDE };
+
+/** Path of a generated social preview image (see `OG_IMAGE_LABELS`). */
+export function ogImagePath(key: OgImageKey): string {
+  return `/og/${key}.png`;
+}
 
 // Utility function to get config by locale
 function getConfigByLocale(locale: string = "en"): SEOConfig {
@@ -82,7 +88,7 @@ export function generateBlogSEO(blog: Blog, locale: string = "en"): BlogSEO {
   const canonicalUrl = `${baseUrl}/blog/${blog.slug}`;
 
   // Open Graph image with fallback
-  const ogImage = blog.featuredImage || `${baseUrl}/og-blog-default.jpg`;
+  const ogImage = blog.featuredImage || `${baseUrl}${ogImagePath("blog")}`;
 
   return {
     title: fullTitle,
@@ -258,7 +264,7 @@ export function generateLegalPageSEO(
   const currentLang = locale === "de" ? "de" : "en";
   const content = legalPageContent[pageType][currentLang];
   const canonicalUrl = `${config.siteUrl}${content.path}`;
-  const imageUrl = `${config.siteUrl}/og-legal.jpg`;
+  const imageUrl = `${config.siteUrl}${ogImagePath("legal")}`;
 
   return buildCommonMetadata(
     content.title,
@@ -281,7 +287,10 @@ export function generateMediaSectionSEO(
   const currentLang = locale === "de" ? "de" : "en";
   const content = mediaSectionContent[section][currentLang];
   const canonicalUrl = `${config.siteUrl}${content.path}`;
-  const imageUrl = `${config.siteUrl}/og-${section}.jpg`;
+  // "library" has no page of its own, so it has no card either
+  const imageUrl = `${config.siteUrl}${ogImagePath(
+    section === "library" ? "home" : section,
+  )}`;
 
   return buildCommonMetadata(
     content.title,

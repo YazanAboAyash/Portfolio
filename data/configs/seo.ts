@@ -9,7 +9,25 @@ import type {
   SEOConfig,
   LegalPageContent,
   MediaSectionContent,
+  OgImageKey,
 } from "@/types/configs/seo";
+
+/**
+ * Social preview images, generated at build time by `app/og/[image]/route.tsx`
+ * and served at `/og/<key>.png`. Each maps to the `messages/en.json` key of the
+ * label shown on its card; the home card (null) shows the name instead.
+ */
+export const OG_IMAGE_LABELS: Record<OgImageKey, string | null> = {
+  home: null,
+  about: "Navigation.about",
+  blog: "Navigation.blog",
+  projects: "Navigation.projects",
+  aboutPortfolio: "Footer.links.aboutSite",
+  mcp: "Footer.links.mcp",
+  legal: "Navigation.legal",
+};
+
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 // Common keywords to reduce duplication
 const COMMON_TECH_KEYWORDS = [
@@ -173,7 +191,7 @@ export const seoConfigEN: SEOConfig = {
     description:
       "Full-Stack Developer & AI Engineer building production web applications and LLM features: RAG systems, AI agents and MCP servers.",
     type: "website",
-    image: "/og-image-en.jpg",
+    image: "/og/home.png",
     imageAlt: "ColdByDefault™ Portfolio - Full-Stack Developer & AI Engineer",
   },
   structured: {
@@ -211,7 +229,7 @@ export const seoConfigDE: SEOConfig = {
     description:
       "Full-Stack-Entwickler & AI Engineer: produktive Webanwendungen und LLM-Features – RAG-Systeme, KI-Agenten und MCP-Server.",
     type: "website",
-    image: "/og-image-de.jpg",
+    image: "/og/home.png",
     imageAlt: "ColdByDefault™ Portfolio - Full-Stack-Entwickler & AI Engineer",
   },
   structured: {

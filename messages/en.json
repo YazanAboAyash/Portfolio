@@ -1,25 +1,6 @@
 {
   "Home": {
-    "companiesContributing": "Working with",
-    "speedInsight": {
-      "title": "Live PageSpeed Insights",
-      "subtitle": "Real-time Google Lighthouse scores for this website",
-      "desktop": "Desktop",
-      "mobile": "Mobile",
-      "loading": "Analyzing website performance...",
-      "error": "Unable to load PageSpeed data",
-      "retry": "Retry",
-      "poweredBy": "Powered by Google PageSpeed Insights",
-      "lastUpdated": "Last updated",
-      "liveLabel": "Live",
-      "analyzingPortfolio": "Scores for coldbydefault.com",
-      "categories": {
-        "performance": "Performance",
-        "accessibility": "Accessibility",
-        "best-practices": "Best Practices",
-        "seo": "SEO"
-      }
-    }
+    "companiesContributing": "Working with"
   },
   "Hero": {
     "fullStackDeveloper": "Full-Stack Developer & AI Engineer",
@@ -78,7 +59,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyLabel": "Copy email address",
-    "availability": "I'm employed full-time and not taking on freelance or client work.",
+    "availability": "I'm employed full-time and not taking on freelance or client work. Happy to hear about roles, though.",
     "topicsTitle": "Or start from a draft",
     "topics": {
       "role": {
@@ -257,16 +238,12 @@
       "compliance": "HR & Compliance"
     },
     "descriptions": {
-      "berichHub": "Full-stack digital learning platform with user authentication, Profile pages, and Blog features. AI integration for personalized learning. Completely free and open-source. 4 different languages supported: English, German, Spanish, Swedish.",
-      "llmAgent": "Local ollama-based AI chatbot, customizable to use any LLM model, any Embed model, 2 Options for Vector DB; local postgres or DataStax Astra. Can read web pages, and answer questions based on the content. More coming soon.. Open source.",
-      "subsApi": "API for managing user subscriptions, including features for billing, invoicing, and payment processing. Built with Next.js and integrated with Stripe for secure payments.",
       "voiceToNotion": "Transforms voice memos and meeting recordings into structured Notion pages with transcripts, summaries, and action items. Automates post-meeting admin work in under 30 seconds.",
       "nextJsSeoOptimization": "A lightweight, zero-dependency SEO helper for Next.js App Router. Turns simple props into a full Metadata object — OpenGraph, Twitter Cards, canonical URLs, hreflang alternates, and JSON-LD structured data. Published on npm as @coldbydefault/next-seo-lite.",
       "customizableBetterAuth": "A ready-to-use, fully customizable authentication solution built with Better Auth and Next.js. Supports multiple auth providers and can be easily integrated into any project.",
       "jsStudyAgentPlugin": "A Socratic JavaScript teaching plugin for GitHub Copilot CLI and Claude Code. Five specialist agents, auto-loading skills, and an 8-stage roadmap guide you to answers through hints and questions instead of handing out solutions."
     },
     "summaries": {
-      "berichHub": "Free learning platform in four languages.",
       "voiceToNotion": "Meetings to Notion pages in 30 seconds.",
       "nextJsSeoOptimization": "Zero-dependency SEO helper for Next.js, on npm.",
       "customizableBetterAuth": "Drop-in Better Auth setup for Next.js.",
@@ -283,11 +260,7 @@
     "featuredProject": "Featured Project",
     "availableToBuy": "Available to Buy",
     "licenses": {
-      "copyright": "All Rights Reserved",
-      "openSource": "Modified MIT License",
-      "fullyOpen": "Fully Open Source",
       "mit": "MIT License",
-      "agpl": "AGPL-3.0 License",
       "commercial": "Commercial License"
     }
   },
@@ -531,7 +504,7 @@
       "aiAct": {
         "label": "EU AI Act",
         "title": "Trained on the EU AI Act",
-        "description": "When a project includes AI, we look early at which obligations may apply — for example, telling people when they're talking to an AI — so they're part of the design, not a patch after launch."
+        "description": "When a project includes AI, I look early at which obligations may apply — for example, telling people when they're talking to an AI — so they're part of the design, not a patch after launch."
       },
       "note": "I'm a developer, not a lawyer. I build with these rules in mind; the legal assessment stays with you or your advisor."
     },
@@ -615,7 +588,7 @@
       "label": "Try asking",
       "projects": "What has Yazan built recently?",
       "blog": "Take me to the blog",
-      "availability": "Is he open to new projects?",
+      "availability": "Can I hire Yazan?",
       "site": "How was this website built?"
     },
     "typing": {
@@ -706,7 +679,6 @@
     "scrollTo": "Scroll to section {section}",
     "sections": {
       "home": "Home",
-      "speed-insight": "Performance",
       "collaboration": "Collaboration",
       "projects": "Projects",
       "products": "Products",

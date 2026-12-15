@@ -37,6 +37,15 @@ export const certifications = [
     date: "2026",
   },
   {
+    id: 2,
+    title: "KI KOMPETENZ SCHULUNG",
+    image: "/assets/cer/cer4.png",
+    issuer: "AI training Institute",
+    description: "KI KOMPETENZ SCHULUNG GEMÄSS ARTIKEL 4 EU AI ACT",
+    descriptionKey: "kiKompetenzSchulung",
+    date: "2025",
+  },
+  {
     id: 1,
     title: "Python PCEP",
     image: "/assets/cer/cer1.png",
@@ -45,15 +54,6 @@ export const certifications = [
       "Earned the PCEP (Python Certified Entry-Level Programmer) certification, demonstrating foundational knowledge of Python programming.",
     descriptionKey: "pythonPcep",
     date: "2024",
-  },
-  {
-    id: 2,
-    title: "KI KOMPETENZ SCHULUNG",
-    image: "/assets/cer/cer4.png",
-    issuer: "AI training Institute",
-    description: "KI KOMPETENZ SCHULUNG GEMÄSS ARTIKEL 4 EU AI ACT",
-    descriptionKey: "kiKompetenzSchulung",
-    date: "2025",
   },
   {
     id: 3,

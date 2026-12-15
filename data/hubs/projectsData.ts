@@ -19,13 +19,7 @@ export interface Project {
   /** Closed-source product for sale — description resolves from `Products.descriptions`. */
   commercial?: boolean;
   license?: {
-    type:
-      | "copyright"
-      | "open-source"
-      | "fully-open"
-      | "mit"
-      | "agpl"
-      | "commercial";
+    type: "mit" | "commercial";
     text: string;
     variant?: "default" | "secondary" | "destructive" | "outline";
   };
@@ -53,29 +47,6 @@ export const productProjects: Project[] = products.map((product) => ({
 
 export const projects: Project[] = [
   {
-    id: 2,
-    title: "beRich.Hub v5",
-    description: "berichHub",
-    technologies: [
-      "Next.js",
-      "React",
-      "PostgreSQL",
-      "Kinde Auth",
-      "NeonDB",
-      "LLM",
-      "LangChain",
-      "next-internationalization",
-    ],
-    githubUrl: "https://github.com/yazanaboayash/berichhub",
-    featured: false,
-    category: "fullStack",
-    license: {
-      type: "open-source",
-      text: "openSource",
-      variant: "secondary",
-    },
-  },
-  {
     id: 3,
     title: "Voice-to-Notion Automation",
     description: "voiceToNotion",
@@ -84,9 +55,9 @@ export const projects: Project[] = [
     featured: false,
     category: "aiMl",
     license: {
-      type: "copyright",
-      text: "copyright",
-      variant: "destructive",
+      type: "mit",
+      text: "mit",
+      variant: "secondary",
     },
   },
   {

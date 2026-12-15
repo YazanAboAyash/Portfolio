@@ -18,9 +18,14 @@ interface BlogApiResponse {
 
 interface BlogPageClientProps {
   initialBlogs: Blog[];
+  /** Languages that have published posts; the filter hides when there's only one. */
+  languages: BlogLanguage[];
 }
 
-export function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
+export function BlogPageClient({
+  initialBlogs,
+  languages,
+}: BlogPageClientProps) {
   const t = useTranslations("Blog");
   const [blogs, setBlogs] = useState<Blog[]>(initialBlogs);
   const [selectedLanguage, setSelectedLanguage] = useState<
@@ -50,7 +55,7 @@ export function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
           console.error(
             "Blog API error:",
             response.status,
-            response.statusText
+            response.statusText,
           );
           // Fallback to client-side filtering
           if (language === "all") {
@@ -90,22 +95,25 @@ export function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
         }
       />
 
-      <div
-        role="group"
-        aria-labelledby="blog-language-filter"
-        className="mb-10 flex flex-col gap-4 border-y border-foreground/10 py-6 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <p
-          id="blog-language-filter"
-          className="text-sm font-semibold text-foreground"
+      {languages.length > 1 ? (
+        <div
+          role="group"
+          aria-labelledby="blog-language-filter"
+          className="mb-10 flex flex-col gap-4 border-y border-foreground/10 py-6 sm:flex-row sm:items-center sm:justify-between"
         >
-          {t("filterLabel")}
-        </p>
-        <LanguageFilter
-          selectedLanguage={selectedLanguage}
-          onLanguageChange={handleLanguageChange}
-        />
-      </div>
+          <p
+            id="blog-language-filter"
+            className="text-sm font-semibold text-foreground"
+          >
+            {t("filterLabel")}
+          </p>
+          <LanguageFilter
+            languages={languages}
+            selectedLanguage={selectedLanguage}
+            onLanguageChange={handleLanguageChange}
+          />
+        </div>
+      ) : null}
 
       {isLoading ? (
         <div
@@ -114,7 +122,12 @@ export function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
           aria-label={t("loading")}
         >
           {Array.from({ length: 3 }, (_, i) => (
-            <LoadingSkeleton key={i} variant="list" count={2} className="py-8" />
+            <LoadingSkeleton
+              key={i}
+              variant="list"
+              count={2}
+              className="py-8"
+            />
           ))}
         </div>
       ) : (

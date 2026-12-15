@@ -5,7 +5,15 @@
  */
 
 import { cache } from "react";
-import type { Blog, BlogListQuery, BlogListResponse } from "@/types/hubs/blogs";
+import { unstable_cache } from "next/cache";
+import {
+  SUPPORTED_BLOG_LANGUAGES,
+  type Blog,
+  type BlogLanguage,
+  type BlogListQuery,
+  type BlogListResponse,
+  type LatestPost,
+} from "@/types/hubs/blogs";
 import { prisma } from "@/lib/configs/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { sanitizeInput } from "@/lib/security";
@@ -166,3 +174,44 @@ export async function getFeaturedBlogs(limit: number = 3): Promise<Blog[]> {
   const response = await getBlogs({ featured: true, limit });
   return response.blogs;
 }
+
+/**
+ * Languages with at least one published post, in SUPPORTED_BLOG_LANGUAGES
+ * order, so the blog's language filter offers only ones that return posts.
+ */
+export async function getPublishedBlogLanguages(): Promise<BlogLanguage[]> {
+  const rows = await prisma.blog.findMany({
+    where: { isPublished: true },
+    distinct: ["language"],
+    select: { language: true },
+  });
+  const present = new Set(rows.map((row) => row.language));
+  return SUPPORTED_BLOG_LANGUAGES.filter((language) => present.has(language));
+}
+
+/**
+ * Newest published post for the home hero, rendered on the server so the
+ * strip never starts empty. Cached for 60s (like /blog) so home visits don't
+ * each hit the database. Ordered by publish date (creation date breaks ties),
+ * so a draft written earlier but published last still counts as the newest.
+ */
+export const getLatestPost = unstable_cache(
+  async (): Promise<LatestPost | null> => {
+    const post = await prisma.blog.findFirst({
+      where: { isPublished: true },
+      orderBy: [
+        { publishedAt: { sort: "desc", nulls: "last" } },
+        { createdAt: "desc" },
+      ],
+      select: { slug: true, title: true, publishedAt: true },
+    });
+    if (!post) return null;
+    return {
+      slug: post.slug,
+      title: post.title,
+      publishedAt: post.publishedAt?.toISOString() ?? null,
+    };
+  },
+  ["home-latest-post"],
+  { revalidate: 60 },
+);

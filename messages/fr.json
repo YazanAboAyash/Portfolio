@@ -1,25 +1,6 @@
 {
   "Home": {
-    "companiesContributing": "Je travaille avec",
-    "speedInsight": {
-      "title": "PageSpeed Insights en direct",
-      "subtitle": "Scores Google Lighthouse en temps réel pour ce site web",
-      "desktop": "Bureau",
-      "mobile": "Mobile",
-      "loading": "Analyse des performances du site web...",
-      "error": "Impossible de charger les données PageSpeed",
-      "retry": "Réessayer",
-      "poweredBy": "Propulsé par Google PageSpeed Insights",
-      "lastUpdated": "Dernière mise à jour",
-      "liveLabel": "En direct",
-      "analyzingPortfolio": "Scores de coldbydefault.com",
-      "categories": {
-        "performance": "Performances",
-        "accessibility": "Accessibilité",
-        "best-practices": "Bonnes pratiques",
-        "seo": "SEO"
-      }
-    }
+    "companiesContributing": "Je travaille avec"
   },
   "Hero": {
     "fullStackDeveloper": "Développeur Full-Stack & Ingénieur IA",
@@ -78,7 +59,7 @@
     "copy": "Copier",
     "copied": "Copié",
     "copyLabel": "Copier l'adresse e-mail",
-    "availability": "Je suis salarié à temps plein et je n'accepte pas de missions freelance ni de projets clients.",
+    "availability": "Je suis salarié à temps plein et je n'accepte pas de missions freelance ni de projets clients. Je reste en revanche ouvert aux offres d'emploi.",
     "topicsTitle": "Ou partez d'un brouillon",
     "topics": {
       "role": {
@@ -257,16 +238,12 @@
       "compliance": "RH et conformité"
     },
     "descriptions": {
-      "berichHub": "Plateforme d'apprentissage numérique full-stack avec authentification utilisateur, pages de profil et fonctionnalités de blog. Intégration IA pour un apprentissage personnalisé. Complètement gratuit et open source. 4 langues supportées : anglais, allemand, espagnol, suédois.",
-      "llmAgent": "Chatbot IA local basé sur Ollama, personnalisable pour utiliser n'importe quel modèle LLM, n'importe quel modèle d'Embedding, 2 options pour la base vectorielle : Postgres local ou DataStax Astra. Peut lire des pages web et répondre aux questions basées sur leur contenu. D'autres fonctionnalités arrivent... Open source.",
-      "subsApi": "API pour gérer les abonnements utilisateurs, incluant la facturation, la gestion des factures et le traitement des paiements. Construit avec Next.js et intégré avec Stripe pour des paiements sécurisés.",
       "voiceToNotion": "Transforme les mémos vocaux et les enregistrements de réunions en pages Notion structurées avec transcriptions, résumés et points d'action. Automatise le travail administratif post-réunion en moins de 30 secondes.",
       "nextJsSeoOptimization": "Un assistant SEO léger et sans dépendances de runtime pour le App Router de Next.js. Convertit de simples props en un objet Metadata complet — OpenGraph, Twitter Cards, URLs canoniques, alternatives hreflang et données structurées JSON-LD. Publié sur npm sous @coldbydefault/next-seo-lite.",
       "customizableBetterAuth": "Une solution d'authentification prête à l'emploi et entièrement personnalisable construite avec Better Auth et Next.js. Prend en charge plusieurs fournisseurs d'authentification et s'intègre facilement dans n'importe quel projet.",
       "jsStudyAgentPlugin": "Un plugin socratique d'apprentissage de JavaScript pour GitHub Copilot CLI et Claude Code. Cinq agents spécialisés, des skills à chargement automatique et une feuille de route en 8 étapes vous guident vers la réponse par des indices et des questions plutôt que de livrer la solution."
     },
     "summaries": {
-      "berichHub": "Plateforme d'apprentissage gratuite en quatre langues.",
       "voiceToNotion": "Des réunions en pages Notion en 30 secondes.",
       "nextJsSeoOptimization": "Assistant SEO sans dépendance pour Next.js, sur npm.",
       "customizableBetterAuth": "Authentification Better Auth prête à l'emploi pour Next.js.",
@@ -283,11 +260,7 @@
     "featuredProject": "Projet vedette",
     "availableToBuy": "Disponible à l'achat",
     "licenses": {
-      "copyright": "Tous droits réservés",
-      "openSource": "Licence MIT modifiée",
-      "fullyOpen": "Entièrement open source",
       "mit": "Licence MIT",
-      "agpl": "Licence AGPL-3.0",
       "commercial": "Licence commerciale"
     }
   },
@@ -531,7 +504,7 @@
       "aiAct": {
         "label": "EU AI Act",
         "title": "Formé à l'AI Act européen",
-        "description": "Quand un projet inclut de l'IA, nous examinons tôt quelles obligations pourraient s'appliquer — par exemple informer les personnes qu'elles échangent avec une IA — pour qu'elles fassent partie de la conception et non d'un correctif après le lancement."
+        "description": "Quand un projet inclut de l'IA, j'examine tôt quelles obligations pourraient s'appliquer — par exemple informer les personnes qu'elles échangent avec une IA — pour qu'elles fassent partie de la conception et non d'un correctif après le lancement."
       },
       "note": "Je suis développeur, pas avocat. Je développe en tenant compte de ces règles ; l'évaluation juridique reste de votre ressort ou de celui de votre conseil."
     },
@@ -615,7 +588,7 @@
       "label": "Essayez de demander",
       "projects": "Qu'est-ce que Yazan a créé récemment ?",
       "blog": "Emmène-moi sur le blog",
-      "availability": "Est-il ouvert à de nouveaux projets ?",
+      "availability": "Puis-je embaucher Yazan ?",
       "site": "Comment ce site a-t-il été conçu ?"
     },
     "typing": {
@@ -706,7 +679,6 @@
     "scrollTo": "Faire défiler jusqu'à la section {section}",
     "sections": {
       "home": "Accueil",
-      "speed-insight": "Performance",
       "collaboration": "Collaboration",
       "projects": "Projets",
       "products": "Produits",
