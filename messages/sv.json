@@ -59,7 +59,7 @@
     "copy": "Kopiera",
     "copied": "Kopierad",
     "copyLabel": "Kopiera mejladress",
-    "availability": "Jag är heltidsanställd och tar inte emot frilans- eller kunduppdrag.",
+    "availability": "Jag är heltidsanställd och tar inte emot frilans- eller kunduppdrag. Men jag hör gärna om jobbmöjligheter.",
     "topicsTitle": "Eller börja från ett utkast",
     "topics": {
       "role": {
@@ -588,7 +588,7 @@
       "label": "Testa att fråga",
       "projects": "Vad har Yazan byggt nyligen?",
       "blog": "Ta mig till bloggen",
-      "availability": "Är han öppen för nya projekt?",
+      "availability": "Kan jag anställa Yazan?",
       "site": "Hur byggdes den här webbplatsen?"
     },
     "typing": {

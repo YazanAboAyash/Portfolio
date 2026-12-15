@@ -12,12 +12,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Mail } from "lucide-react";
 import { contactEmailLink } from "@/data/main/contact";
 import { usePreviewDescription } from "@/hooks/use-locale-preview";
+import type { LatestPostProps } from "@/types/hubs/blogs";
 import { HeroNow } from "./HeroNow";
 
 /** Both portraits stay in the DOM; the `dark` class picks one, so there is no flash on load. */
 const PORTRAIT_SIZES = "(min-width: 768px) 50vw, 100vw";
 
-function Hero() {
+function Hero({ latestPost }: LatestPostProps) {
   const t = useTranslations("Hero");
   const locale = useLocale();
   const preview = usePreviewDescription(locale);
@@ -84,7 +85,7 @@ function Hero() {
         </div>
 
         <div className="mt-6 md:mt-10">
-          <HeroNow />
+          <HeroNow latestPost={latestPost} />
         </div>
 
         {/* Scroll Indicator */}

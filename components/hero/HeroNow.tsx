@@ -10,8 +10,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
-import { useLatestPost } from "@/hooks/use-latest-post";
 import { cn } from "@/lib/utils";
+import type { LatestPostProps } from "@/types/hubs/blogs";
 
 /** How long each focus item stays before the next one rotates in. */
 const FOCUS_INTERVAL_MS = 3000;
@@ -23,10 +23,9 @@ const CELL = "group flex min-w-0 flex-col gap-1.5 text-left";
 const CELL_FROM_SM = cn(CELL, "hidden sm:flex");
 
 /** "Now" strip under the hero copy: current focus and latest post. */
-export function HeroNow() {
+export function HeroNow({ latestPost: post }: LatestPostProps) {
   const t = useTranslations("Hero.now");
   const locale = useLocale();
-  const post = useLatestPost();
 
   const focusItems = t.raw("focusItems") as string[];
   const [focusIndex, setFocusIndex] = useState(0);
@@ -89,9 +88,7 @@ export function HeroNow() {
 
       <div className={CELL_FROM_SM}>
         <span className={LABEL}>{t("latestPost")}</span>
-        {post === undefined ? (
-          <span className="h-14 w-full animate-pulse bg-surface motion-reduce:animate-none" />
-        ) : post ? (
+        {post ? (
           <Link
             href={`/blog/${post.slug}`}
             className="group/post min-h-14 text-sm font-semibold leading-snug"
@@ -105,6 +102,8 @@ export function HeroNow() {
                   day: "numeric",
                   month: "short",
                   year: "numeric",
+                  // Server and browser must print the same day, or hydration fails
+                  timeZone: "UTC",
                 }).format(new Date(post.publishedAt))}
               </span>
             ) : null}

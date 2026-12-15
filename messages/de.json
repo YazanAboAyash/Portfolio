@@ -59,7 +59,7 @@
     "copy": "Kopieren",
     "copied": "Kopiert",
     "copyLabel": "E-Mail-Adresse kopieren",
-    "availability": "Ich bin in Vollzeit angestellt und nehme keine Freelance- oder Kundenaufträge an.",
+    "availability": "Ich bin in Vollzeit angestellt und nehme keine Freelance- oder Kundenaufträge an. Über Jobangebote spreche ich aber gern.",
     "topicsTitle": "Oder mit einem Entwurf beginnen",
     "topics": {
       "role": {
@@ -588,7 +588,7 @@
       "label": "Fragen Sie zum Beispiel",
       "projects": "Was hat Yazan zuletzt gebaut?",
       "blog": "Bring mich zum Blog",
-      "availability": "Ist er offen für neue Projekte?",
+      "availability": "Kann ich Yazan einstellen?",
       "site": "Wie wurde diese Website gebaut?"
     },
     "typing": {

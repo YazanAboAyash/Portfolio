@@ -59,7 +59,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyLabel": "Copy email address",
-    "availability": "I'm employed full-time and not taking on freelance or client work.",
+    "availability": "I'm employed full-time and not taking on freelance or client work. Happy to hear about roles, though.",
     "topicsTitle": "Or start from a draft",
     "topics": {
       "role": {
@@ -588,7 +588,7 @@
       "label": "Try asking",
       "projects": "What has Yazan built recently?",
       "blog": "Take me to the blog",
-      "availability": "Is he open to new projects?",
+      "availability": "Can I hire Yazan?",
       "site": "How was this website built?"
     },
     "typing": {

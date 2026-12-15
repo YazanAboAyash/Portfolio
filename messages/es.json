@@ -59,7 +59,7 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "copyLabel": "Copiar dirección de correo",
-    "availability": "Trabajo a tiempo completo y no acepto trabajos freelance ni encargos de clientes.",
+    "availability": "Trabajo a tiempo completo y no acepto trabajos freelance ni encargos de clientes. Eso sí, con gusto escucho ofertas de empleo.",
     "topicsTitle": "O empieza con un borrador",
     "topics": {
       "role": {
@@ -588,7 +588,7 @@
       "label": "Prueba a preguntar",
       "projects": "¿Qué ha creado Yazan recientemente?",
       "blog": "Llévame al blog",
-      "availability": "¿Está disponible para nuevos proyectos?",
+      "availability": "¿Puedo contratar a Yazan?",
       "site": "¿Cómo se creó este sitio web?"
     },
     "typing": {

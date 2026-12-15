@@ -56,7 +56,7 @@ export function AboutContent() {
           <div className="flex flex-wrap items-center gap-2">
             <span className={cn(tag, "inline-flex items-center gap-2")}>
               <span
-                className="h-2 w-2 rounded-full bg-red-500"
+                className="h-2 w-2 rounded-full bg-muted-foreground"
                 aria-hidden="true"
               />
               {t("badge")}
@@ -188,7 +188,7 @@ export function AboutContent() {
         aria-labelledby="about-availability"
         className={cn("frame", SECTION, "pt-0 md:pt-0")}
       >
-        <div className="grid grid-cols-12 gap-x-6 gap-y-6 border-l-4 border-red-500 bg-surface p-6 lg:p-10">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-6 border-l-4 border-foreground bg-surface p-6 lg:p-10">
           <div className="col-span-12 flex flex-col gap-4 lg:col-span-8">
             <h2
               id="about-availability"

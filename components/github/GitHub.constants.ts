@@ -107,11 +107,11 @@ export const githubCopy = {
     tookMs: "round trip",
     siteData: "↳ served from the site's own data, no upstream call",
     statLabels: {
+      contributionsLastYear: "contributions, last year",
       publicRepos: "public repositories",
       totalStars: "stars",
       totalForks: "forks",
       followers: "followers",
-      contributionsLastYear: "contributions, last year",
     },
     profile: {
       company: "Company",

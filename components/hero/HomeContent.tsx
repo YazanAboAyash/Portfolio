@@ -11,6 +11,7 @@ import dynamic from "next/dynamic";
 import { LoadingSkeleton } from "@/components/visuals";
 import { SectionRail } from "@/components/nav";
 import { ContactSection } from "@/components/contact";
+import type { LatestPostProps } from "@/types/hubs/blogs";
 
 // Heavy sections load client-side. Each skeleton reserves roughly the
 // section's rendered height (measured at 390 / 800 / 1440px) so the page
@@ -107,7 +108,7 @@ const FeedbackSection = dynamic(
 /** Space between home sections: clearly larger than any gap inside one. */
 const SECTION = "py-16 md:py-24";
 
-export default function HomeContent() {
+export default function HomeContent({ latestPost }: LatestPostProps) {
   return (
     <div>
       {/* Section ruler pinned beside the scrollbar */}
@@ -119,7 +120,7 @@ export default function HomeContent() {
         className="flex min-h-[min(calc(100svh-4rem),60rem)] flex-col justify-between gap-12 pb-8"
         id="home"
       >
-        <Hero />
+        <Hero latestPost={latestPost} />
 
         {/* Company Banner */}
         <HeroBannerSection />

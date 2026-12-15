@@ -59,7 +59,7 @@
     "copy": "Copier",
     "copied": "Copié",
     "copyLabel": "Copier l'adresse e-mail",
-    "availability": "Je suis salarié à temps plein et je n'accepte pas de missions freelance ni de projets clients.",
+    "availability": "Je suis salarié à temps plein et je n'accepte pas de missions freelance ni de projets clients. Je reste en revanche ouvert aux offres d'emploi.",
     "topicsTitle": "Ou partez d'un brouillon",
     "topics": {
       "role": {
@@ -588,7 +588,7 @@
       "label": "Essayez de demander",
       "projects": "Qu'est-ce que Yazan a créé récemment ?",
       "blog": "Emmène-moi sur le blog",
-      "availability": "Est-il ouvert à de nouveaux projets ?",
+      "availability": "Puis-je embaucher Yazan ?",
       "site": "Comment ce site a-t-il été conçu ?"
     },
     "typing": {
