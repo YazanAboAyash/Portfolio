@@ -95,3 +95,13 @@ export type MediaSectionType =
   | "projects"
   | "library"
   | "aboutPortfolio";
+
+/** A generated social preview image, served at `/og/<key>.png`. */
+export type OgImageKey =
+  | "home"
+  | "about"
+  | "blog"
+  | "projects"
+  | "aboutPortfolio"
+  | "mcp"
+  | "legal";
