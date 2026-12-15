@@ -192,13 +192,17 @@ export async function getPublishedBlogLanguages(): Promise<BlogLanguage[]> {
 /**
  * Newest published post for the home hero, rendered on the server so the
  * strip never starts empty. Cached for 60s (like /blog) so home visits don't
- * each hit the database. Same order as the public API: newest created first.
+ * each hit the database. Ordered by publish date (creation date breaks ties),
+ * so a draft written earlier but published last still counts as the newest.
  */
 export const getLatestPost = unstable_cache(
   async (): Promise<LatestPost | null> => {
     const post = await prisma.blog.findFirst({
       where: { isPublished: true },
-      orderBy: { createdAt: "desc" },
+      orderBy: [
+        { publishedAt: { sort: "desc", nulls: "last" } },
+        { createdAt: "desc" },
+      ],
       select: { slug: true, title: true, publishedAt: true },
     });
     if (!post) return null;

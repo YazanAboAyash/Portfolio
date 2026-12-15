@@ -41,7 +41,6 @@ app/                        Next.js App Router
     chatbot/                AI chatbot endpoint
     feedback/               Visitor feedback submit + public wall
     mcp/                    Public read-only portfolio MCP server
-    speed-insight/          PageSpeed metrics
 
 components/                 All UI — one folder per feature, always has index.ts barrel
   ui/                       Shadcn UI primitives (DO NOT EDIT)
