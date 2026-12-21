@@ -1,6 +1,6 @@
 <div align="center">
 
-# ColdByDefault Portfolio · V7.1.2
+# ColdByDefault Portfolio · V7.1.3
 
 ---
 
