@@ -16,7 +16,7 @@ const groupLabelClass =
   "text-sm font-semibold uppercase tracking-[0.08em] text-muted-foreground";
 
 /**
- * Visitor feedback, under Contact on the home page: the form on one side, the
+ * Visitor feedback, the body of the /feedback page: the form on one side, the
  * approved entries on the other. Every entry is moderated and then approved by
  * hand before it can appear.
  */
@@ -31,6 +31,7 @@ export default function FeedbackSection({ className }: { className?: string }) {
     >
       <SectionHeading
         id="feedback-title"
+        as="h1"
         title={t("title")}
         lead={t("lead")}
         className="mb-10"

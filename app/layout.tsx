@@ -10,12 +10,12 @@
  * @license Copyright (c) 2026 ColdByDefault. All rights reserved.
  * @version 7.x.x
  *
- * @see @link https://www.coldbydefault.com for the live website.
+ * @see @link https://coldbydefault.com for the live website.
  */
 
 import "./globals.css";
-import "@/styles/company-banner.css";
 import React from "react";
+import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Navbar } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -43,10 +43,10 @@ const urbanist = Urbanist({
   adjustFontFallback: false,
 });
 
-export const metadata = {
-  metadataBase: new URL("https://www.coldbydefault.com"),
+export const metadata: Metadata = {
+  metadataBase: new URL(seoConfigEN.siteUrl),
   title: {
-    default: "Yazan Abo-Ayash | Full Stack Developer",
+    default: seoConfigEN.title,
     template: `%s | ${seoConfigEN.siteName}`,
   },
   description: seoConfigEN.description,
@@ -64,9 +64,6 @@ export const metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  verification: {
-    google: "",
   },
 };
 
@@ -109,18 +106,10 @@ export default async function RootLayout({
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon.ico" />
 
-        {/* Critical Performance Optimizations - Only preconnect to immediately needed resources */}
-
-        {/* Essential: Vercel Analytics - Needed early for performance tracking */}
-        <link rel="preconnect" href="https://vitals.vercel-analytics.com" />
-
-        {/* Non-critical: DNS prefetch for dynamically loaded resources */}
+        {/* DNS prefetch for dynamically loaded resources. No hint for the
+            analytics host: it must not be contacted before consent. */}
         <link rel="dns-prefetch" href="https://api.github.com" />
         <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
-        <link
-          rel="dns-prefetch"
-          href="https://generativelanguage.googleapis.com"
-        />
 
         {/*
           Structured Data - JSON-LD for SEO rich snippets.

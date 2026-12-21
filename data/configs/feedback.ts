@@ -4,8 +4,8 @@
  * @version 7.x.x
  */
 
-/** The home page's feedback section; the navbar and footer links land here. */
-export const feedbackSectionHref = "/#feedback";
+/** The feedback page; the navbar, footer and contact section link here. */
+export const feedbackHref = "/feedback";
 
 /** What a visitor can leave feedback about. Stored as a plain string in `Feedback.topic`. */
 export const FEEDBACK_TOPICS = ["me", "website"] as const;

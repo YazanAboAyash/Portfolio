@@ -1,6 +1,7 @@
 {
   "Home": {
-    "companiesContributing": "Working with"
+    "companiesContributing": "Working with",
+    "companySince": "since {year}"
   },
   "Hero": {
     "fullStackDeveloper": "Full-Stack Developer & AI Engineer",
@@ -80,6 +81,10 @@
         "subject": "Hello from coldbydefault.com",
         "body": "Hi Yazan,\n\n"
       }
+    },
+    "feedback": {
+      "label": "Leave feedback",
+      "description": "Praise or honest criticism, about me or this site."
     }
   },
   "Feedback": {
@@ -258,10 +263,10 @@
     "npmPackage": "npm",
     "liveDemo": "Live Demo",
     "featuredProject": "Featured Project",
-    "availableToBuy": "Available to Buy",
+    "demoOnRequest": "Demo on request",
     "licenses": {
       "mit": "MIT License",
-      "commercial": "Commercial License"
+      "commercial": "Closed source"
     }
   },
   "Collaboration": {
@@ -302,10 +307,11 @@
     "contact": {
       "title": "Contact",
       "email": "Email:",
-      "emailValue": "contact@yazan-abo-ayash.de"
+      "emailValue": "contact@yazan-abo-ayash.de",
+      "phone": "Phone:"
     },
     "editorial": {
-      "title": "Editorially Responsible",
+      "title": "Editorially responsible under § 18(2) MStV",
       "name": "Yazan Abo-Ayash",
       "address": "Invalidengasse 4",
       "city": "68723 Schwetzingen"
@@ -342,9 +348,9 @@
       "title": "Cookies and local storage",
       "description": "This site sets no advertising or tracking cookies. The following entries are stored on your device:",
       "locale": {
-        "title": "Language preference (cookie)",
-        "description": "Stores the site language you selected and the language your browser reported, so the right version is shown on your next visit.",
-        "retention": "Retention: up to 12 months."
+        "title": "Language preference (cookie and local storage)",
+        "description": "Stores the site language you selected and the language your browser reported, so the right version is shown on your next visit. A separate entry in your browser's storage notes that this detection has already run, so the notice about it appears only once.",
+        "retention": "Retention: the cookie up to 12 months; the storage entry until you clear your browser storage."
       },
       "theme": {
         "title": "Appearance preference (local storage)",
@@ -398,18 +404,18 @@
     },
     "feedback": {
       "title": "Visitor feedback",
-      "description": "You can leave feedback on the home page. Doing so is entirely voluntary.",
+      "description": "You can leave feedback on the feedback page. Doing so is entirely voluntary.",
       "storedTitle": "What is stored",
       "storedDescription": "The topic, your optional rating and name, your message, the site language, whether you agreed to publication, and the result of the moderation check. Your IP address is not stored: only a keyed, one-way hash of it is kept, so that the number of submissions per day can be limited and duplicates recognised.",
       "moderationTitle": "Automated moderation",
-      "moderationDescription": "Before it is stored, your name and message are sent to OpenAI to be checked for insults, profanity, advertising, personal data and other content that must not be published. Requests are marked so that OpenAI does not store them or use them for training. This check never publishes anything on its own; it can only refuse an entry.",
+      "moderationDescription": "Before it is stored, your name and message are sent to OpenAI to be checked for insults, profanity, advertising, personal data and other content that must not be published. Requests are marked so that OpenAI does not store them or use them for training. This check never publishes anything on its own; it can only refuse an entry. An entry can be refused automatically; whether one is published is always decided by me in person. This has no legal or similarly significant effect on you and is not automated decision-making within the meaning of Art. 22 GDPR.",
       "publicationTitle": "Publication",
       "publicationDescription": "Feedback is shown publicly only if you ticked the publication box and I have read and approved it by hand. Only the topic, rating, name (if given), message and date are shown. You can withdraw your consent at any time by writing to the address above, and I will remove the entry.",
       "legalBasis": "Legal basis: Art. 6(1)(a) GDPR — your consent — for publishing your feedback; Art. 6(1)(f) GDPR for storing and moderating it and preventing abuse, my legitimate interest being a site free of spam and abusive content."
     },
     "contact": {
-      "title": "Contact by email",
-      "description": "The contact buttons on this site open your own email program with my address filled in; clicking them sends nothing to me or to any third party. If you then write to me, I process your email address, your name if you give it, and the content of your message in order to answer your enquiry.",
+      "title": "Contact by email or phone",
+      "description": "The contact buttons on this site open your own email program with my address filled in; clicking them sends nothing to me or to any third party. If you then write to me, I process your email address, your name if you give it, and the content of your message in order to answer your enquiry. If you call the number given in the legal notice instead, I process your phone number and what you tell me for the same purpose.",
       "legalBasis": "Legal basis: Art. 6(1)(f) GDPR — my legitimate interest in answering messages sent to me."
     },
     "recipients": {
@@ -425,6 +431,11 @@
         "purpose": "Generates the AI assistant's replies and checks visitor feedback before it is stored.",
         "location": "United States."
       },
+      "neon": {
+        "name": "Databricks, Inc. (Neon)",
+        "purpose": "Operates the database in which feedback and, with your consent, assistant conversations are stored.",
+        "location": "Database in Frankfurt, Germany (AWS eu-central-1); the provider is established in the United States."
+      },
       "squarespace": {
         "name": "Squarespace, Inc.",
         "purpose": "Receives messages sent to the contact address and forwards them to my mailbox.",
@@ -436,7 +447,7 @@
         "location": "Ireland; data may also be processed in the United States."
       },
       "transfersTitle": "Transfers to third countries",
-      "transfersDescription": "Vercel, OpenAI and Squarespace are established in the United States, and Google may also process data there, so your data can be transferred outside the EU/EEA. Vercel and OpenAI each offer a data processing agreement incorporating the European Commission's Standard Contractual Clauses; where a provider additionally holds a certification under the EU-US Data Privacy Framework, that certification applies as well. Squarespace and Google process emails sent to the contact address under their own terms and privacy policies. Despite these safeguards, US authorities may have access rights that do not correspond to European standards, and enforcing your rights there can be harder than within the EU. If you would rather avoid this, simply do not use the assistant — the rest of the site works without it — and write to me by post at the address given at the top of this page instead of by email."
+      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) and Squarespace are established in the United States, and Google may also process data there, so your data can be transferred outside the EU/EEA. Vercel, OpenAI and Databricks each offer a data processing agreement incorporating the European Commission's Standard Contractual Clauses; where a provider additionally holds a certification under the EU-US Data Privacy Framework, that certification applies as well. Squarespace and Google process emails sent to the contact address under their own terms and privacy policies. Despite these safeguards, US authorities may have access rights that do not correspond to European standards, and enforcing your rights there can be harder than within the EU. If you would rather avoid this, simply do not use the assistant — the rest of the site works without it — and write to me by post at the address given at the top of this page instead of by email."
     },
     "retention": {
       "title": "How long data is kept",
@@ -477,7 +488,7 @@
       "name": "Yazan Abo-Ayash",
       "title": "Full-stack developer and AI engineer based in Germany."
     },
-    "intro": "Hi, I'm Yazan. I build web applications end to end, and the AI systems that run inside them.",
+    "intro": "Hi, I'm Yazan, online as ColdByDefault. I build web applications end to end, and the AI systems that run inside them.",
     "focusTitle": "Current focus",
     "currentFocusItems": [
       "Full-stack web apps with Next.js & TypeScript",
@@ -510,7 +521,7 @@
     },
     "availability": {
       "title": "Employed full-time — not taking on outside work",
-      "description": "I work full-time as a developer and I'm booked for the next year, so I'm not taking on freelance or client projects. For anything else — a role, a question about my work, or just to say hello — my inbox is open."
+      "description": "I work full-time as a developer and I'm fully booked, so I'm not taking on freelance or client projects. For anything else — a role, a question about my work, or just to say hello — my inbox is open."
     },
     "explore": {
       "title": "Take a look around",
@@ -685,8 +696,7 @@
       "cert": "Certifications",
       "github": "GitHub",
       "capabilities": "Capabilities",
-      "contact": "Contact",
-      "feedback": "Feedback"
+      "contact": "Contact"
     }
   },
   "Search": {

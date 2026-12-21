@@ -19,6 +19,7 @@ export const SEARCH_PAGES: readonly SearchPage[] = [
   { href: "/projects", labelKey: "work" },
   { href: "/about", labelKey: "about" },
   { href: "/blog", labelKey: "blog" },
+  { href: "/feedback", labelKey: "feedback" },
   { href: "/about-portfolio", labelKey: "aboutSite" },
   { href: "/mcp", labelKey: "mcp" },
   { href: "/impressum", labelKey: "impressum" },
@@ -35,7 +36,6 @@ export const HOME_SECTION_IDS = [
   "github",
   "cert",
   "contact",
-  "feedback",
 ] as const;
 
 /** Queries shorter than this don't hit the blog API. */

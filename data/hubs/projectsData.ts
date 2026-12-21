@@ -16,7 +16,7 @@ export interface Project {
   npmUrl?: string;
   featured: boolean;
   category: string;
-  /** Closed-source product for sale — description resolves from `Products.descriptions`. */
+  /** Closed-source product, demo on request — description resolves from `Products.descriptions`. */
   commercial?: boolean;
   license?: {
     type: "mit" | "commercial";

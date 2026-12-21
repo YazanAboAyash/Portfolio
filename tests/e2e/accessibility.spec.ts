@@ -13,6 +13,7 @@ const accessibilityRoutes = [
   { label: "about portfolio page", path: "/about-portfolio" },
   { label: "project cards", path: "/projects" },
   { label: "blog list", path: "/blog" },
+  { label: "feedback page", path: "/feedback" },
   { label: "impressum page", path: "/impressum" },
   { label: "privacy page", path: "/privacy" },
 ] as const;

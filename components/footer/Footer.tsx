@@ -173,7 +173,7 @@ export default async function Footer() {
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>
-              2024–{currentYear} Yazan Abo-Ayash&#174;. {t("rights")}
+              2024–{currentYear} Yazan Abo-Ayash. {t("rights")}
             </span>
             <VersionDisplay prefix="v" className="font-medium tabular-nums" />
             <a

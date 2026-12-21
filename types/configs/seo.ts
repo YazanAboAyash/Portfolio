@@ -39,7 +39,7 @@ export interface SEOConfig {
     };
     email: string;
     github: string;
-    linkedIn?: string;
+    sameAs: string[];
   };
 }
 
@@ -59,10 +59,6 @@ export interface LegalPageContent {
     en: PageContent;
     de: PageContent;
   };
-  terms: {
-    en: PageContent;
-    de: PageContent;
-  };
 }
 
 export interface MediaSectionContent {
@@ -78,7 +74,7 @@ export interface MediaSectionContent {
     en: PageContent;
     de: PageContent;
   };
-  library: {
+  feedback: {
     en: PageContent;
     de: PageContent;
   };
@@ -88,12 +84,12 @@ export interface MediaSectionContent {
   };
 }
 
-export type LegalPageType = "privacy" | "impressum" | "terms";
+export type LegalPageType = "privacy" | "impressum";
 export type MediaSectionType =
   | "about"
   | "blog"
   | "projects"
-  | "library"
+  | "feedback"
   | "aboutPortfolio";
 
 /** A generated social preview image, served at `/og/<key>.png`. */
@@ -104,4 +100,5 @@ export type OgImageKey =
   | "projects"
   | "aboutPortfolio"
   | "mcp"
+  | "feedback"
   | "legal";

@@ -4,7 +4,7 @@
  * @version 7.x.x
  */
 
-import { feedbackSectionHref } from "@/data/configs/feedback";
+import { feedbackHref } from "@/data/configs/feedback";
 import type { FooterLink } from "@/types/main/footer";
 
 export interface LinkItem {
@@ -26,7 +26,7 @@ export const footerNavLinks: FooterLink[][] = [
     { href: "/projects", labelKey: "work" },
     { href: "/about", labelKey: "about" },
     { href: "/blog", labelKey: "blog" },
-    { href: feedbackSectionHref, labelKey: "feedback" },
+    { href: feedbackHref, labelKey: "feedback" },
   ],
 ];
 

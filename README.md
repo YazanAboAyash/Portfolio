@@ -6,7 +6,7 @@
 
 A developer portfolio that turned into a product: an AI assistant that can drive the page, a public MCP server, a moderated feedback wall and an admin workspace, in five languages, on Next.js 16.
 
-**Live:** https://www.coldbydefault.com
+**Live:** https://coldbydefault.com
 **Docs:** https://docs.coldbydefault.com/
 **Releases:** https://github.com/YazanAboAyash/Portfolio/releases
 
@@ -88,7 +88,7 @@ This repository is published for viewing only. Copying, modification, redistribu
 
 ## Contact
 
-Portfolio: https://www.coldbydefault.com · Documentation: https://docs.coldbydefault.com/
+Portfolio: https://coldbydefault.com · Documentation: https://docs.coldbydefault.com/
 
 For professional or security inquiries, use the channels listed on the site. Security reports follow `SECURITY.md`.
 

@@ -7,6 +7,7 @@
 import type { Metadata } from "next";
 import { User, Phone, FileEdit } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { contactPhone, contactPhoneLink } from "@/data/main/contact";
 import { generateLegalPageSEO } from "@/lib/configs/seo";
 import Link from "next/link";
 
@@ -25,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * to have been updated today tells the reader nothing about when its contents
  * were actually checked. Bump this by hand whenever the legal notice changes.
  */
-const LAST_REVIEWED = "2026-10-24";
+const LAST_REVIEWED = "2026-12-21";
 
 /** One flat field per block, the v7 card. */
 const block = "bg-surface p-6 lg:p-8";
@@ -76,6 +77,15 @@ export default async function Impressum() {
             >
               {t("contact.emailValue")}
             </Link>
+          </p>
+          <p className="mt-2 flex flex-wrap items-center gap-2">
+            <span className="font-medium">{t("contact.phone")}</span>
+            <a
+              href={contactPhoneLink}
+              className="font-semibold underline decoration-surface-2 decoration-2 underline-offset-[6px] transition-colors hover:decoration-foreground"
+            >
+              {contactPhone}
+            </a>
           </p>
         </section>
 

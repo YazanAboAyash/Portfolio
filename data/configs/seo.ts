@@ -4,6 +4,8 @@
  * @version 7.x.x
  */
 
+import { stackGroups } from "@/data/main/capabilitiesData";
+import { socialLinks } from "@/data/main/footerLinks";
 import type { TwitterCardType } from "@/types/configs/metadata";
 import type {
   SEOConfig,
@@ -24,6 +26,7 @@ export const OG_IMAGE_LABELS: Record<OgImageKey, string | null> = {
   projects: "Navigation.projects",
   aboutPortfolio: "Footer.links.aboutSite",
   mcp: "Footer.links.mcp",
+  feedback: "Navigation.feedback",
   legal: "Navigation.legal",
 };
 
@@ -117,46 +120,34 @@ const REGIONAL_KEYWORDS_EN = [
 // Base configuration with shared values to reduce duplication
 export const BASE_CONFIG = {
   author: "Yazan Abo-Ayash (ColdByDefault™)",
-  siteUrl: "https://www.coldbydefault.com",
-  siteName: "Yazan Abo-Ayash Portfolio © ColdByDefault™",
+  siteUrl: "https://coldbydefault.com",
+  siteName: "ColdByDefault",
   twitter: {
-    handle: "@ColdByDefault",
+    handle: "@ccoldbydefault",
     cardType: "summary_large_image" as TwitterCardType,
   },
   structured: {
     name: "Yazan Abo-Ayash",
     email: "contact@yazan-abo-ayash.de",
     github: "https://github.com/yazanaboayash",
+    // Every public profile, so search engines tie them to one person
+    sameAs: [
+      ...socialLinks.map((link) => link.href),
+      "https://github.com/coldbydefault",
+      "https://www.npmjs.com/package/@coldbydefault/next-seo-lite",
+    ],
+    // Tool names come from the stack shown on the home page, so the two lists
+    // cannot drift apart; only the concepts are listed here.
     skills: [
-      "React",
-      "Next.js",
-      "Node.js",
-      "Python",
-      "TypeScript",
-      "JavaScript",
-      "Express.js",
-      "PostgreSQL",
+      ...stackGroups.flatMap((group) => group.tools.map((tool) => tool.name)),
       "AI Engineering",
       "Large Language Models (LLM)",
       "RAG Systems",
-      "Workflow Automation",
-      "Docker",
-      "Git",
-      "Tailwind CSS",
-      "n8n",
+      "RAG with Source Citations",
       "AI Agents",
-      "Anthropic Claude API",
-      "Azure AI",
-      "Microsoft Entra ID",
-      "Azure Key Vault",
       "Context Engineering",
       "Prompt Engineering",
-      "RAG with Source Citations",
-      "pgvector",
-      "Drizzle ORM",
-      "Better Auth",
-      "Stripe",
-      "Model Context Protocol (MCP)",
+      "Workflow Automation",
       "Speech-to-Text and Text-to-Speech",
     ],
     // City + postal code only — the exact street address stays confined to the
@@ -173,13 +164,12 @@ export const BASE_CONFIG = {
 // English SEO Configuration
 export const seoConfigEN: SEOConfig = {
   title:
-    "Yazan Abo-Ayash | Full-Stack Developer & AI Engineer - ColdByDefault™",
+    "ColdByDefault | Yazan Abo-Ayash – Full-Stack Developer & AI Engineer",
   description:
-    "Full-Stack Developer & AI Engineer. Production web applications with Next.js and TypeScript, and the AI inside them: LLM features, RAG systems, AI agents and MCP servers.",
+    "ColdByDefault is Yazan Abo-Ayash, Full-Stack Developer & AI Engineer: production web apps with Next.js and TypeScript, RAG systems, AI agents and MCP servers.",
   keywords: [
     ...COMMON_ROLE_KEYWORDS_EN,
     ...COMMON_TECH_KEYWORDS.map((tech) => `${tech} Developer`),
-    "Computer Science Student",
     ...COMMON_CONCEPTS_EN,
     ...REGIONAL_KEYWORDS_EN,
   ],
@@ -187,7 +177,7 @@ export const seoConfigEN: SEOConfig = {
   locale: "en_US",
   alternateLocales: ["de_DE"],
   openGraph: {
-    title: "Yazan Abo-Ayash | Full-Stack Developer & AI Engineer",
+    title: "ColdByDefault | Yazan Abo-Ayash – Full-Stack Developer & AI Engineer",
     description:
       "Full-Stack Developer & AI Engineer building production web applications and LLM features: RAG systems, AI agents and MCP servers.",
     type: "website",
@@ -198,16 +188,16 @@ export const seoConfigEN: SEOConfig = {
     ...BASE_CONFIG.structured,
     jobTitle: "Full-Stack Developer & AI Engineer",
     description:
-      "Full-Stack Developer & AI Engineer specializing in Next.js, TypeScript, LLM applications, RAG systems, AI agents and MCP servers.",
+      "Full-Stack Developer & AI Engineer, known online as ColdByDefault, specializing in Next.js, TypeScript, LLM applications, RAG systems, AI agents and MCP servers.",
   },
 };
 
 // German SEO Configuration
 export const seoConfigDE: SEOConfig = {
   title:
-    "Yazan Abo-Ayash | Full-Stack-Entwickler & AI Engineer - ColdByDefault™",
+    "ColdByDefault | Yazan Abo-Ayash – Full-Stack-Entwickler & AI Engineer",
   description:
-    "Full-Stack-Entwickler & AI Engineer. Produktive Webanwendungen mit Next.js und TypeScript – und die KI darin: LLM-Features, RAG-Systeme, KI-Agenten und MCP-Server.",
+    "ColdByDefault ist Yazan Abo-Ayash, Full-Stack-Entwickler & AI Engineer: produktive Web-Apps mit Next.js und TypeScript, RAG-Systeme, KI-Agenten und MCP-Server.",
   keywords: [
     ...COMMON_ROLE_KEYWORDS_DE,
     ...COMMON_TECH_KEYWORDS.map((tech) => `${tech} Entwickler`),
@@ -225,7 +215,7 @@ export const seoConfigDE: SEOConfig = {
   locale: "de_DE",
   alternateLocales: ["en_US"],
   openGraph: {
-    title: "Yazan Abo-Ayash | Full-Stack-Entwickler & AI Engineer",
+    title: "ColdByDefault | Yazan Abo-Ayash – Full-Stack-Entwickler & AI Engineer",
     description:
       "Full-Stack-Entwickler & AI Engineer: produktive Webanwendungen und LLM-Features – RAG-Systeme, KI-Agenten und MCP-Server.",
     type: "website",
@@ -236,7 +226,7 @@ export const seoConfigDE: SEOConfig = {
     ...BASE_CONFIG.structured,
     jobTitle: "Full-Stack-Entwickler & AI Engineer",
     description:
-      "Full-Stack-Entwickler & AI Engineer, spezialisiert auf Next.js, TypeScript, LLM-Anwendungen, RAG-Systeme, KI-Agenten und MCP-Server.",
+      "Full-Stack-Entwickler & AI Engineer, online bekannt als ColdByDefault, spezialisiert auf Next.js, TypeScript, LLM-Anwendungen, RAG-Systeme, KI-Agenten und MCP-Server.",
   },
 };
 
@@ -296,40 +286,15 @@ export const legalPageContent: LegalPageContent = {
       path: "/impressum",
     },
   },
-  terms: {
-    en: {
-      title: "Terms of Service",
-      description: "Terms and conditions for using our website and services.",
-      keywords: [
-        "terms of service",
-        "terms and conditions",
-        "user agreement",
-        "legal terms",
-      ],
-      path: "/terms",
-    },
-    de: {
-      title: "Nutzungsbedingungen",
-      description:
-        "Allgemeine Geschäftsbedingungen für die Nutzung unserer Website und Dienste.",
-      keywords: [
-        "Nutzungsbedingungen",
-        "AGB",
-        "Nutzungsvereinbarung",
-        "rechtliche Bedingungen",
-      ],
-      path: "/terms",
-    },
-  },
 };
 
 // Media section content data
 export const mediaSectionContent: MediaSectionContent = {
   about: {
     en: {
-      title: "About Me - Full Stack Developer",
+      title: "About Me - Full-Stack Developer & AI Engineer",
       description:
-        "Learn more about my journey, philosophy, and passion for creating exceptional digital experiences. Currently interning at Avarno GmbH, specializing in Next.js, React, and modern web technologies.",
+        "About Yazan Abo-Ayash (ColdByDefault): full-stack developer and AI engineer, employed full-time at avarno GmbH and Botgenossen GmbH, working with Next.js, TypeScript, RAG systems and AI agents.",
       keywords: [
         "about",
         "developer",
@@ -337,14 +302,16 @@ export const mediaSectionContent: MediaSectionContent = {
         ...COMMON_TECH_KEYWORDS,
         "web development",
         "software engineer",
-        "Avarno GmbH",
+        "avarno GmbH",
+        "Botgenossen GmbH",
+        "ColdByDefault",
       ],
       path: "/about",
     },
     de: {
-      title: "Über Mich - Full Stack Entwickler",
+      title: "Über mich - Full-Stack-Entwickler & AI Engineer",
       description:
-        "Erfahren Sie mehr über meinen Werdegang, meine Philosophie und meine Leidenschaft für die Erstellung außergewöhnlicher digitaler Erlebnisse. Derzeit Praktikant bei Avarno GmbH, spezialisiert auf Next.js, React und moderne Webtechnologien.",
+        "Über Yazan Abo-Ayash (ColdByDefault): Full-Stack-Entwickler und AI Engineer, in Vollzeit bei der avarno GmbH und der Botgenossen GmbH, mit Next.js, TypeScript, RAG-Systemen und KI-Agenten.",
       keywords: [
         "über mich",
         "Entwickler",
@@ -352,7 +319,9 @@ export const mediaSectionContent: MediaSectionContent = {
         ...COMMON_TECH_KEYWORDS,
         "Webentwicklung",
         "Software Ingenieur",
-        "Avarno GmbH",
+        "avarno GmbH",
+        "Botgenossen GmbH",
+        "ColdByDefault",
       ],
       path: "/about",
     },
@@ -419,34 +388,20 @@ export const mediaSectionContent: MediaSectionContent = {
       path: "/projects",
     },
   },
-  library: {
+  feedback: {
     en: {
-      title: "Library - Code Resources & Components",
+      title: "Feedback",
       description:
-        "Browse through my collection of reusable components, code snippets, and development resources for modern web applications.",
-      keywords: [
-        "library",
-        "components",
-        "code resources",
-        "snippets",
-        "reusable",
-        "web development",
-      ],
-      path: "/library",
+        "Leave feedback about Yazan Abo-Ayash or this site, and read what other visitors said. Every entry is moderated and approved by hand.",
+      keywords: ["feedback", "visitor feedback", "testimonials"],
+      path: "/feedback",
     },
     de: {
-      title: "Bibliothek - Code Ressourcen & Komponenten",
+      title: "Feedback",
       description:
-        "Durchstöbern Sie meine Sammlung von wiederverwendbaren Komponenten, Code-Snippets und Entwicklungsressourcen für moderne Webanwendungen.",
-      keywords: [
-        "Bibliothek",
-        "Komponenten",
-        "Code Ressourcen",
-        "Snippets",
-        "wiederverwendbar",
-        "Webentwicklung",
-      ],
-      path: "/library",
+        "Geben Sie Feedback zu Yazan Abo-Ayash oder dieser Website und lesen Sie, was andere Besucher gesagt haben. Jeder Eintrag wird moderiert und von Hand freigegeben.",
+      keywords: ["Feedback", "Besucher-Feedback", "Referenzen"],
+      path: "/feedback",
     },
   },
   aboutPortfolio: {
