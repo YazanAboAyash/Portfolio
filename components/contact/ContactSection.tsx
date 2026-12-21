@@ -7,13 +7,15 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import {
   contactEmail,
   contactEmailLink,
   contactTopics,
 } from "@/data/main/contact";
+import { feedbackHref } from "@/data/configs/feedback";
 import { cardSurface, SectionHeading } from "@/components/visuals";
 import { cn } from "@/lib/utils";
 
@@ -98,6 +100,17 @@ export default function ContactSection({ className }: { className?: string }) {
           </span>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {t("availability")}
+          </p>
+          {/* Feedback has its own page; this is the way there from the home page */}
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {t("feedback.description")}{" "}
+            <Link
+              href={feedbackHref}
+              className="inline-flex items-center gap-1 font-semibold text-foreground underline decoration-surface-2 decoration-2 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            >
+              {t("feedback.label")}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </p>
         </div>
 

@@ -96,7 +96,7 @@ export function ProjectCard({ project, index: _index }: ProjectCardProps) {
               <span
                 className={cn(tagBase, "bg-emerald-700 font-semibold text-white")}
               >
-                {t("availableToBuy")}
+                {t("demoOnRequest")}
               </span>
             )}
           </div>

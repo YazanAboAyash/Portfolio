@@ -1,6 +1,7 @@
 {
   "Home": {
-    "companiesContributing": "Arbetar med"
+    "companiesContributing": "Arbetar med",
+    "companySince": "sedan {year}"
   },
   "Hero": {
     "fullStackDeveloper": "Fullstack-utvecklare & AI-ingenjör",
@@ -80,6 +81,10 @@
         "subject": "Hej från coldbydefault.com",
         "body": "Hej Yazan,\n\n"
       }
+    },
+    "feedback": {
+      "label": "Lämna feedback",
+      "description": "Beröm eller ärlig kritik, om mig eller om sajten."
     }
   },
   "Feedback": {
@@ -258,10 +263,10 @@
     "npmPackage": "npm",
     "liveDemo": "Live-demo",
     "featuredProject": "Utvalt projekt",
-    "availableToBuy": "Går att köpa",
+    "demoOnRequest": "Demo på begäran",
     "licenses": {
       "mit": "MIT-licens",
-      "commercial": "Kommersiell licens"
+      "commercial": "Stängd källkod"
     }
   },
   "Collaboration": {
@@ -302,10 +307,11 @@
     "contact": {
       "title": "Kontakt",
       "email": "E-post:",
-      "emailValue": "contact@yazan-abo-ayash.de"
+      "emailValue": "contact@yazan-abo-ayash.de",
+      "phone": "Telefon:"
     },
     "editorial": {
-      "title": "Redaktionellt ansvarig",
+      "title": "Redaktionellt ansvarig enligt § 18 st. 2 MStV",
       "name": "Yazan Abo-Ayash",
       "address": "Invalidengasse 4",
       "city": "68723 Schwetzingen"
@@ -342,9 +348,9 @@
       "title": "Kakor och lokal lagring",
       "description": "Webbplatsen sätter inga reklam- eller spårningskakor. Följande poster lagras på din enhet:",
       "locale": {
-        "title": "Språkinställning (kaka)",
-        "description": "Sparar det språk du har valt och det språk din webbläsare uppgav, så att rätt version visas vid ditt nästa besök.",
-        "retention": "Lagringstid: upp till 12 månader."
+        "title": "Språkinställning (kaka och lokal lagring)",
+        "description": "Sparar det språk du har valt och det språk din webbläsare uppgav, så att rätt version visas vid ditt nästa besök. En separat post i webbläsarens lagring noterar att identifieringen redan har gjorts, så att meddelandet om den bara visas en gång.",
+        "retention": "Lagringstid: kakan upp till 12 månader; lagringsposten tills du rensar din webbläsarlagring."
       },
       "theme": {
         "title": "Utseendeinställning (lokal lagring)",
@@ -398,18 +404,18 @@
     },
     "feedback": {
       "title": "Feedback från besökare",
-      "description": "Du kan lämna feedback på startsidan. Det är helt frivilligt.",
+      "description": "Du kan lämna feedback på feedbacksidan. Det är helt frivilligt.",
       "storedTitle": "Vad som sparas",
       "storedDescription": "Ämnet, ditt valfria betyg och namn, ditt meddelande, webbplatsens språk, om du godkände publicering samt resultatet av modereringen. Din IP-adress sparas inte: endast ett nyckelbaserat, envägs hashvärde sparas, så att antalet inlägg per dag kan begränsas och dubbletter kännas igen.",
       "moderationTitle": "Automatiserad moderering",
-      "moderationDescription": "Innan det sparas skickas ditt namn och meddelande till OpenAI för att kontrolleras för förolämpningar, svordomar, reklam, personuppgifter och annat innehåll som inte får publiceras. Förfrågningarna är märkta så att OpenAI varken sparar dem eller använder dem för träning. Kontrollen publicerar aldrig något på egen hand; den kan bara avvisa ett inlägg.",
+      "moderationDescription": "Innan det sparas skickas ditt namn och meddelande till OpenAI för att kontrolleras för förolämpningar, svordomar, reklam, personuppgifter och annat innehåll som inte får publiceras. Förfrågningarna är märkta så att OpenAI varken sparar dem eller använder dem för träning. Kontrollen publicerar aldrig något på egen hand; den kan bara avvisa ett inlägg. Ett inlägg kan avvisas automatiskt; om publicering beslutar alltid jag personligen. Detta har inga rättsliga följder för dig och påverkar dig inte på liknande sätt i betydande grad, och utgör därför inte automatiserat beslutsfattande enligt art. 22 GDPR.",
       "publicationTitle": "Publicering",
       "publicationDescription": "Feedback visas offentligt endast om du kryssat i rutan för publicering och jag har läst och godkänt den manuellt. Endast ämne, betyg, namn (om angivet), meddelande och datum visas. Du kan när som helst återkalla ditt samtycke genom att skriva till adressen ovan, så tar jag bort inlägget.",
       "legalBasis": "Rättslig grund: art. 6.1 a GDPR – ditt samtycke – för att publicera din feedback; art. 6.1 f GDPR för att spara och moderera den och förhindra missbruk, där mitt berättigade intresse är en webbplats fri från spam och kränkande innehåll."
     },
     "contact": {
-      "title": "Kontakt via e-post",
-      "description": "Kontaktknapparna på den här webbplatsen öppnar ditt eget e-postprogram med min adress ifylld; ett klick skickar ingenting till mig eller till någon tredje part. Om du sedan skriver till mig behandlar jag din e-postadress, ditt namn om du anger det och innehållet i ditt meddelande för att kunna besvara din förfrågan.",
+      "title": "Kontakt via e-post eller telefon",
+      "description": "Kontaktknapparna på den här webbplatsen öppnar ditt eget e-postprogram med min adress ifylld; ett klick skickar ingenting till mig eller till någon tredje part. Om du sedan skriver till mig behandlar jag din e-postadress, ditt namn om du anger det och innehållet i ditt meddelande för att kunna besvara din förfrågan. Om du i stället ringer numret som anges i den rättsliga informationen behandlar jag ditt telefonnummer och det du berättar för mig i samma syfte.",
       "legalBasis": "Rättslig grund: art. 6.1 f GDPR – mitt berättigade intresse av att besvara meddelanden som skickas till mig."
     },
     "recipients": {
@@ -425,6 +431,11 @@
         "purpose": "Genererar AI-assistentens svar och kontrollerar besökarnas feedback innan den sparas.",
         "location": "USA."
       },
+      "neon": {
+        "name": "Databricks, Inc. (Neon)",
+        "purpose": "Driver databasen där feedback och, med ditt samtycke, konversationer med assistenten sparas.",
+        "location": "Databas i Frankfurt, Tyskland (AWS eu-central-1); leverantören är etablerad i USA."
+      },
       "squarespace": {
         "name": "Squarespace, Inc.",
         "purpose": "Tar emot meddelanden som skickas till kontaktadressen och vidarebefordrar dem till min inkorg.",
@@ -436,7 +447,7 @@
         "location": "Irland; uppgifter kan även behandlas i USA."
       },
       "transfersTitle": "Överföringar till tredjeland",
-      "transfersDescription": "Vercel, OpenAI och Squarespace är etablerade i USA, och även Google kan behandla uppgifter där, vilket innebär att dina uppgifter kan överföras utanför EU/EES. Vercel och OpenAI erbjuder var och en ett personuppgiftsbiträdesavtal som innehåller Europeiska kommissionens standardavtalsklausuler; om en leverantör dessutom är certifierad enligt EU-US Data Privacy Framework gäller den certifieringen som komplement. Squarespace och Google behandlar e-post till kontaktadressen enligt sina egna villkor och integritetspolicyer. Trots dessa skyddsåtgärder kan amerikanska myndigheter ha åtkomsträttigheter som inte motsvarar europeisk standard, och det kan vara svårare att hävda dina rättigheter där än inom EU. Vill du undvika detta är det bara att låta bli assistenten – resten av webbplatsen fungerar utan den – och skriva till mig per post till adressen högst upp på den här sidan i stället för via e-post."
+      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) och Squarespace är etablerade i USA, och även Google kan behandla uppgifter där, vilket innebär att dina uppgifter kan överföras utanför EU/EES. Vercel, OpenAI och Databricks erbjuder var och en ett personuppgiftsbiträdesavtal som innehåller Europeiska kommissionens standardavtalsklausuler; om en leverantör dessutom är certifierad enligt EU-US Data Privacy Framework gäller den certifieringen som komplement. Squarespace och Google behandlar e-post till kontaktadressen enligt sina egna villkor och integritetspolicyer. Trots dessa skyddsåtgärder kan amerikanska myndigheter ha åtkomsträttigheter som inte motsvarar europeisk standard, och det kan vara svårare att hävda dina rättigheter där än inom EU. Vill du undvika detta är det bara att låta bli assistenten – resten av webbplatsen fungerar utan den – och skriva till mig per post till adressen högst upp på den här sidan i stället för via e-post."
     },
     "retention": {
       "title": "Lagringstid",
@@ -477,7 +488,7 @@
       "name": "Yazan Abo-Ayash",
       "title": "Fullstack-utvecklare och AI-ingenjör i Tyskland."
     },
-    "intro": "Hej, jag heter Yazan. Jag bygger webbapplikationer från början till slut, och AI-systemen som körs i dem.",
+    "intro": "Hej, jag heter Yazan och kallar mig ColdByDefault på nätet. Jag bygger webbapplikationer från början till slut, och AI-systemen som körs i dem.",
     "focusTitle": "Aktuellt fokus",
     "currentFocusItems": [
       "Fullstack-webbappar med Next.js och TypeScript",
@@ -510,7 +521,7 @@
     },
     "availability": {
       "title": "Heltidsanställd — tar inte emot externa uppdrag",
-      "description": "Jag arbetar heltid som utvecklare och är fullbokad det kommande året, så jag tar inte emot frilans- eller kunduppdrag. För allt annat – en tjänst, en fråga om mitt arbete eller bara för att säga hej – är min inkorg öppen."
+      "description": "Jag arbetar heltid som utvecklare och är fullbokad, så jag tar inte emot frilans- eller kunduppdrag. För allt annat – en tjänst, en fråga om mitt arbete eller bara för att säga hej – är min inkorg öppen."
     },
     "explore": {
       "title": "Titta dig omkring",
@@ -685,8 +696,7 @@
       "cert": "Certifieringar",
       "github": "GitHub",
       "capabilities": "Förmågor",
-      "contact": "Kontakt",
-      "feedback": "Feedback"
+      "contact": "Kontakt"
     }
   },
   "Search": {

@@ -40,7 +40,7 @@ export const certifications = [
     id: 2,
     title: "KI KOMPETENZ SCHULUNG",
     image: "/assets/cer/cer4.png",
-    issuer: "AI training Institute",
+    issuer: "AI Training Institute",
     description: "KI KOMPETENZ SCHULUNG GEMÄSS ARTIKEL 4 EU AI ACT",
     descriptionKey: "kiKompetenzSchulung",
     date: "2025",

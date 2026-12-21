@@ -8,6 +8,7 @@ const publicRoutes = [
   "/about-portfolio",
   "/projects",
   "/blog",
+  "/feedback",
   "/impressum",
   "/privacy",
 ] as const;

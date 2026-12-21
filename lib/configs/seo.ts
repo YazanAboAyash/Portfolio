@@ -31,31 +31,49 @@ function getConfigByLocale(locale: string = "en"): SEOConfig {
   return locale === "de" ? seoConfigDE : seoConfigEN;
 }
 
+/**
+ * The site and the person behind it, linked by `@id`. The `WebSite` block is
+ * where search engines read the site name from, and `alternateName` ties the
+ * handle "ColdByDefault" to the person.
+ */
 export function generateStructuredData(config: SEOConfig) {
+  const personId = `${config.siteUrl}/#person`;
+
   return {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: config.structured.name,
-    jobTitle: config.structured.jobTitle,
-    description: config.structured.description,
-    url: config.siteUrl,
-    image: `${config.siteUrl}${config.openGraph.image}`,
-    email: config.structured.email,
-    sameAs: [
-      config.structured.github,
-      ...(config.structured.linkedIn ? [config.structured.linkedIn] : []),
-    ],
-    knowsAbout: config.structured.skills,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: config.structured.address.locality,
-      postalCode: config.structured.address.postalCode,
-      addressRegion: config.structured.address.region,
-      addressCountry: config.structured.address.country,
-    },
-    worksFor: [
-      { "@type": "Organization", name: "Botgenossen GmbH" },
-      { "@type": "Organization", name: "Avarno GmbH" },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${config.siteUrl}/#website`,
+        url: config.siteUrl,
+        name: config.siteName,
+        alternateName: ["Cold By Default", config.structured.name],
+        publisher: { "@id": personId },
+      },
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: config.structured.name,
+        alternateName: config.siteName,
+        jobTitle: config.structured.jobTitle,
+        description: config.structured.description,
+        url: config.siteUrl,
+        image: `${config.siteUrl}${config.openGraph.image}`,
+        email: config.structured.email,
+        sameAs: config.structured.sameAs,
+        knowsAbout: config.structured.skills,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: config.structured.address.locality,
+          postalCode: config.structured.address.postalCode,
+          addressRegion: config.structured.address.region,
+          addressCountry: config.structured.address.country,
+        },
+        worksFor: [
+          { "@type": "Organization", name: "Botgenossen GmbH" },
+          { "@type": "Organization", name: "avarno GmbH" },
+        ],
+      },
     ],
   };
 }
@@ -115,7 +133,7 @@ export function generateBlogSEO(blog: Blog, locale: string = "en"): BlogSEO {
       publisher: {
         "@type": "Organization",
         name: config.siteName,
-        logo: `${baseUrl}/logo.png`,
+        logo: `${baseUrl}/logoLight.png`,
       },
       datePublished:
         blog.publishedAt?.toISOString() || blog.createdAt.toISOString(),
@@ -194,8 +212,8 @@ function buildCommonMetadata(
  * Generate SEO metadata for the homepage.
  *
  * Can't reuse `buildCommonMetadata` as-is: `config.title` here is already the
- * complete homepage title (e.g. "Yazan Abo-Ayash | Full Stack Developer
- * Portfolio - ColdByDefault™"), while `buildCommonMetadata` appends
+ * complete homepage title (e.g. "ColdByDefault | Yazan Abo-Ayash – Full-Stack
+ * Developer & AI Engineer"), while `buildCommonMetadata` appends
  * `| ${siteName}` on top of whatever title it's given — that would double up
  * the site name. This mirrors `buildCommonMetadata`'s shape otherwise.
  */
@@ -254,7 +272,7 @@ export function generateHomeSEO(locale: string = "en") {
 }
 
 /**
- * Generate SEO metadata for legal pages (privacy, terms, impressum)
+ * Generate SEO metadata for legal pages (privacy, impressum)
  */
 export function generateLegalPageSEO(
   pageType: LegalPageType,
@@ -287,10 +305,7 @@ export function generateMediaSectionSEO(
   const currentLang = locale === "de" ? "de" : "en";
   const content = mediaSectionContent[section][currentLang];
   const canonicalUrl = `${config.siteUrl}${content.path}`;
-  // "library" has no page of its own, so it has no card either
-  const imageUrl = `${config.siteUrl}${ogImagePath(
-    section === "library" ? "home" : section,
-  )}`;
+  const imageUrl = `${config.siteUrl}${ogImagePath(section)}`;
 
   return buildCommonMetadata(
     content.title,

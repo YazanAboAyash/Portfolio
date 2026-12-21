@@ -1,6 +1,7 @@
 {
   "Home": {
-    "companiesContributing": "Trabajando con"
+    "companiesContributing": "Trabajando con",
+    "companySince": "desde {year}"
   },
   "Hero": {
     "fullStackDeveloper": "Desarrollador Full-Stack e Ingeniero de IA",
@@ -80,6 +81,10 @@
         "subject": "Hola desde coldbydefault.com",
         "body": "Hola, Yazan:\n\n"
       }
+    },
+    "feedback": {
+      "label": "Dejar una opinión",
+      "description": "Elogios o críticas sinceras, sobre mí o sobre este sitio."
     }
   },
   "Feedback": {
@@ -258,10 +263,10 @@
     "npmPackage": "npm",
     "liveDemo": "Demo en vivo",
     "featuredProject": "Proyecto destacado",
-    "availableToBuy": "Disponible para compra",
+    "demoOnRequest": "Demo bajo petición",
     "licenses": {
       "mit": "Licencia MIT",
-      "commercial": "Licencia comercial"
+      "commercial": "Código cerrado"
     }
   },
   "Collaboration": {
@@ -302,10 +307,11 @@
     "contact": {
       "title": "Contacto",
       "email": "Correo electrónico:",
-      "emailValue": "contact@yazan-abo-ayash.de"
+      "emailValue": "contact@yazan-abo-ayash.de",
+      "phone": "Teléfono:"
     },
     "editorial": {
-      "title": "Responsable editorial",
+      "title": "Responsable editorial conforme al § 18, apdo. 2 MStV",
       "name": "Yazan Abo-Ayash",
       "address": "Invalidengasse 4",
       "city": "68723 Schwetzingen"
@@ -342,9 +348,9 @@
       "title": "Cookies y almacenamiento local",
       "description": "Este sitio no instala cookies publicitarias ni de seguimiento. En su dispositivo se almacenan las siguientes entradas:",
       "locale": {
-        "title": "Preferencia de idioma (cookie)",
-        "description": "Guarda el idioma que ha seleccionado y el idioma declarado por su navegador, para mostrarle la versión correcta en su próxima visita.",
-        "retention": "Conservación: hasta 12 meses."
+        "title": "Preferencia de idioma (cookie y almacenamiento local)",
+        "description": "Guarda el idioma que ha seleccionado y el idioma declarado por su navegador, para mostrarle la versión correcta en su próxima visita. Otra entrada en el almacenamiento de su navegador registra que esta detección ya se ha realizado, para que el aviso correspondiente aparezca una sola vez.",
+        "retention": "Conservación: la cookie hasta 12 meses; la entrada de almacenamiento hasta que borre el almacenamiento de su navegador."
       },
       "theme": {
         "title": "Preferencia de apariencia (almacenamiento local)",
@@ -398,18 +404,18 @@
     },
     "feedback": {
       "title": "Opiniones de los visitantes",
-      "description": "Puede dejar su opinión en la página de inicio. Hacerlo es totalmente voluntario.",
+      "description": "Puede dejar su opinión en la página de opiniones. Hacerlo es totalmente voluntario.",
       "storedTitle": "Qué se almacena",
       "storedDescription": "El tema, su valoración y su nombre opcionales, su mensaje, el idioma del sitio, si aceptó la publicación y el resultado de la moderación. Su dirección IP no se almacena: solo se guarda un hash unidireccional con clave, para poder limitar el número de envíos diarios y reconocer duplicados.",
       "moderationTitle": "Moderación automatizada",
-      "moderationDescription": "Antes de almacenarse, su nombre y su mensaje se envían a OpenAI para comprobar si contienen insultos, lenguaje vulgar, publicidad, datos personales u otro contenido que no deba publicarse. Las solicitudes se marcan para que OpenAI no las almacene ni las utilice para entrenar. Esta comprobación nunca publica nada por sí sola; solo puede rechazar una entrada.",
+      "moderationDescription": "Antes de almacenarse, su nombre y su mensaje se envían a OpenAI para comprobar si contienen insultos, lenguaje vulgar, publicidad, datos personales u otro contenido que no deba publicarse. Las solicitudes se marcan para que OpenAI no las almacene ni las utilice para entrenar. Esta comprobación nunca publica nada por sí sola; solo puede rechazar una entrada. Una entrada puede rechazarse de forma automática; sobre su publicación decido siempre yo personalmente. Esto no produce efectos jurídicos sobre usted ni le afecta significativamente de modo similar, por lo que no constituye una decisión automatizada en el sentido del art. 22 del RGPD.",
       "publicationTitle": "Publicación",
       "publicationDescription": "Una opinión solo se muestra públicamente si marcó la casilla de publicación y yo la he leído y aprobado manualmente. Solo se muestran el tema, la valoración, el nombre (si lo indicó), el mensaje y la fecha. Puede retirar su consentimiento en cualquier momento escribiendo a la dirección indicada arriba, y eliminaré la entrada.",
       "legalBasis": "Base jurídica: art. 6.1.a del RGPD —su consentimiento— para publicar su opinión; art. 6.1.f del RGPD para almacenarla, moderarla y prevenir abusos, siendo mi interés legítimo un sitio libre de spam y contenido ofensivo."
     },
     "contact": {
-      "title": "Contacto por correo electrónico",
-      "description": "Los botones de contacto de este sitio abren su propio programa de correo con mi dirección ya indicada; al pulsarlos no se envía nada ni a mí ni a terceros. Si después me escribe, trato su dirección de correo electrónico, su nombre si lo facilita y el contenido de su mensaje para responder a su consulta.",
+      "title": "Contacto por correo electrónico o teléfono",
+      "description": "Los botones de contacto de este sitio abren su propio programa de correo con mi dirección ya indicada; al pulsarlos no se envía nada ni a mí ni a terceros. Si después me escribe, trato su dirección de correo electrónico, su nombre si lo facilita y el contenido de su mensaje para responder a su consulta. Si en su lugar llama al número indicado en el aviso legal, trato su número de teléfono y lo que me comunique con la misma finalidad.",
       "legalBasis": "Base jurídica: art. 6.1.f del RGPD — mi interés legítimo en responder a los mensajes que se me dirigen."
     },
     "recipients": {
@@ -425,6 +431,11 @@
         "purpose": "Genera las respuestas del asistente de IA y revisa las opiniones de los visitantes antes de almacenarlas.",
         "location": "Estados Unidos."
       },
+      "neon": {
+        "name": "Databricks, Inc. (Neon)",
+        "purpose": "Opera la base de datos en la que se almacenan las opiniones y, con su consentimiento, las conversaciones con el asistente.",
+        "location": "Base de datos en Fráncfort, Alemania (AWS eu-central-1); el proveedor está establecido en Estados Unidos."
+      },
       "squarespace": {
         "name": "Squarespace, Inc.",
         "purpose": "Recibe los mensajes enviados a la dirección de contacto y los reenvía a mi buzón.",
@@ -436,7 +447,7 @@
         "location": "Irlanda; los datos también pueden tratarse en Estados Unidos."
       },
       "transfersTitle": "Transferencias a terceros países",
-      "transfersDescription": "Vercel, OpenAI y Squarespace están establecidos en Estados Unidos, y Google también puede tratar datos allí, por lo que sus datos pueden transferirse fuera de la UE/EEE. Vercel y OpenAI ofrecen cada uno un contrato de encargo del tratamiento que incorpora las cláusulas contractuales tipo de la Comisión Europea; cuando un proveedor dispone además de certificación conforme al Marco de Privacidad de Datos UE-EE. UU., dicha certificación se aplica adicionalmente. Squarespace y Google tratan los correos enviados a la dirección de contacto conforme a sus propias condiciones y políticas de privacidad. Pese a estas garantías, las autoridades estadounidenses pueden tener facultades de acceso que no se corresponden con los estándares europeos, y hacer valer allí sus derechos puede resultar más difícil que en la UE. Si prefiere evitarlo, basta con que no utilice el asistente —el resto del sitio funciona sin él— y me escriba por correo postal a la dirección indicada al principio de esta página en lugar de por correo electrónico."
+      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) y Squarespace están establecidos en Estados Unidos, y Google también puede tratar datos allí, por lo que sus datos pueden transferirse fuera de la UE/EEE. Vercel, OpenAI y Databricks ofrecen cada uno un contrato de encargo del tratamiento que incorpora las cláusulas contractuales tipo de la Comisión Europea; cuando un proveedor dispone además de certificación conforme al Marco de Privacidad de Datos UE-EE. UU., dicha certificación se aplica adicionalmente. Squarespace y Google tratan los correos enviados a la dirección de contacto conforme a sus propias condiciones y políticas de privacidad. Pese a estas garantías, las autoridades estadounidenses pueden tener facultades de acceso que no se corresponden con los estándares europeos, y hacer valer allí sus derechos puede resultar más difícil que en la UE. Si prefiere evitarlo, basta con que no utilice el asistente —el resto del sitio funciona sin él— y me escriba por correo postal a la dirección indicada al principio de esta página en lugar de por correo electrónico."
     },
     "retention": {
       "title": "Plazos de conservación",
@@ -477,7 +488,7 @@
       "name": "Yazan Abo-Ayash",
       "title": "Desarrollador full-stack e ingeniero de IA en Alemania."
     },
-    "intro": "Hola, soy Yazan. Desarrollo aplicaciones web de principio a fin y los sistemas de IA que funcionan dentro de ellas.",
+    "intro": "Hola, soy Yazan, conocido en línea como ColdByDefault. Desarrollo aplicaciones web de principio a fin y los sistemas de IA que funcionan dentro de ellas.",
     "focusTitle": "Enfoque actual",
     "currentFocusItems": [
       "Aplicaciones web full-stack con Next.js y TypeScript",
@@ -510,7 +521,7 @@
     },
     "availability": {
       "title": "Empleado a tiempo completo — sin proyectos externos",
-      "description": "Trabajo a tiempo completo como desarrollador y tengo la agenda completa para el próximo año, así que no acepto proyectos freelance ni de clientes. Para cualquier otra cosa —un puesto, una pregunta sobre mi trabajo o simplemente saludar—, mi bandeja de entrada está abierta."
+      "description": "Trabajo a tiempo completo como desarrollador y tengo la agenda completa, así que no acepto proyectos freelance ni de clientes. Para cualquier otra cosa —un puesto, una pregunta sobre mi trabajo o simplemente saludar—, mi bandeja de entrada está abierta."
     },
     "explore": {
       "title": "Eche un vistazo",
@@ -685,8 +696,7 @@
       "cert": "Certificaciones",
       "github": "GitHub",
       "capabilities": "Capacidades",
-      "contact": "Contacto",
-      "feedback": "Opiniones"
+      "contact": "Contacto"
     }
   },
   "Search": {

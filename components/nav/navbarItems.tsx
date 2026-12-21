@@ -25,7 +25,7 @@ import LanguageSwitcher from "@/components/languages/language-switcher";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { contactSectionHref } from "@/data/main/contact";
-import { feedbackSectionHref } from "@/data/configs/feedback";
+import { feedbackHref } from "@/data/configs/feedback";
 import { useIsApplePlatform } from "@/hooks/use-search-palette";
 
 interface NavItem {
@@ -69,7 +69,7 @@ export function useNavItems(): NavItem[] {
     },
     {
       name: t("feedback"),
-      href: feedbackSectionHref,
+      href: feedbackHref,
       icon: MessageSquareHeart,
     },
     {

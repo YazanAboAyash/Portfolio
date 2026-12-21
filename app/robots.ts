@@ -5,9 +5,10 @@
  */
 
 import type { MetadataRoute } from "next";
+import { BASE_CONFIG } from "@/data/configs/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://www.coldbydefault.com";
+  const baseUrl = BASE_CONFIG.siteUrl;
   // Named bots skip the "*" group entirely, so each one repeats this list
   const disallow = [
     "/admin/",
@@ -28,6 +29,7 @@ export default function robots(): MetadataRoute.Robots {
           "/blog",
           "/about-portfolio",
           "/mcp",
+          "/feedback",
           "/privacy",
           "/impressum",
         ],

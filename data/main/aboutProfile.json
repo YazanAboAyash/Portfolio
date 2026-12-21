@@ -1,7 +1,6 @@
 {
   "meta": {
-    "version": "5.3.8",
-    "lastUpdated": "2026-10-24",
+    "lastUpdated": "2026-12-21",
     "author": "Yazan Abo-Ayash",
     "description": "Comprehensive about data structure for portfolio website"
   },
@@ -10,7 +9,7 @@
     "title": "Full-Stack Developer & AI Engineer — web applications and the AI inside them",
     "currentRole": {
       "position": "Full-Stack Developer & AI Engineer",
-      "company": "Botgenossen GmbH, Avarno GmbH",
+      "company": "Botgenossen GmbH, avarno GmbH",
       "responsibilities": [
         "RAG systems and chatbots that cite their sources — text and video",
         "Context engineering and prompt engineering for LLM features",
@@ -31,7 +30,7 @@
     "previousExperience": [
       {
         "position": "Software Development Intern",
-        "company": "Avarno GmbH",
+        "company": "avarno GmbH",
         "duration": "2025",
         "type": "Internship"
       }
@@ -40,56 +39,48 @@
   "skills": {
     "frontend": [
       {
-        "name": "Next.js",
-        "level": "Intermediate",
-        "yearsOfExperience": 1.5
+        "name": "Next.js"
       },
       {
-        "name": "React",
-        "level": "Intermediate",
-        "yearsOfExperience": 2
+        "name": "React"
       },
       {
-        "name": "TypeScript",
-        "level": "Intermediate",
-        "yearsOfExperience": 2
+        "name": "TypeScript"
       },
       {
-        "name": "JavaScript",
-        "level": "Advanced",
-        "yearsOfExperience": 2.5
+        "name": "JavaScript"
       },
       {
-        "name": "HTML/CSS",
-        "level": "Advanced",
-        "yearsOfExperience": 3
+        "name": "HTML/CSS"
       },
       {
-        "name": "Tailwind CSS",
-        "level": "Advanced",
-        "yearsOfExperience": 2
+        "name": "Tailwind CSS"
+      },
+      {
+        "name": "Vite"
+      },
+      {
+        "name": "shadcn/ui"
+      },
+      {
+        "name": "Zod"
+      },
+      {
+        "name": "next-intl"
       }
     ],
     "backend": [
       {
-        "name": "Node.js",
-        "level": "Intermediate",
-        "yearsOfExperience": 2
+        "name": "Node.js"
       },
       {
-        "name": "API Development",
-        "level": "Intermediate",
-        "yearsOfExperience": 2
+        "name": "API Development"
       },
       {
-        "name": "PostgreSQL",
-        "level": "Intermediate",
-        "yearsOfExperience": 1.5
+        "name": "PostgreSQL"
       },
       {
-        "name": "Prisma ORM",
-        "level": "Intermediate",
-        "yearsOfExperience": 1.5
+        "name": "Prisma ORM"
       },
       {
         "name": "Drizzle ORM",
@@ -98,20 +89,31 @@
       {
         "name": "Better Auth",
         "description": "Self-hosted authentication, sessions and SSO for Next.js apps"
+      },
+      {
+        "name": "Python"
+      },
+      {
+        "name": "Neon"
+      },
+      {
+        "name": "pgvector"
+      },
+      {
+        "name": "Auth.js"
+      },
+      {
+        "name": "Clerk"
       }
     ],
     "ai": {
       "conversational": [
         {
           "name": "AI Chatbots",
-          "level": "Intermediate",
-          "yearsOfExperience": 1,
           "description": "Building conversational AI assistants for customer support and internal tools"
         },
         {
           "name": "LLM Integration",
-          "level": "Intermediate",
-          "yearsOfExperience": 1,
           "description": "Integrating OpenAI, the Anthropic Claude API, Azure AI (Azure OpenAI), and other LLM APIs"
         },
         {
@@ -122,8 +124,6 @@
       "rag": [
         {
           "name": "RAG Systems",
-          "level": "Intermediate",
-          "yearsOfExperience": 1,
           "description": "Retrieval-Augmented Generation systems for knowledge bases and documentation"
         },
         {
@@ -132,28 +132,20 @@
         },
         {
           "name": "Vector Databases",
-          "level": "Basic",
-          "yearsOfExperience": 0.5,
           "description": "Working with embeddings and semantic search in PostgreSQL with pgvector"
         }
       ],
       "automation": [
         {
           "name": "Workflow Automation",
-          "level": "Intermediate",
-          "yearsOfExperience": 1.5,
           "description": "Automating repetitive business processes with AI-powered workflows in n8n and custom code"
         },
         {
           "name": "AI Agents",
-          "level": "Intermediate",
-          "yearsOfExperience": 1,
           "description": "Building autonomous and agentic AI workflows with tool calling for task automation and decision-making"
         },
         {
           "name": "Model Context Protocol",
-          "level": "Basic",
-          "yearsOfExperience": 0.5,
           "description": "Implementing MCP servers for AI tool integration, including GitHub MCP"
         }
       ],
@@ -166,12 +158,32 @@
           "name": "Prompt Engineering",
           "description": "Designing and iterating system and task prompts for reliable, testable model behaviour"
         }
+      ],
+      "providers": [
+        {
+          "name": "OpenAI"
+        },
+        {
+          "name": "Anthropic Claude"
+        },
+        {
+          "name": "Azure AI"
+        },
+        {
+          "name": "Ollama"
+        },
+        {
+          "name": "Hugging Face"
+        },
+        {
+          "name": "ElevenLabs"
+        },
+        {
+          "name": "GitHub Copilot"
+        }
       ]
     },
     "integrations": [
-      {
-        "name": "Google Workspace"
-      },
       {
         "name": "GitHub Apps & MCP"
       },
@@ -190,35 +202,55 @@
     ],
     "tools": [
       {
-        "name": "Git",
-        "level": "Advanced",
-        "yearsOfExperience": 2.5
+        "name": "Git"
       },
       {
-        "name": "GitHub",
-        "level": "Advanced",
-        "yearsOfExperience": 2.5
+        "name": "GitHub"
       },
       {
-        "name": "VS Code",
-        "level": "Expert",
-        "yearsOfExperience": 3
+        "name": "VS Code"
       },
       {
-        "name": "Figma",
-        "level": "Basic",
-        "yearsOfExperience": 1
-      },
-      {
-        "name": "Docker",
-        "level": "Basic",
-        "yearsOfExperience": 1
+        "name": "Docker"
       },
       {
         "name": "pnpm"
       },
       {
         "name": "n8n"
+      },
+      {
+        "name": "GitHub Actions"
+      },
+      {
+        "name": "Kubernetes"
+      },
+      {
+        "name": "Ubuntu Server"
+      },
+      {
+        "name": "Nginx"
+      },
+      {
+        "name": "Vercel"
+      },
+      {
+        "name": "Netlify"
+      },
+      {
+        "name": "Hetzner"
+      },
+      {
+        "name": "npm"
+      },
+      {
+        "name": "Playwright"
+      },
+      {
+        "name": "Notion"
+      },
+      {
+        "name": "Linear"
       }
     ],
     "azure": [

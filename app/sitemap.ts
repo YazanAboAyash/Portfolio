@@ -5,9 +5,10 @@
  */
 
 import type { MetadataRoute } from "next";
+import { BASE_CONFIG } from "@/data/configs/seo";
 import { getBlogs } from "@/lib/hubs/blogs";
 
-const baseUrl = "https://www.coldbydefault.com";
+const baseUrl = BASE_CONFIG.siteUrl;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -46,6 +47,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/feedback`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.5,
     },
     {
       url: `${baseUrl}/privacy`,

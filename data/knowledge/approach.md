@@ -14,7 +14,7 @@ Yazan likes working with RAG, AI agents and MCP. He thinks MCP is good as it is 
 
 ## A lesson learned the hard way
 
-This portfolio first went live without a privacy policy, terms of use and the other legal pages. Since then, Yazan treats privacy and legal requirements as part of the build from day one, not something added after launch.
+This portfolio first went live without a privacy policy and a legal notice. Since then, Yazan treats privacy and legal requirements as part of the build from day one, not something added after launch.
 
 ## What he is learning next
 

@@ -26,7 +26,6 @@ const SECTION_IDS = [
   "github",
   "cert",
   "contact",
-  "feedback",
 ] as const;
 
 /**

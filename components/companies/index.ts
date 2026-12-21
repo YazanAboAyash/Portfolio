@@ -6,7 +6,6 @@
 
 export {
   CompanyBanner,
-  CompanyBannerMinimal,
   type CompanyLogo,
   companiesData,
 } from "./CompanyBanner";

@@ -28,7 +28,7 @@ import Link from "next/link";
  * to have been updated today tells the reader nothing about when its contents
  * were actually checked. Bump this by hand whenever the policy text changes.
  */
-const LAST_REVIEWED = "2026-10-31";
+const LAST_REVIEWED = "2026-12-21";
 
 /**
  * Section order for the whole notice. The table of contents, the numbering and
@@ -321,7 +321,9 @@ export default async function Privacy() {
           <Section id="recipients" title={t("recipients.title")}>
             <Prose>{t("recipients.description")}</Prose>
             <div className="space-y-3">
-              {(["vercel", "openai", "squarespace", "google"] as const).map(
+              {(
+                ["vercel", "openai", "neon", "squarespace", "google"] as const
+              ).map(
                 (key) => (
                   <Item
                     key={key}
