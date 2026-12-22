@@ -447,15 +447,15 @@
         "location": "Irland; eine Verarbeitung kann auch in den Vereinigten Staaten erfolgen."
       },
       "transfersTitle": "Übermittlung in Drittländer",
-      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) und Squarespace sind in den Vereinigten Staaten ansässig, und auch Google kann Daten dort verarbeiten; Ihre Daten können daher außerhalb der EU/des EWR übermittelt werden. Vercel, OpenAI und Databricks stellen jeweils einen Auftragsverarbeitungsvertrag mit den Standardvertragsklauseln der Europäischen Kommission bereit; soweit ein Anbieter zusätzlich nach dem EU-US Data Privacy Framework zertifiziert ist, gilt diese Zertifizierung ergänzend. Squarespace und Google verarbeiten E-Mails an die Kontaktadresse nach ihren eigenen Bedingungen und Datenschutzhinweisen. Trotz dieser Garantien können US-Behörden Zugriffsrechte haben, die europäischen Standards nicht entsprechen, und die Durchsetzung Ihrer Rechte kann dort schwieriger sein als in der EU. Wenn Sie das vermeiden möchten, nutzen Sie den Assistenten einfach nicht – die übrige Website funktioniert auch ohne ihn – und schreiben Sie mir statt per E-Mail per Post an die oben auf dieser Seite genannte Anschrift."
+      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) und Squarespace sind in den Vereinigten Staaten ansässig, und auch Google kann Daten dort verarbeiten; Ihre Daten können daher außerhalb der EU/des EWR übermittelt werden. Vercel ist nach dem EU-US Data Privacy Framework zertifiziert und verarbeitet Daten nach seinen eigenen Bedingungen und Datenschutzhinweisen. OpenAI und Databricks stellen jeweils einen Auftragsverarbeitungsvertrag mit den Standardvertragsklauseln der Europäischen Kommission bereit; soweit ein Anbieter zusätzlich nach dem EU-US Data Privacy Framework zertifiziert ist, gilt diese Zertifizierung ergänzend. Squarespace und Google verarbeiten E-Mails an die Kontaktadresse nach ihren eigenen Bedingungen und Datenschutzhinweisen. Trotz dieser Garantien können US-Behörden Zugriffsrechte haben, die europäischen Standards nicht entsprechen, und die Durchsetzung Ihrer Rechte kann dort schwieriger sein als in der EU. Wenn Sie das vermeiden möchten, nutzen Sie den Assistenten einfach nicht – die übrige Website funktioniert auch ohne ihn – und schreiben Sie mir statt per E-Mail per Post an die oben auf dieser Seite genannte Anschrift."
     },
     "retention": {
       "title": "Speicherdauer",
       "description": "Ich speichere personenbezogene Daten nur so lange, wie es für den Zweck der Erhebung erforderlich ist oder gesetzliche Aufbewahrungspflichten es verlangen.",
       "serverLogs": "Hosting- und Anfrageprotokolle werden von Vercel für den in dessen eigener Aufbewahrungsrichtlinie festgelegten Zeitraum gespeichert; eigene Zugriffsprotokolle führe ich nicht.",
       "chatSessions": "Mein Server hält eine Assistenten-Unterhaltung nur so lange vor, wie die Beantwortung der Nachricht dauert. Nach dem Versand der Antwort verbleibt nichts von dem Austausch auf dem Server, sofern Sie der Speicherung nicht zugestimmt haben.",
-      "chatRecords": "Mit Ihrer Einwilligung in der Datenbank gespeicherte Unterhaltungen werden derzeit im Rahmen einer manuellen Durchsicht gelöscht und nicht nach einem festen automatischen Zeitplan. Sie können die Löschung jederzeit unter der oben genannten Adresse verlangen; ich komme dem unverzüglich nach.",
-      "feedback": "Feedback wird aufbewahrt, bis Sie die Löschung verlangen oder ich es bei der Durchsicht lösche. Von der Moderation abgelehnte Einträge werden bei der manuellen Durchsicht gelöscht.",
+      "chatRecords": "Mit Ihrer Einwilligung in der Datenbank gespeicherte Unterhaltungen werden spätestens 90 Tage nach der letzten Nachricht gelöscht. Sie können die Löschung jederzeit unter der oben genannten Adresse verlangen; ich komme dem unverzüglich nach.",
+      "feedback": "Feedback wird aufbewahrt, bis Sie die Löschung verlangen oder ich es bei der Durchsicht lösche. Von der Moderation oder von mir abgelehnte Einträge werden spätestens 90 Tage nach der Ablehnung gelöscht.",
       "emails": "E-Mails, die Sie mir senden, werden gelöscht, sobald Ihre Anfrage abschließend bearbeitet ist.",
       "browser": "Einträge in Ihrem eigenen Browser bleiben bestehen, bis sie ablaufen, bis Sie Ihren Browserspeicher leeren oder bis Sie die Löschschaltfläche auf dieser Seite verwenden."
     },
@@ -660,13 +660,10 @@
   },
   "localeDetect": {
     "title": "Sprache erkannt",
-    "browserLanguage": "Browsersprache",
     "browser": "Browser",
-    "switchedTo": "gewechselt zu",
     "dismiss": "Schließen",
     "notSupported": "nicht unterstützt",
-    "using": "verwende",
-    "serverDetected": "Serverseitig erkannt"
+    "using": "verwende"
   },
   "CookieBanner": {
     "title": "Ich schätze Ihre Privatsphäre",
@@ -704,7 +701,6 @@
     "description": "Springe zu einer Seite, einem Abschnitt der Startseite, einem Projekt, einem Blogbeitrag oder einer Einstellung.",
     "placeholder": "Zu Seite, Projekt oder Einstellung springen",
     "trigger": "Suche",
-    "triggerLabel": "Suchen und springen ({shortcut})",
     "groups": {
       "pages": "Seiten",
       "sections": "Abschnitte der Startseite",

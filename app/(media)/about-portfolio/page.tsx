@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import { AboutPortfolioPage } from "@/components/aboutPortoPage";
 import { ABOUT_PORTFOLIO_METADATA } from "@/data/hubs/about-portfolio.data";
 import { OG_IMAGE_SIZE } from "@/data/configs/seo";
-import { ogImagePath } from "@/lib/configs/seo";
+import { localizedUrl, ogImagePath } from "@/lib/configs/seo";
 
 /** This technical page is deliberately authored and indexed in English. */
 export const metadata: Metadata = {
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   description: ABOUT_PORTFOLIO_METADATA.description,
   keywords: [...ABOUT_PORTFOLIO_METADATA.keywords],
   alternates: {
-    canonical: "/about-portfolio",
+    canonical: localizedUrl("/about-portfolio", "en"),
   },
   openGraph: {
     title: ABOUT_PORTFOLIO_METADATA.title,
     description: ABOUT_PORTFOLIO_METADATA.description,
-    url: "/about-portfolio",
+    url: localizedUrl("/about-portfolio", "en"),
     type: "website",
     images: [
       {

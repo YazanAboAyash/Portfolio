@@ -8,7 +8,6 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -106,7 +105,6 @@ function PaletteBody({ onSelect }: { onSelect: (item: SearchResult) => void }) {
   const tNav = useTranslations("Navigation");
   const tSections = useTranslations("SectionRail.sections");
   const tCategories = useTranslations("Projects.categories");
-  const router = useRouter();
   const locale = useLocale();
   const { resolvedTheme } = useTheme();
   const siteActions = useSiteActions();
@@ -117,7 +115,7 @@ function PaletteBody({ onSelect }: { onSelect: (item: SearchResult) => void }) {
   const { posts, loading } = useBlogSearch(query);
 
   const staticItems = useMemo<SearchResult[]>(() => {
-    const { goToSection, switchLocale, setTheme } = siteActions;
+    const { goToPage, goToSection, switchLocale, setTheme } = siteActions;
     const isDark = resolvedTheme === "dark";
 
     return [
@@ -126,7 +124,7 @@ function PaletteBody({ onSelect }: { onSelect: (item: SearchResult) => void }) {
         group: "pages" as const,
         label: tNav(page.labelKey),
         detail: page.href,
-        run: () => router.push(page.href),
+        run: () => goToPage(page.href),
       })),
       ...HOME_SECTION_IDS.map((id) => ({
         id: `section-${id}`,
@@ -141,7 +139,7 @@ function PaletteBody({ onSelect }: { onSelect: (item: SearchResult) => void }) {
         label: project.title,
         detail: tCategories(project.category),
         keywords: project.technologies.join(" "),
-        run: () => router.push("/projects"),
+        run: () => goToPage("/projects"),
       })),
       ...products.map((product) => ({
         id: `product-${product.id}`,
@@ -149,7 +147,7 @@ function PaletteBody({ onSelect }: { onSelect: (item: SearchResult) => void }) {
         label: product.title,
         detail: `${t("product")} · ${tCategories(product.category)}`,
         keywords: product.technologies.join(" "),
-        run: () => router.push("/projects"),
+        run: () => goToPage("/projects"),
       })),
       {
         id: "theme",
@@ -173,7 +171,6 @@ function PaletteBody({ onSelect }: { onSelect: (item: SearchResult) => void }) {
     tNav,
     tSections,
     tCategories,
-    router,
     locale,
     resolvedTheme,
     siteActions,
@@ -194,7 +191,7 @@ function PaletteBody({ onSelect }: { onSelect: (item: SearchResult) => void }) {
       group: "blog",
       label: post.title,
       ...(post.excerpt ? { detail: post.excerpt } : {}),
-      run: () => router.push(`/blog/${post.slug}`),
+      run: () => siteActions.goToPage(`/blog/${post.slug}`),
     }));
 
     const filtered = staticItems.filter(matches);
@@ -205,7 +202,7 @@ function PaletteBody({ onSelect }: { onSelect: (item: SearchResult) => void }) {
         ? blogItems
         : filtered.filter((item) => item.group === group),
     );
-  }, [query, staticItems, posts, router]);
+  }, [query, staticItems, posts, siteActions]);
 
   const safeIndex = Math.min(activeIndex, visible.length - 1);
   const active = safeIndex >= 0 ? visible[safeIndex] : undefined;

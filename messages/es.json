@@ -447,15 +447,15 @@
         "location": "Irlanda; los datos también pueden tratarse en Estados Unidos."
       },
       "transfersTitle": "Transferencias a terceros países",
-      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) y Squarespace están establecidos en Estados Unidos, y Google también puede tratar datos allí, por lo que sus datos pueden transferirse fuera de la UE/EEE. Vercel, OpenAI y Databricks ofrecen cada uno un contrato de encargo del tratamiento que incorpora las cláusulas contractuales tipo de la Comisión Europea; cuando un proveedor dispone además de certificación conforme al Marco de Privacidad de Datos UE-EE. UU., dicha certificación se aplica adicionalmente. Squarespace y Google tratan los correos enviados a la dirección de contacto conforme a sus propias condiciones y políticas de privacidad. Pese a estas garantías, las autoridades estadounidenses pueden tener facultades de acceso que no se corresponden con los estándares europeos, y hacer valer allí sus derechos puede resultar más difícil que en la UE. Si prefiere evitarlo, basta con que no utilice el asistente —el resto del sitio funciona sin él— y me escriba por correo postal a la dirección indicada al principio de esta página en lugar de por correo electrónico."
+      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) y Squarespace están establecidos en Estados Unidos, y Google también puede tratar datos allí, por lo que sus datos pueden transferirse fuera de la UE/EEE. Vercel está certificada conforme al Marco de Privacidad de Datos UE-EE. UU. y trata los datos conforme a sus propias condiciones y política de privacidad. OpenAI y Databricks ofrecen cada uno un contrato de encargo del tratamiento que incorpora las cláusulas contractuales tipo de la Comisión Europea; cuando un proveedor dispone además de certificación conforme al Marco de Privacidad de Datos UE-EE. UU., dicha certificación se aplica adicionalmente. Squarespace y Google tratan los correos enviados a la dirección de contacto conforme a sus propias condiciones y políticas de privacidad. Pese a estas garantías, las autoridades estadounidenses pueden tener facultades de acceso que no se corresponden con los estándares europeos, y hacer valer allí sus derechos puede resultar más difícil que en la UE. Si prefiere evitarlo, basta con que no utilice el asistente —el resto del sitio funciona sin él— y me escriba por correo postal a la dirección indicada al principio de esta página en lugar de por correo electrónico."
     },
     "retention": {
       "title": "Plazos de conservación",
       "description": "Conservo los datos personales únicamente durante el tiempo necesario para la finalidad para la que se recogieron o mientras lo exijan las obligaciones legales de conservación.",
       "serverLogs": "Los registros de alojamiento y de peticiones los conserva Vercel durante el plazo fijado en su propia política de conservación; yo no mantengo registros de acceso separados.",
       "chatSessions": "Mi servidor conserva una conversación del asistente únicamente durante el tiempo necesario para responder al mensaje. Una vez enviada la respuesta, no queda nada del intercambio en el servidor, salvo que usted haya consentido su almacenamiento.",
-      "chatRecords": "Las conversaciones almacenadas en la base de datos con su consentimiento se eliminan actualmente de forma manual durante una revisión, y no según un calendario automático fijo. Puede solicitar su eliminación en cualquier momento escribiendo a la dirección indicada arriba; lo haré sin dilación indebida.",
-      "feedback": "Las opiniones se conservan hasta que solicite su eliminación o las borre durante la revisión. Las entradas rechazadas por la moderación se eliminan manualmente durante la revisión.",
+      "chatRecords": "Las conversaciones almacenadas en la base de datos con su consentimiento se eliminan a más tardar 90 días después del último mensaje. Puede solicitar su eliminación en cualquier momento escribiendo a la dirección indicada arriba; lo haré sin dilación indebida.",
+      "feedback": "Las opiniones se conservan hasta que solicite su eliminación o las borre durante la revisión. Las entradas rechazadas por la moderación o por mí se eliminan a más tardar 90 días después de su rechazo.",
       "emails": "Los correos que me envíe se eliminan una vez atendida por completo su consulta.",
       "browser": "Las entradas de su propio navegador permanecen hasta que caducan, hasta que borre el almacenamiento de su navegador o hasta que utilice el botón de eliminación de esta página."
     },
@@ -660,13 +660,10 @@
   },
   "localeDetect": {
     "title": "Idioma detectado",
-    "browserLanguage": "Idioma del navegador",
     "browser": "Navegador",
-    "switchedTo": "cambiado a",
     "dismiss": "Cerrar",
     "notSupported": "no soportado",
-    "using": "usando",
-    "serverDetected": "Detectado del servidor"
+    "using": "usando"
   },
   "CookieBanner": {
     "title": "Valoro tu privacidad",
@@ -704,7 +701,6 @@
     "description": "Ve a una página, una sección de la página de inicio, un proyecto, una entrada del blog o un ajuste.",
     "placeholder": "Ir a una página, proyecto o ajuste",
     "trigger": "Buscar",
-    "triggerLabel": "Buscar e ir ({shortcut})",
     "groups": {
       "pages": "Páginas",
       "sections": "Secciones de inicio",

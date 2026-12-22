@@ -7,7 +7,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -54,12 +54,13 @@ export function HeroNow({ latestPost: post }: LatestPostProps) {
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
-        aria-label={`${t("focus")}: ${focusItems[focusIndex]}. ${t("nextFocus")}`}
         className={`${CELL} cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground`}
       >
+        {/* The name comes from the visible text, so the two always match
+            (WCAG 2.5.3); only the shown item is exposed */}
         <span className={`${LABEL} flex items-center gap-2`}>
           {t("focus")}
-          <span className="tabular-nums" aria-hidden="true">
+          <span className="tabular-nums">
             {focusIndex + 1}/{focusItems.length}
           </span>
         </span>
@@ -70,7 +71,7 @@ export function HeroNow({ latestPost: post }: LatestPostProps) {
             {focusItems.map((item, i) => (
               <span
                 key={item}
-                aria-hidden="true"
+                aria-hidden={i !== focusIndex}
                 className={`col-start-1 row-start-1 transition-opacity duration-300 motion-reduce:transition-none ${
                   i === focusIndex ? "opacity-100" : "opacity-0"
                 }`}
@@ -84,6 +85,7 @@ export function HeroNow({ latestPost: post }: LatestPostProps) {
             aria-hidden="true"
           />
         </span>
+        <span className="sr-only">. {t("nextFocus")}</span>
       </button>
 
       <div className={CELL_FROM_SM}>

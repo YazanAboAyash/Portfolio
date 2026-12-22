@@ -18,14 +18,14 @@ import {
   Search,
 } from "lucide-react";
 import { ModeToggle } from "@/components/theme/theme-toggle";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import LanguageSwitcher from "@/components/languages/language-switcher";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { contactSectionHref } from "@/data/main/contact";
 import { feedbackHref } from "@/data/configs/feedback";
+import { useBasePathname } from "@/hooks/use-base-pathname";
 import { useIsApplePlatform } from "@/hooks/use-search-palette";
 
 interface NavItem {
@@ -98,7 +98,7 @@ function isCurrent(pathname: string, href: string) {
 }
 
 export function DesktopNavigation({ navItems }: { navItems: NavItem[] }) {
-  const pathname = usePathname();
+  const pathname = useBasePathname();
 
   return (
     <ul className="hidden items-center gap-6 lg:flex">
@@ -129,13 +129,17 @@ export function SearchTrigger({ onOpen }: { onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      aria-label={t("triggerLabel", { shortcut })}
       aria-keyshortcuts={isApple ? "Meta+K" : "Control+K"}
       className={NAV_TOOL}
     >
       <Search className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
-      <span className="hidden xl:inline">{t("trigger")}</span>
-      <kbd className="hidden bg-surface px-1.5 py-0.5 font-sans text-[0.8125rem] font-medium lg:inline">
+      {/* The visible word is the accessible name at every width, so the two
+          always match (WCAG 2.5.3); aria-keyshortcuts announces the shortcut */}
+      <span className="sr-only xl:not-sr-only">{t("trigger")}</span>
+      <kbd
+        aria-hidden="true"
+        className="hidden bg-surface px-1.5 py-0.5 font-sans text-[0.8125rem] font-medium lg:inline"
+      >
         {shortcut}
       </kbd>
     </button>
@@ -177,7 +181,7 @@ export function MobileNavigation({
   contactCTA,
 }: MobileNavigationProps) {
   const t = useTranslations("Navigation");
-  const pathname = usePathname();
+  const pathname = useBasePathname();
 
   return (
     <SheetContent

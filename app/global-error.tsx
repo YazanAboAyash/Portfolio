@@ -7,7 +7,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import { AlertCircle, RefreshCw, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -44,10 +43,12 @@ function ErrorContent({ reset }: { reset: () => void }) {
               {t("tryAgain")}
             </Button>
             <Button variant="outline" asChild className="flex-1">
-              <Link href="/">
+              {/* A full page load, so the proxy picks the visitor's language */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/">
                 <Home className="w-4 h-4 mr-2" />
                 {t("goHome")}
-              </Link>
+              </a>
             </Button>
           </div>
           <div className="text-center">

@@ -20,12 +20,12 @@ import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Navbar } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { CookiesBanner, ConsentedAnalytics } from "@/components/cookies";
-import { LocaleAutoDetect } from "@/components/languages";
+import { LocaleAutoDetect, LocaleSync } from "@/components/languages";
 import { ChatBot } from "@/components/chatbot";
 import { NoSSR } from "@/components/NoSSR";
 import {
+  getConfigByLocale,
   seoConfigEN,
-  seoConfigDE,
   generateStructuredData,
 } from "@/lib/configs/seo";
 import { NextIntlClientProvider } from "next-intl";
@@ -75,7 +75,7 @@ export default async function RootLayout({
   const tNav = await getTranslations("Navigation");
   // Set per request by proxy.ts; the CSP blocks next-themes' script without it
   const nonce = (await headers()).get("x-nonce") ?? "";
-  const seoConfig = locale === "de" ? seoConfigDE : seoConfigEN;
+  const seoConfig = getConfigByLocale(locale);
   const structuredData = generateStructuredData(seoConfig);
   return (
     // next-themes sets the theme class and color-scheme on <html> before
@@ -157,6 +157,10 @@ export default async function RootLayout({
               <Footer />
               <CookiesBanner />
               <LocaleAutoDetect />
+              {/* No nonce means the proxy skipped this URL (a 404 with a file
+                  extension). It is not in the URL's language, and a refresh
+                  would not change that, so it must not be tried. */}
+              {nonce && <LocaleSync />}
               <NoSSR>
                 <ChatBot />
               </NoSSR>

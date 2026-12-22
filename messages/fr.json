@@ -447,15 +447,15 @@
         "location": "Irlande ; les données peuvent également être traitées aux États-Unis."
       },
       "transfersTitle": "Transferts vers des pays tiers",
-      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) et Squarespace sont établis aux États-Unis, et Google peut également y traiter des données ; vos données peuvent donc être transférées hors de l'UE/EEE. Vercel, OpenAI et Databricks proposent chacun un contrat de sous-traitance intégrant les clauses contractuelles types de la Commission européenne ; lorsqu'un prestataire dispose en outre d'une certification au titre du cadre de protection des données UE—États-Unis, celle-ci s'applique en complément. Squarespace et Google traitent les e-mails envoyés à l'adresse de contact selon leurs propres conditions et politiques de confidentialité. Malgré ces garanties, les autorités américaines peuvent disposer de droits d'accès qui ne correspondent pas aux standards européens, et y faire valoir vos droits peut s'avérer plus difficile que dans l'UE. Si vous préférez l'éviter, n'utilisez tout simplement pas l'assistant — le reste du site fonctionne sans lui — et écrivez-moi par courrier postal à l'adresse indiquée en haut de cette page plutôt que par e-mail."
+      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) et Squarespace sont établis aux États-Unis, et Google peut également y traiter des données ; vos données peuvent donc être transférées hors de l'UE/EEE. Vercel est certifié au titre du cadre de protection des données UE—États-Unis et traite les données selon ses propres conditions et sa politique de confidentialité. OpenAI et Databricks proposent chacun un contrat de sous-traitance intégrant les clauses contractuelles types de la Commission européenne ; lorsqu'un prestataire dispose en outre d'une certification au titre du cadre de protection des données UE—États-Unis, celle-ci s'applique en complément. Squarespace et Google traitent les e-mails envoyés à l'adresse de contact selon leurs propres conditions et politiques de confidentialité. Malgré ces garanties, les autorités américaines peuvent disposer de droits d'accès qui ne correspondent pas aux standards européens, et y faire valoir vos droits peut s'avérer plus difficile que dans l'UE. Si vous préférez l'éviter, n'utilisez tout simplement pas l'assistant — le reste du site fonctionne sans lui — et écrivez-moi par courrier postal à l'adresse indiquée en haut de cette page plutôt que par e-mail."
     },
     "retention": {
       "title": "Durées de conservation",
       "description": "Je ne conserve les données à caractère personnel que le temps nécessaire à la finalité pour laquelle elles ont été collectées, ou aussi longtemps que l'exigent des obligations légales de conservation.",
       "serverLogs": "Les journaux d'hébergement et de requêtes sont conservés par Vercel pendant la durée fixée par sa propre politique de conservation ; je ne tiens pas de journaux d'accès distincts.",
       "chatSessions": "Mon serveur ne conserve une conversation d'assistant que le temps nécessaire pour répondre au message. Une fois la réponse envoyée, il ne reste rien de l'échange sur le serveur, sauf si vous avez consenti à son enregistrement.",
-      "chatRecords": "Les conversations enregistrées en base de données avec votre consentement sont actuellement supprimées manuellement lors d'une revue, et non selon un calendrier automatique fixe. Vous pouvez en demander la suppression à tout moment en écrivant à l'adresse indiquée ci-dessus ; j'y procéderai dans les meilleurs délais.",
-      "feedback": "Les avis sont conservés jusqu'à ce que vous en demandiez la suppression ou que je les supprime lors de la vérification. Les avis refusés par la modération sont supprimés manuellement lors de la vérification.",
+      "chatRecords": "Les conversations enregistrées en base de données avec votre consentement sont supprimées au plus tard 90 jours après le dernier message. Vous pouvez en demander la suppression à tout moment en écrivant à l'adresse indiquée ci-dessus ; j'y procéderai dans les meilleurs délais.",
+      "feedback": "Les avis sont conservés jusqu'à ce que vous en demandiez la suppression ou que je les supprime lors de la vérification. Les avis refusés par la modération ou par moi sont supprimés au plus tard 90 jours après leur refus.",
       "emails": "Les e-mails que vous m'envoyez sont supprimés une fois votre demande entièrement traitée.",
       "browser": "Les entrées présentes dans votre navigateur subsistent jusqu'à leur expiration, jusqu'à ce que vous effaciez le stockage de votre navigateur, ou jusqu'à ce que vous utilisiez le bouton de suppression de cette page."
     },
@@ -660,13 +660,10 @@
   },
   "localeDetect": {
     "title": "Langue détectée",
-    "browserLanguage": "Langue du navigateur",
     "browser": "Navigateur",
-    "switchedTo": "changé en",
     "dismiss": "Fermer",
     "notSupported": "non supporté",
-    "using": "utilise",
-    "serverDetected": "Détecté côté serveur"
+    "using": "utilise"
   },
   "CookieBanner": {
     "title": "Je respecte votre vie privée",
@@ -704,7 +701,6 @@
     "description": "Allez à une page, une section de l'accueil, un projet, un article de blog ou un réglage.",
     "placeholder": "Aller à une page, un projet ou un réglage",
     "trigger": "Rechercher",
-    "triggerLabel": "Rechercher et aller ({shortcut})",
     "groups": {
       "pages": "Pages",
       "sections": "Sections de l'accueil",

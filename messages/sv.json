@@ -447,15 +447,15 @@
         "location": "Irland; uppgifter kan även behandlas i USA."
       },
       "transfersTitle": "Överföringar till tredjeland",
-      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) och Squarespace är etablerade i USA, och även Google kan behandla uppgifter där, vilket innebär att dina uppgifter kan överföras utanför EU/EES. Vercel, OpenAI och Databricks erbjuder var och en ett personuppgiftsbiträdesavtal som innehåller Europeiska kommissionens standardavtalsklausuler; om en leverantör dessutom är certifierad enligt EU-US Data Privacy Framework gäller den certifieringen som komplement. Squarespace och Google behandlar e-post till kontaktadressen enligt sina egna villkor och integritetspolicyer. Trots dessa skyddsåtgärder kan amerikanska myndigheter ha åtkomsträttigheter som inte motsvarar europeisk standard, och det kan vara svårare att hävda dina rättigheter där än inom EU. Vill du undvika detta är det bara att låta bli assistenten – resten av webbplatsen fungerar utan den – och skriva till mig per post till adressen högst upp på den här sidan i stället för via e-post."
+      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) och Squarespace är etablerade i USA, och även Google kan behandla uppgifter där, vilket innebär att dina uppgifter kan överföras utanför EU/EES. Vercel är certifierat enligt EU-US Data Privacy Framework och behandlar uppgifter enligt sina egna villkor och sin integritetspolicy. OpenAI och Databricks erbjuder var och en ett personuppgiftsbiträdesavtal som innehåller Europeiska kommissionens standardavtalsklausuler; om en leverantör dessutom är certifierad enligt EU-US Data Privacy Framework gäller den certifieringen som komplement. Squarespace och Google behandlar e-post till kontaktadressen enligt sina egna villkor och integritetspolicyer. Trots dessa skyddsåtgärder kan amerikanska myndigheter ha åtkomsträttigheter som inte motsvarar europeisk standard, och det kan vara svårare att hävda dina rättigheter där än inom EU. Vill du undvika detta är det bara att låta bli assistenten – resten av webbplatsen fungerar utan den – och skriva till mig per post till adressen högst upp på den här sidan i stället för via e-post."
     },
     "retention": {
       "title": "Lagringstid",
       "description": "Jag sparar personuppgifter endast så länge det behövs för det ändamål de samlades in för, eller så länge lagstadgade lagringsskyldigheter kräver det.",
       "serverLogs": "Drift- och anropsloggar sparas av Vercel under den tid som anges i deras egen lagringspolicy; jag för inga separata åtkomstloggar.",
       "chatSessions": "Min server behåller en assistentkonversation endast så länge det tar att besvara meddelandet. När svaret har skickats finns ingenting av utbytet kvar på servern, såvida du inte har samtyckt till lagring.",
-      "chatRecords": "Konversationer som med ditt samtycke sparats i databasen raderas för närvarande manuellt vid genomgång, inte enligt ett fast automatiskt schema. Du kan när som helst begära radering genom att skriva till adressen ovan; jag gör det utan onödigt dröjsmål.",
-      "feedback": "Feedback sparas tills du begär att den tas bort eller jag raderar den vid granskning. Inlägg som avvisats av modereringen raderas manuellt vid granskning.",
+      "chatRecords": "Konversationer som med ditt samtycke sparats i databasen raderas senast 90 dagar efter det sista meddelandet. Du kan när som helst begära radering genom att skriva till adressen ovan; jag gör det utan onödigt dröjsmål.",
+      "feedback": "Feedback sparas tills du begär att den tas bort eller jag raderar den vid granskning. Inlägg som avvisats av modereringen eller av mig raderas senast 90 dagar efter att de avvisats.",
       "emails": "E-post som du skickar till mig raderas när din förfrågan har hanterats färdigt.",
       "browser": "Poster i din egen webbläsare finns kvar tills de löper ut, tills du rensar din webbläsarlagring, eller tills du använder raderingsknappen på den här sidan."
     },
@@ -660,13 +660,10 @@
   },
   "localeDetect": {
     "title": "Språk identifierat",
-    "browserLanguage": "Webbläsarspråk",
     "browser": "Webbläsare",
-    "switchedTo": "bytt till",
     "dismiss": "Stäng",
     "notSupported": "stöds ej",
-    "using": "använder",
-    "serverDetected": "Identifierat på serversidan"
+    "using": "använder"
   },
   "CookieBanner": {
     "title": "Jag värdesätter din integritet",
@@ -704,7 +701,6 @@
     "description": "Gå till en sida, en del av startsidan, ett projekt, ett blogginlägg eller en inställning.",
     "placeholder": "Gå till en sida, ett projekt eller en inställning",
     "trigger": "Sök",
-    "triggerLabel": "Sök och gå ({shortcut})",
     "groups": {
       "pages": "Sidor",
       "sections": "Delar av startsidan",

@@ -5,6 +5,7 @@
  */
 
 import type { Blog, BlogSEO, BlogStructuredData } from "@/types/hubs/blogs";
+import type { SupportedLocale } from "@/types/configs/i18n";
 import type {
   SEOConfig,
   LegalPageType,
@@ -12,23 +13,60 @@ import type {
   OgImageKey,
 } from "@/types/configs/seo";
 import {
+  BASE_CONFIG,
+  SEO_CONFIGS,
   seoConfigEN,
-  seoConfigDE,
   legalPageContent,
   mediaSectionContent,
 } from "@/data/configs/seo";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/data/configs/i18n";
+import { isSupportedLocale, localizedPath } from "@/i18n/routing";
 
 // Re-export configurations for backward compatibility
-export { seoConfigEN, seoConfigDE };
+export { seoConfigEN };
 
 /** Path of a generated social preview image (see `OG_IMAGE_LABELS`). */
 export function ogImagePath(key: OgImageKey): string {
   return `/og/${key}.png`;
 }
 
-// Utility function to get config by locale
-function getConfigByLocale(locale: string = "en"): SEOConfig {
-  return locale === "de" ? seoConfigDE : seoConfigEN;
+/** `locale` when it is one of the site's languages, otherwise English. */
+function toSupportedLocale(locale: string): SupportedLocale {
+  return isSupportedLocale(locale) ? locale : "en";
+}
+
+export function getConfigByLocale(locale: string): SEOConfig {
+  return SEO_CONFIGS[toSupportedLocale(locale)];
+}
+
+/** Absolute URL of an unprefixed site path in a language. */
+export function localizedUrl(path: string, locale: SupportedLocale): string {
+  const localized = localizedPath(path, locale);
+  return `${BASE_CONFIG.siteUrl}${localized === "/" ? "" : localized}`;
+}
+
+/**
+ * Canonical and hreflang links of a page that exists in every language. The
+ * plain URL is `x-default` because it redirects browsers to their language.
+ */
+function localizedAlternates(path: string, locale: SupportedLocale) {
+  return {
+    canonical: localizedUrl(path, locale),
+    languages: {
+      ...Object.fromEntries(
+        SUPPORTED_LOCALES.map((code) => [code, localizedUrl(path, code)]),
+      ),
+      "x-default": localizedUrl(path, DEFAULT_LOCALE),
+    },
+  };
+}
+
+/**
+ * URL of a blog post, always in the language it is written in. It opens under
+ * every language prefix, but only this one is canonical.
+ */
+export function blogPostUrl(slug: string, language: string): string {
+  return localizedUrl(`/blog/${slug}`, toSupportedLocale(language));
 }
 
 /**
@@ -79,10 +117,10 @@ export function generateStructuredData(config: SEOConfig) {
 }
 
 /**
- * Generate SEO metadata for blog posts
+ * Generate SEO metadata for blog posts, in the post's own language
  */
-export function generateBlogSEO(blog: Blog, locale: string = "en"): BlogSEO {
-  const config = getConfigByLocale(locale);
+export function generateBlogSEO(blog: Blog): BlogSEO {
+  const config = getConfigByLocale(blog.language);
   const baseUrl = config.siteUrl;
 
   // Create title with fallback
@@ -103,7 +141,7 @@ export function generateBlogSEO(blog: Blog, locale: string = "en"): BlogSEO {
   ].filter(Boolean) as string[];
 
   // Canonical URL
-  const canonicalUrl = `${baseUrl}/blog/${blog.slug}`;
+  const canonicalUrl = blogPostUrl(blog.slug, blog.language);
 
   // Open Graph image with fallback
   const ogImage = blog.featuredImage || `${baseUrl}${ogImagePath("blog")}`;
@@ -138,8 +176,8 @@ export function generateBlogSEO(blog: Blog, locale: string = "en"): BlogSEO {
       datePublished:
         blog.publishedAt?.toISOString() || blog.createdAt.toISOString(),
       dateModified: blog.updatedAt.toISOString(),
-      url: `${baseUrl}/blog/${blog.slug}`,
-      mainEntityOfPage: `${baseUrl}/blog/${blog.slug}`,
+      url: canonicalUrl,
+      mainEntityOfPage: canonicalUrl,
       wordCount: blog.content.split(/\s+/).length,
       timeRequired: blog.readingTime ? `PT${blog.readingTime}M` : undefined,
       keywords: blog.category ? [blog.category.name] : [],
@@ -154,10 +192,13 @@ function buildCommonMetadata(
   title: string,
   description: string,
   keywords: string[],
-  canonicalUrl: string,
-  config: SEOConfig,
+  path: string,
+  locale: SupportedLocale,
   imageUrl: string,
 ) {
+  const config = SEO_CONFIGS[locale];
+  const alternates = localizedAlternates(path, locale);
+
   return {
     title: {
       absolute: `${title} | ${config.siteName}`,
@@ -168,13 +209,11 @@ function buildCommonMetadata(
     creator: config.author,
     publisher: config.siteName,
     metadataBase: new URL(config.siteUrl),
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    alternates,
     openGraph: {
       title,
       description,
-      url: canonicalUrl,
+      url: alternates.canonical,
       siteName: config.siteName,
       type: "website" as const,
       locale: config.locale,
@@ -217,8 +256,9 @@ function buildCommonMetadata(
  * `| ${siteName}` on top of whatever title it's given — that would double up
  * the site name. This mirrors `buildCommonMetadata`'s shape otherwise.
  */
-export function generateHomeSEO(locale: string = "en") {
+export function generateHomeSEO(locale: string) {
   const config = getConfigByLocale(locale);
+  const alternates = localizedAlternates("/", toSupportedLocale(locale));
   const imageUrl = config.openGraph.image;
 
   return {
@@ -231,13 +271,11 @@ export function generateHomeSEO(locale: string = "en") {
     creator: config.author,
     publisher: config.siteName,
     metadataBase: new URL(config.siteUrl),
-    alternates: {
-      canonical: config.siteUrl,
-    },
+    alternates,
     openGraph: {
       title: config.openGraph.title,
       description: config.openGraph.description,
-      url: config.siteUrl,
+      url: alternates.canonical,
       siteName: config.siteName,
       type: "website" as const,
       locale: config.locale,
@@ -276,20 +314,18 @@ export function generateHomeSEO(locale: string = "en") {
  */
 export function generateLegalPageSEO(
   pageType: LegalPageType,
-  locale: string = "en",
+  locale: string,
 ) {
-  const config = getConfigByLocale(locale);
-  const currentLang = locale === "de" ? "de" : "en";
-  const content = legalPageContent[pageType][currentLang];
-  const canonicalUrl = `${config.siteUrl}${content.path}`;
-  const imageUrl = `${config.siteUrl}${ogImagePath("legal")}`;
+  const language = toSupportedLocale(locale);
+  const content = legalPageContent[pageType][language];
+  const imageUrl = `${BASE_CONFIG.siteUrl}${ogImagePath("legal")}`;
 
   return buildCommonMetadata(
     content.title,
     content.description,
     content.keywords,
-    canonicalUrl,
-    config,
+    content.path,
+    language,
     imageUrl,
   );
 }
@@ -299,20 +335,18 @@ export function generateLegalPageSEO(
  */
 export function generateMediaSectionSEO(
   section: MediaSectionType,
-  locale: string = "en",
+  locale: string,
 ) {
-  const config = getConfigByLocale(locale);
-  const currentLang = locale === "de" ? "de" : "en";
-  const content = mediaSectionContent[section][currentLang];
-  const canonicalUrl = `${config.siteUrl}${content.path}`;
-  const imageUrl = `${config.siteUrl}${ogImagePath(section)}`;
+  const language = toSupportedLocale(locale);
+  const content = mediaSectionContent[section][language];
+  const imageUrl = `${BASE_CONFIG.siteUrl}${ogImagePath(section)}`;
 
   return buildCommonMetadata(
     content.title,
     content.description,
     content.keywords,
-    canonicalUrl,
-    config,
+    content.path,
+    language,
     imageUrl,
   );
 }

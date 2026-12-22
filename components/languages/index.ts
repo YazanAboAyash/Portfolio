@@ -6,3 +6,4 @@
 
 export { default as LanguageSwitcher } from "./language-switcher";
 export { default as LocaleAutoDetect } from "./locale-auto-detect";
+export { default as LocaleSync } from "./locale-sync";

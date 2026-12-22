@@ -21,14 +21,14 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { PrivacyControls } from "@/components/cookies";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 /**
  * The review date is fixed rather than `new Date()`. A notice that always claims
  * to have been updated today tells the reader nothing about when its contents
  * were actually checked. Bump this by hand whenever the policy text changes.
  */
-const LAST_REVIEWED = "2026-12-21";
+const LAST_REVIEWED = "2026-12-22";
 
 /**
  * Section order for the whole notice. The table of contents, the numbering and

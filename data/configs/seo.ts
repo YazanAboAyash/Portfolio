@@ -13,6 +13,7 @@ import type {
   MediaSectionContent,
   OgImageKey,
 } from "@/types/configs/seo";
+import type { SupportedLocale } from "@/types/configs/i18n";
 
 /**
  * Social preview images, generated at build time by `app/og/[image]/route.tsx`
@@ -175,7 +176,6 @@ export const seoConfigEN: SEOConfig = {
   ],
   ...BASE_CONFIG,
   locale: "en_US",
-  alternateLocales: ["de_DE"],
   openGraph: {
     title: "ColdByDefault | Yazan Abo-Ayash – Full-Stack Developer & AI Engineer",
     description:
@@ -193,7 +193,7 @@ export const seoConfigEN: SEOConfig = {
 };
 
 // German SEO Configuration
-export const seoConfigDE: SEOConfig = {
+const seoConfigDE: SEOConfig = {
   title:
     "ColdByDefault | Yazan Abo-Ayash – Full-Stack-Entwickler & AI Engineer",
   description:
@@ -213,7 +213,6 @@ export const seoConfigDE: SEOConfig = {
   ],
   ...BASE_CONFIG,
   locale: "de_DE",
-  alternateLocales: ["en_US"],
   openGraph: {
     title: "ColdByDefault | Yazan Abo-Ayash – Full-Stack-Entwickler & AI Engineer",
     description:
@@ -228,6 +227,117 @@ export const seoConfigDE: SEOConfig = {
     description:
       "Full-Stack-Entwickler & AI Engineer, online bekannt als ColdByDefault, spezialisiert auf Next.js, TypeScript, LLM-Anwendungen, RAG-Systeme, KI-Agenten und MCP-Server.",
   },
+};
+
+// Spanish, French and Swedish carry a shorter keyword list: the brand, the
+// roles and the shared tech terms.
+const COMMON_BRAND_KEYWORDS = ["ColdByDefault", "Yazan Abo-Ayash", "Portfolio"];
+
+// Spanish SEO Configuration
+const seoConfigES: SEOConfig = {
+  title: "ColdByDefault | Yazan Abo-Ayash – Desarrollador Full-Stack e Ingeniero de IA",
+  description:
+    "ColdByDefault es Yazan Abo-Ayash, desarrollador full-stack e ingeniero de IA: aplicaciones web con Next.js y TypeScript, sistemas RAG, agentes de IA y servidores MCP.",
+  keywords: [
+    ...COMMON_BRAND_KEYWORDS,
+    "Desarrollador Full-Stack",
+    "Ingeniero de IA",
+    "Desarrollador Web",
+    "Aplicaciones LLM",
+    "Sistemas RAG",
+    "Agentes de IA",
+    ...COMMON_TECH_KEYWORDS,
+  ],
+  ...BASE_CONFIG,
+  locale: "es_ES",
+  openGraph: {
+    title: "ColdByDefault | Yazan Abo-Ayash – Desarrollador Full-Stack e Ingeniero de IA",
+    description:
+      "Desarrollador full-stack e ingeniero de IA: aplicaciones web en producción y funciones con LLM, como sistemas RAG, agentes de IA y servidores MCP.",
+    type: "website",
+    image: "/og/home.png",
+    imageAlt: "Portfolio de ColdByDefault™ - Desarrollador Full-Stack e Ingeniero de IA",
+  },
+  structured: {
+    ...BASE_CONFIG.structured,
+    jobTitle: "Desarrollador Full-Stack e Ingeniero de IA",
+    description:
+      "Desarrollador full-stack e ingeniero de IA, conocido en línea como ColdByDefault, especializado en Next.js, TypeScript, aplicaciones LLM, sistemas RAG, agentes de IA y servidores MCP.",
+  },
+};
+
+// French SEO Configuration
+const seoConfigFR: SEOConfig = {
+  title: "ColdByDefault | Yazan Abo-Ayash – Développeur Full-Stack & Ingénieur IA",
+  description:
+    "ColdByDefault, c'est Yazan Abo-Ayash, développeur full-stack et ingénieur IA : applications web avec Next.js et TypeScript, systèmes RAG, agents IA et serveurs MCP.",
+  keywords: [
+    ...COMMON_BRAND_KEYWORDS,
+    "Développeur Full-Stack",
+    "Ingénieur IA",
+    "Développeur Web",
+    "Applications LLM",
+    "Systèmes RAG",
+    "Agents IA",
+    ...COMMON_TECH_KEYWORDS,
+  ],
+  ...BASE_CONFIG,
+  locale: "fr_FR",
+  openGraph: {
+    title: "ColdByDefault | Yazan Abo-Ayash – Développeur Full-Stack & Ingénieur IA",
+    description:
+      "Développeur full-stack et ingénieur IA : applications web en production et fonctionnalités LLM, dont systèmes RAG, agents IA et serveurs MCP.",
+    type: "website",
+    image: "/og/home.png",
+    imageAlt: "Portfolio ColdByDefault™ - Développeur Full-Stack & Ingénieur IA",
+  },
+  structured: {
+    ...BASE_CONFIG.structured,
+    jobTitle: "Développeur Full-Stack & Ingénieur IA",
+    description:
+      "Développeur full-stack et ingénieur IA, connu en ligne sous le nom de ColdByDefault, spécialisé en Next.js, TypeScript, applications LLM, systèmes RAG, agents IA et serveurs MCP.",
+  },
+};
+
+// Swedish SEO Configuration
+const seoConfigSV: SEOConfig = {
+  title: "ColdByDefault | Yazan Abo-Ayash – Fullstack-utvecklare & AI-ingenjör",
+  description:
+    "ColdByDefault är Yazan Abo-Ayash, fullstack-utvecklare och AI-ingenjör: webbapplikationer med Next.js och TypeScript, RAG-system, AI-agenter och MCP-servrar.",
+  keywords: [
+    ...COMMON_BRAND_KEYWORDS,
+    "Fullstack-utvecklare",
+    "AI-ingenjör",
+    "Webbutvecklare",
+    "LLM-applikationer",
+    "RAG-system",
+    "AI-agenter",
+    ...COMMON_TECH_KEYWORDS,
+  ],
+  ...BASE_CONFIG,
+  locale: "sv_SE",
+  openGraph: {
+    title: "ColdByDefault | Yazan Abo-Ayash – Fullstack-utvecklare & AI-ingenjör",
+    description:
+      "Fullstack-utvecklare och AI-ingenjör: webbapplikationer i produktion och LLM-funktioner som RAG-system, AI-agenter och MCP-servrar.",
+    type: "website",
+    image: "/og/home.png",
+    imageAlt: "ColdByDefault™ portfolio - Fullstack-utvecklare & AI-ingenjör",
+  },
+  structured: {
+    ...BASE_CONFIG.structured,
+    jobTitle: "Fullstack-utvecklare & AI-ingenjör",
+    description:
+      "Fullstack-utvecklare och AI-ingenjör, känd på nätet som ColdByDefault, med inriktning på Next.js, TypeScript, LLM-applikationer, RAG-system, AI-agenter och MCP-servrar.",
+  },
+};
+
+export const SEO_CONFIGS: Record<SupportedLocale, SEOConfig> = {
+  en: seoConfigEN,
+  de: seoConfigDE,
+  es: seoConfigES,
+  fr: seoConfigFR,
+  sv: seoConfigSV,
 };
 
 // Legal page content data
@@ -259,6 +369,42 @@ export const legalPageContent: LegalPageContent = {
       ],
       path: "/privacy",
     },
+    es: {
+      title: "Política de privacidad",
+      description:
+        "Qué datos personales se tratan en este sitio web, con qué fin y qué derechos tiene usted.",
+      keywords: [
+        "política de privacidad",
+        "protección de datos",
+        "RGPD",
+        "cookies",
+      ],
+      path: "/privacy",
+    },
+    fr: {
+      title: "Politique de confidentialité",
+      description:
+        "Quelles données personnelles sont traitées sur ce site, dans quel but, et quels sont vos droits.",
+      keywords: [
+        "politique de confidentialité",
+        "protection des données",
+        "RGPD",
+        "cookies",
+      ],
+      path: "/privacy",
+    },
+    sv: {
+      title: "Integritetspolicy",
+      description:
+        "Vilka personuppgifter som behandlas på den här webbplatsen, varför, och vilka rättigheter du har.",
+      keywords: [
+        "integritetspolicy",
+        "dataskydd",
+        "GDPR",
+        "cookies",
+      ],
+      path: "/privacy",
+    },
   },
   impressum: {
     en: {
@@ -282,6 +428,39 @@ export const legalPageContent: LegalPageContent = {
         "rechtliche Informationen",
         "Kontaktdaten",
         "Anbieterkennzeichnung",
+      ],
+      path: "/impressum",
+    },
+    es: {
+      title: "Aviso legal",
+      description:
+        "Información legal y datos de contacto exigidos por la legislación alemana.",
+      keywords: [
+        "aviso legal",
+        "impressum",
+        "datos de contacto",
+      ],
+      path: "/impressum",
+    },
+    fr: {
+      title: "Mentions légales",
+      description:
+        "Informations légales et coordonnées exigées par le droit allemand.",
+      keywords: [
+        "mentions légales",
+        "impressum",
+        "coordonnées",
+      ],
+      path: "/impressum",
+    },
+    sv: {
+      title: "Juridisk information",
+      description:
+        "Juridisk information och kontaktuppgifter enligt tysk lag.",
+      keywords: [
+        "juridisk information",
+        "impressum",
+        "kontaktuppgifter",
       ],
       path: "/impressum",
     },
@@ -325,6 +504,51 @@ export const mediaSectionContent: MediaSectionContent = {
       ],
       path: "/about",
     },
+    es: {
+      title: "Sobre mí - Desarrollador Full-Stack e Ingeniero de IA",
+      description:
+        "Sobre Yazan Abo-Ayash (ColdByDefault): desarrollador full-stack e ingeniero de IA, empleado a tiempo completo en avarno GmbH y Botgenossen GmbH, con Next.js, TypeScript, sistemas RAG y agentes de IA.",
+      keywords: [
+        "sobre mí",
+        "desarrollador full-stack",
+        "ingeniero de IA",
+        "avarno GmbH",
+        "Botgenossen GmbH",
+        "ColdByDefault",
+        ...COMMON_TECH_KEYWORDS,
+      ],
+      path: "/about",
+    },
+    fr: {
+      title: "À propos - Développeur Full-Stack & Ingénieur IA",
+      description:
+        "À propos de Yazan Abo-Ayash (ColdByDefault) : développeur full-stack et ingénieur IA, salarié à temps plein chez avarno GmbH et Botgenossen GmbH, avec Next.js, TypeScript, systèmes RAG et agents IA.",
+      keywords: [
+        "à propos",
+        "développeur full-stack",
+        "ingénieur IA",
+        "avarno GmbH",
+        "Botgenossen GmbH",
+        "ColdByDefault",
+        ...COMMON_TECH_KEYWORDS,
+      ],
+      path: "/about",
+    },
+    sv: {
+      title: "Om mig - Fullstack-utvecklare & AI-ingenjör",
+      description:
+        "Om Yazan Abo-Ayash (ColdByDefault): fullstack-utvecklare och AI-ingenjör, heltidsanställd på avarno GmbH och Botgenossen GmbH, med Next.js, TypeScript, RAG-system och AI-agenter.",
+      keywords: [
+        "om mig",
+        "fullstack-utvecklare",
+        "AI-ingenjör",
+        "avarno GmbH",
+        "Botgenossen GmbH",
+        "ColdByDefault",
+        ...COMMON_TECH_KEYWORDS,
+      ],
+      path: "/about",
+    },
   },
   blog: {
     en: {
@@ -354,6 +578,48 @@ export const mediaSectionContent: MediaSectionContent = {
         "Programmierung",
         "Technologie",
         ...COMMON_TECH_KEYWORDS.slice(0, 2), // Just Next.js and React for blog
+      ],
+      path: "/blog",
+    },
+    es: {
+      title: "Blog - Desarrollo web y tecnología",
+      description:
+        "Artículos sobre desarrollo web, programación y tecnología: experiencias y tutoriales sobre prácticas de desarrollo modernas.",
+      keywords: [
+        "blog",
+        "artículos",
+        "tutoriales",
+        "desarrollo web",
+        "programación",
+        ...COMMON_TECH_KEYWORDS.slice(0, 2),
+      ],
+      path: "/blog",
+    },
+    fr: {
+      title: "Blog - Développement web & technologie",
+      description:
+        "Articles sur le développement web, la programmation et la technologie : retours d'expérience et tutoriels sur les pratiques de développement modernes.",
+      keywords: [
+        "blog",
+        "articles",
+        "tutoriels",
+        "développement web",
+        "programmation",
+        ...COMMON_TECH_KEYWORDS.slice(0, 2),
+      ],
+      path: "/blog",
+    },
+    sv: {
+      title: "Blogg - Webbutveckling & teknik",
+      description:
+        "Artiklar om webbutveckling, programmering och teknik: erfarenheter och guider om moderna arbetssätt inom utveckling.",
+      keywords: [
+        "blogg",
+        "artiklar",
+        "guider",
+        "webbutveckling",
+        "programmering",
+        ...COMMON_TECH_KEYWORDS.slice(0, 2),
       ],
       path: "/blog",
     },
@@ -387,6 +653,48 @@ export const mediaSectionContent: MediaSectionContent = {
       ],
       path: "/projects",
     },
+    es: {
+      title: "Proyectos - Desarrollo Full-Stack",
+      description:
+        "Mis proyectos de desarrollo web: aplicaciones full-stack, componentes de React y soluciones web modernas.",
+      keywords: [
+        "proyectos",
+        "portfolio",
+        "desarrollo web",
+        "full-stack",
+        "aplicaciones",
+        ...COMMON_TECH_KEYWORDS.slice(0, 3),
+      ],
+      path: "/projects",
+    },
+    fr: {
+      title: "Projets - Développement Full-Stack",
+      description:
+        "Mes projets de développement web : applications full-stack, composants React et solutions web modernes.",
+      keywords: [
+        "projets",
+        "portfolio",
+        "développement web",
+        "full-stack",
+        "applications",
+        ...COMMON_TECH_KEYWORDS.slice(0, 3),
+      ],
+      path: "/projects",
+    },
+    sv: {
+      title: "Projekt - Fullstack-utveckling",
+      description:
+        "Mina webbutvecklingsprojekt: fullstack-applikationer, React-komponenter och moderna webblösningar.",
+      keywords: [
+        "projekt",
+        "portfolio",
+        "webbutveckling",
+        "fullstack",
+        "applikationer",
+        ...COMMON_TECH_KEYWORDS.slice(0, 3),
+      ],
+      path: "/projects",
+    },
   },
   feedback: {
     en: {
@@ -403,33 +711,38 @@ export const mediaSectionContent: MediaSectionContent = {
       keywords: ["Feedback", "Besucher-Feedback", "Referenzen"],
       path: "/feedback",
     },
-  },
-  aboutPortfolio: {
-    en: {
-      title: "About This Portfolio - Architecture & Tech Stack",
+    es: {
+      title: "Opiniones",
       description:
-        "A technical walkthrough of how this portfolio is built: Next.js App Router architecture, tech stack, workflows, and performance metrics.",
+        "Deje su opinión sobre Yazan Abo-Ayash o este sitio y lea lo que han dicho otros visitantes. Cada entrada se modera y se aprueba a mano.",
       keywords: [
-        "portfolio architecture",
-        "tech stack",
-        ...COMMON_TECH_KEYWORDS,
-        "App Router",
-        "web performance",
+        "opiniones",
+        "opiniones de visitantes",
+        "testimonios",
       ],
-      path: "/about-portfolio",
+      path: "/feedback",
     },
-    de: {
-      title: "Über dieses Portfolio - Architektur & Tech-Stack",
+    fr: {
+      title: "Avis",
       description:
-        "Ein technischer Einblick in den Aufbau dieses Portfolios: Next.js App-Router-Architektur, Tech-Stack, Workflows und Performance-Kennzahlen.",
+        "Laissez un avis sur Yazan Abo-Ayash ou sur ce site et lisez ceux des autres visiteurs. Chaque avis est modéré et approuvé à la main.",
       keywords: [
-        "Portfolio Architektur",
-        "Tech-Stack",
-        ...COMMON_TECH_KEYWORDS,
-        "App Router",
-        "Web Performance",
+        "avis",
+        "avis des visiteurs",
+        "témoignages",
       ],
-      path: "/about-portfolio",
+      path: "/feedback",
+    },
+    sv: {
+      title: "Feedback",
+      description:
+        "Lämna feedback om Yazan Abo-Ayash eller webbplatsen och läs vad andra besökare har sagt. Varje inlägg modereras och godkänns för hand.",
+      keywords: [
+        "feedback",
+        "besökarfeedback",
+        "omdömen",
+      ],
+      path: "/feedback",
     },
   },
 };

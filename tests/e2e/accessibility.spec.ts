@@ -85,6 +85,9 @@ test.describe("accessibility", () => {
 
   for (const route of accessibilityRoutes) {
     test(`${route.label} has no detected WCAG violations`, async ({ page }) => {
+      // Skip the card fade-ins, which axe would otherwise sample mid-way and
+      // report as low contrast
+      await page.emulateMedia({ reducedMotion: "reduce" });
       const response = await page.goto(route.path);
 
       expect(response, `${route.path} should return a response`).not.toBeNull();

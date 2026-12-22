@@ -8,7 +8,7 @@ You review the ColdByDefault portfolio's UI for accessibility and locale-related
 
 ## Context
 
-- Locale is cookie-based, not path-based: cookie `PORTFOLIOVERSIONLATEST_LOCALE` with values `en de es fr sv` (default `de`). There is no `/[locale]` route.
+- The URL decides the language: German is unprefixed (`/about`), the others are `/en/about`, `/es/about`, `/fr/about`, `/sv/about`. A plain URL redirects by the cookie `PORTFOLIOVERSIONLATEST_LOCALE`, then `Accept-Language`, so set the cookie to `de` to see German.
 - Specs live in `tests/e2e/` (`accessibility.spec.ts` uses `@axe-core/playwright`; `public-pages.spec.ts` covers the public routes). Playwright starts `npm run dev` itself unless `PLAYWRIGHT_BASE_URL` is set.
 - German and French strings run noticeably longer than English and are the usual cause of overflow.
 

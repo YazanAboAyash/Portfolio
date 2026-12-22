@@ -447,15 +447,15 @@
         "location": "Ireland; data may also be processed in the United States."
       },
       "transfersTitle": "Transfers to third countries",
-      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) and Squarespace are established in the United States, and Google may also process data there, so your data can be transferred outside the EU/EEA. Vercel, OpenAI and Databricks each offer a data processing agreement incorporating the European Commission's Standard Contractual Clauses; where a provider additionally holds a certification under the EU-US Data Privacy Framework, that certification applies as well. Squarespace and Google process emails sent to the contact address under their own terms and privacy policies. Despite these safeguards, US authorities may have access rights that do not correspond to European standards, and enforcing your rights there can be harder than within the EU. If you would rather avoid this, simply do not use the assistant — the rest of the site works without it — and write to me by post at the address given at the top of this page instead of by email."
+      "transfersDescription": "Vercel, OpenAI, Databricks (Neon) and Squarespace are established in the United States, and Google may also process data there, so your data can be transferred outside the EU/EEA. Vercel is certified under the EU-US Data Privacy Framework and processes data under its own terms and privacy policy. OpenAI and Databricks each offer a data processing agreement incorporating the European Commission's Standard Contractual Clauses; where a provider additionally holds a certification under the EU-US Data Privacy Framework, that certification applies as well. Squarespace and Google process emails sent to the contact address under their own terms and privacy policies. Despite these safeguards, US authorities may have access rights that do not correspond to European standards, and enforcing your rights there can be harder than within the EU. If you would rather avoid this, simply do not use the assistant — the rest of the site works without it — and write to me by post at the address given at the top of this page instead of by email."
     },
     "retention": {
       "title": "How long data is kept",
       "description": "I keep personal data only for as long as it is needed for the purpose it was collected for, or for as long as statutory retention duties require.",
       "serverLogs": "Hosting and request logs are kept by Vercel for the period set out in its own retention policy; I do not maintain separate access logs.",
       "chatSessions": "My server keeps an assistant conversation only for as long as it takes to answer the message. Nothing about the exchange remains on the server once the reply has been sent, unless you consented to it being stored.",
-      "chatRecords": "Conversations stored in the database with your consent are currently deleted manually during review rather than on a fixed automatic schedule. You can have yours removed at any time by writing to the address above; I will do so without undue delay.",
-      "feedback": "Feedback is kept until you ask for it to be removed or I delete it during review. Entries refused by the moderation check are deleted manually during review.",
+      "chatRecords": "Conversations stored in the database with your consent are deleted no later than 90 days after the last message. You can have yours removed at any time by writing to the address above; I will do so without undue delay.",
+      "feedback": "Feedback is kept until you ask for it to be removed or I delete it during review. Entries refused by the moderation check or by me are deleted no later than 90 days after they were refused.",
       "emails": "Emails you send me are deleted once your enquiry has been fully dealt with.",
       "browser": "Entries in your own browser remain until they expire, until you clear your browser storage, or until you use the deletion button on this page."
     },
@@ -660,13 +660,10 @@
   },
   "localeDetect": {
     "title": "Language Detected",
-    "browserLanguage": "Browser language",
     "browser": "Browser",
-    "switchedTo": "switched to",
     "dismiss": "Dismiss",
     "notSupported": "not supported",
-    "using": "using",
-    "serverDetected": "Server-side detected"
+    "using": "using"
   },
   "CookieBanner": {
     "title": "I value your privacy",
@@ -704,7 +701,6 @@
     "description": "Jump to a page, a section of the home page, a project, a blog post or a setting.",
     "placeholder": "Jump to a page, project or setting",
     "trigger": "Search",
-    "triggerLabel": "Search and jump ({shortcut})",
     "groups": {
       "pages": "Pages",
       "sections": "Home page sections",
