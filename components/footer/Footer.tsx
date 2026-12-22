@@ -14,7 +14,7 @@ import {
 import { contactEmail, contactEmailLink } from "@/data/main/contact";
 import { SiGithub, SiVercel } from "react-icons/si";
 import { Mail } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import VersionDisplay from "@/components/VersionDisplay";

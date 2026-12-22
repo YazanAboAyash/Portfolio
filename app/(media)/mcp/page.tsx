@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import { GitHubAskConsole } from "@/components/github";
 import { githubCopy } from "@/components/github/GitHub.constants";
 import { OG_IMAGE_SIZE } from "@/data/configs/seo";
-import { ogImagePath } from "@/lib/configs/seo";
+import { localizedUrl, ogImagePath } from "@/lib/configs/seo";
 
 const { title, description } = githubCopy.page;
 
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
   title: { absolute: `${title} | ColdByDefault` },
   description,
   alternates: {
-    canonical: "/mcp",
+    canonical: localizedUrl("/mcp", "en"),
   },
   openGraph: {
     title,
     description,
-    url: "/mcp",
+    url: localizedUrl("/mcp", "en"),
     type: "website",
     images: [{ url: ogImagePath("mcp"), ...OG_IMAGE_SIZE, alt: title }],
   },

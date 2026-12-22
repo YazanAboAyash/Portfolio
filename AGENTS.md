@@ -19,7 +19,7 @@ Features: blog, projects, products, about, portfolio MCP server ("Ask this site"
 | Framework  | Next.js 16.4, App Router, Turbopack (dev), Webpack (build)                     |
 | Language   | TypeScript 5 strict mode, React 19                                             |
 | Styling    | Tailwind CSS v4, Shadcn UI (`components/ui/` — never modify)                   |
-| i18n       | next-intl 4.11 · 5 locales: `en`, `de`, `es`, `fr`, `sv` · cookie-based        |
+| i18n       | next-intl 4.11 · 5 locales: `en`, `de`, `es`, `fr`, `sv` · language in the URL |
 | Database   | Prisma 7.8, WASM query engine, `@prisma/adapter-pg`, Neon PostgreSQL           |
 | Auth       | Bearer tokens or a stateless HMAC-SHA256 session cookie — no NextAuth          |
 | Proxy      | `proxy.ts` (root) — Next.js 16 renamed `middleware.ts` to `proxy.ts`           |
@@ -50,11 +50,11 @@ components/                 All UI — one folder per feature, always has index.
 
 data/                       Static data only — no runtime fetching (configs/, hubs/, main/)
 hooks/                      Global React hooks (use-chatbot, use-site-actions, use-feedback, use-blog-admin, ...)
-i18n/                       next-intl request config
+i18n/                       next-intl request config, locale routing helpers, localized Link
 lib/                        Shared utilities: security, blog-admin, feedback, github, mcp, site-actions
 messages/                   Translation JSON: en.json de.json es.json fr.json sv.json
 prisma/                     schema.prisma, migrations/
-proxy.ts                    Locale detection + legacy redirects; admin session helpers (NOT an auth gate)
+proxy.ts                    Language URLs (rewrite + redirects); admin session helpers (NOT an auth gate)
 types/                      All TypeScript types — global, never inside component folders
 public/assets/              Images, icons, use-case visuals
 scripts/                    check-i18n-keys.mjs
@@ -71,7 +71,7 @@ scripts/                    check-i18n-keys.mjs
 
 ## Authentication
 
-- `proxy.ts` only does locale detection, redirects and the page CSP. It is **not** an auth gate.
+- `proxy.ts` only does language URLs, redirects and the page CSP. It is **not** an auth gate.
 - Session helpers live in `lib/admin-session.ts`: `hasValidAdminSession(request)` (async), `setAdminSessionCookie()`, `clearAdminSessionCookie()`, `revokeAdminSessions()`
 - Cookie name: `PORTFOLIO_ADMIN_SESSION`, format `{randomId}.{issuedAt}.{hmacSig}` (HMAC over `v2.{randomId}.{issuedAt}`), 2h, signed with `ADMIN_TOKEN`
 - Logout is real: it sets the single `AdminAuthState` row's `sessionsValidAfter` to now, which ends every session issued before it on every device. Only a valid session can revoke; anyone else just has their cookie cleared. A failed DB read rejects the cookie (fails closed).
@@ -128,7 +128,9 @@ npm run deploy        # prisma migrate deploy && build
 
 ## i18n
 
-- Locale comes from the `PORTFOLIOVERSIONLATEST_LOCALE` cookie (default `de`); there is no `[locale]` route segment
+- The URL decides the language: German has the plain paths (`/about`), the others a prefix (`/en/about`). There is no `[locale]` route segment; `proxy.ts` rewrites `/en/about` to `/about` and passes the locale in the `x-locale` header. `/admin` and `/api` have no prefix
+- The `PORTFOLIOVERSIONLATEST_LOCALE` cookie (or `Accept-Language` on a first visit) only redirects plain URLs. Crawlers send neither and get German
+- Link to public pages with `Link` from `@/i18n/navigation`, compare paths with `useBasePathname()`, navigate with `useSiteActions()`. `next/link` would drop the prefix
 - Source of truth: `messages/en.json`
 - All 5 locales must have key parity (`npm run i18n:check`)
 - Use `useTranslations("Namespace")` in client components

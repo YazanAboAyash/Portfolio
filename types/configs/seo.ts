@@ -4,6 +4,7 @@
  * @version 7.x.x
  */
 
+import type { SupportedLocale } from "@/types/configs/i18n";
 import type { TwitterCardType } from "@/types/configs/metadata";
 
 export interface SEOConfig {
@@ -14,7 +15,6 @@ export interface SEOConfig {
   siteUrl: string;
   siteName: string;
   locale: string;
-  alternateLocales: string[];
   openGraph: {
     title: string;
     description: string;
@@ -50,47 +50,18 @@ export interface PageContent {
   path: string;
 }
 
-export interface LegalPageContent {
-  privacy: {
-    en: PageContent;
-    de: PageContent;
-  };
-  impressum: {
-    en: PageContent;
-    de: PageContent;
-  };
-}
-
-export interface MediaSectionContent {
-  about: {
-    en: PageContent;
-    de: PageContent;
-  };
-  blog: {
-    en: PageContent;
-    de: PageContent;
-  };
-  projects: {
-    en: PageContent;
-    de: PageContent;
-  };
-  feedback: {
-    en: PageContent;
-    de: PageContent;
-  };
-  aboutPortfolio: {
-    en: PageContent;
-    de: PageContent;
-  };
-}
-
 export type LegalPageType = "privacy" | "impressum";
-export type MediaSectionType =
-  | "about"
-  | "blog"
-  | "projects"
-  | "feedback"
-  | "aboutPortfolio";
+export type MediaSectionType = "about" | "blog" | "projects" | "feedback";
+
+export type LegalPageContent = Record<
+  LegalPageType,
+  Record<SupportedLocale, PageContent>
+>;
+
+export type MediaSectionContent = Record<
+  MediaSectionType,
+  Record<SupportedLocale, PageContent>
+>;
 
 /** A generated social preview image, served at `/og/<key>.png`. */
 export type OgImageKey =

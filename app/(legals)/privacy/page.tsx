@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { PrivacyControls } from "@/components/cookies";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 /**
  * The review date is fixed rather than `new Date()`. A notice that always claims

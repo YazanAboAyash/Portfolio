@@ -107,7 +107,7 @@ test.describe("Reem site actions", () => {
 
     await ask(page, "show me LogiX");
 
-    await expect.poll(() => new URL(page.url()).pathname).toBe("/projects");
+    await expect.poll(() => new URL(page.url()).pathname).toBe("/en/projects");
     await expect(page.locator("#work-product-2")).toHaveAttribute(
       "data-highlighted",
       "",
@@ -126,7 +126,7 @@ test.describe("Reem site actions", () => {
     ]);
     await page.goto("/about");
     await ask(page, "take me to the blog");
-    await expect.poll(() => new URL(page.url()).pathname).toBe("/blog");
+    await expect.poll(() => new URL(page.url()).pathname).toBe("/en/blog");
     await expect(actionChips(page)).toHaveText(["Opened Blog"]);
 
     await page.goto("/about");
@@ -134,7 +134,7 @@ test.describe("Reem site actions", () => {
 
     // The chip is restored, so the transcript is back, yet nothing moved
     await expect(actionChips(page)).toHaveText(["Opened Blog"]);
-    expect(new URL(page.url()).pathname).toBe("/about");
+    expect(new URL(page.url()).pathname).toBe("/en/about");
     expect(requests.count).toBe(1);
   });
 
@@ -150,7 +150,7 @@ test.describe("Reem site actions", () => {
 
     // onToolCall runs before the reply text arrives, so by now it has run
     await expect(page.getByText("Not going there.")).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe("/about");
+    expect(new URL(page.url()).pathname).toBe("/en/about");
     await expect(actionChips(page)).toHaveText(["Site action"]);
   });
 
@@ -173,6 +173,103 @@ test.describe("Reem site actions", () => {
         .getByRole("list", { name: "Auf der Seite erledigt" })
         .getByRole("listitem"),
     ).toHaveText(["Sprache: Deutsch"]);
+  });
+
+  for (const [label, calls] of [
+    [
+      "navigate, then switch",
+      [
+        { toolName: "navigate", input: { href: "/blog" } },
+        { toolName: "set_language", input: { locale: "de" } },
+      ],
+    ],
+    [
+      "switch, then navigate",
+      [
+        { toolName: "set_language", input: { locale: "de" } },
+        { toolName: "navigate", input: { href: "/blog" } },
+      ],
+    ],
+  ] satisfies [string, FakeToolCall[]][]) {
+    test(`does both in one turn: ${label}`, async ({ page }) => {
+      await fakeChat(page, calls);
+      await page.goto("/about");
+
+      await ask(page, "open the blog in German");
+
+      await expect.poll(() => new URL(page.url()).pathname).toBe("/blog");
+      await expect(page.locator("html")).toHaveAttribute("lang", "de");
+      await expect(page).toHaveTitle(/^Blog - Webentwicklung/);
+    });
+  }
+
+  test("keeps answering while the language switches", async ({ page }) => {
+    // A stream that pauses between the switch and the reply; page.route can
+    // only send a whole body at once, so fetch is replaced in the page.
+    await page.addInitScript(() => {
+      const original = window.fetch;
+      window.fetch = async (input, init) => {
+        const url = input instanceof Request ? input.url : String(input);
+        if (!url.endsWith("/api/chatbot") || init?.method !== "POST") {
+          return original(input, init);
+        }
+        const chunk = (value: unknown) =>
+          new TextEncoder().encode(`data: ${JSON.stringify(value)}\n\n`);
+        const body = new ReadableStream<Uint8Array>({
+          async start(controller) {
+            init.signal?.addEventListener("abort", () =>
+              controller.error(new DOMException("Aborted", "AbortError")),
+            );
+            const toolCallId = "call_0";
+            for (const value of [
+              { type: "start", messageId: "msg_slow" },
+              { type: "start-step" },
+              {
+                type: "tool-input-available",
+                toolCallId,
+                toolName: "set_language",
+                input: { locale: "de" },
+              },
+              {
+                type: "tool-output-available",
+                toolCallId,
+                output: { ok: true },
+              },
+              { type: "finish-step" },
+              { type: "start-step" },
+              { type: "text-start", id: "t" },
+              { type: "text-delta", id: "t", delta: "First half," },
+            ]) {
+              controller.enqueue(chunk(value));
+            }
+            await new Promise((resolve) => setTimeout(resolve, 3000));
+            for (const value of [
+              { type: "text-delta", id: "t", delta: " second half." },
+              { type: "text-end", id: "t" },
+              { type: "finish-step" },
+              { type: "finish" },
+            ]) {
+              controller.enqueue(chunk(value));
+            }
+            controller.close();
+          },
+        });
+        return new Response(body, {
+          headers: {
+            "Content-Type": "text/event-stream",
+            "x-vercel-ai-ui-message-stream": "v1",
+          },
+        });
+      };
+    });
+    await page.goto("/about");
+
+    await ask(page, "switch to German and keep talking");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.getByText("second half.")).toBeHidden();
+    await expect(page.getByText("First half, second half.")).toBeVisible();
+    await expect(page.getByRole("dialog")).toBeVisible();
   });
 });
 

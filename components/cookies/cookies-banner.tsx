@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { X, Cookie } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { useCookieConsent, useConsentActions } from "@/hooks/use-cookie-consent";
 
 export function CookiesBanner() {
@@ -88,14 +89,14 @@ export function CookiesBanner() {
                 </CardTitle>
                 <CardDescription className="text-xs text-gray-600 dark:text-gray-300 mt-1">
                   {t("description")}{" "}
-                  <a
+                  <Link
                     href="/privacy"
                     className="text-primary hover:underline"
                     onClick={handleClose}
                     aria-label={t("learnMoreAriaLabel")}
                   >
                     {t("learnMore")}
-                  </a>
+                  </Link>
                 </CardDescription>
               </div>
 

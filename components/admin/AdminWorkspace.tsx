@@ -8,6 +8,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Link as SiteLink } from "@/i18n/navigation";
 import { usePathname } from "next/navigation";
 import {
   ArrowLeft,
@@ -180,13 +181,13 @@ export function AdminWorkspace({ children }: AdminWorkspaceProps) {
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Button>
           </form>
-          <Link
+          <SiteLink
             href="/"
             className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             View website
-          </Link>
+          </SiteLink>
         </section>
       </div>
     );

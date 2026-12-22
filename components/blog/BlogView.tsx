@@ -13,7 +13,7 @@ import {
   type ReactNode,
 } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, Clock, Eye, Link2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";

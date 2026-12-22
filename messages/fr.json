@@ -660,13 +660,10 @@
   },
   "localeDetect": {
     "title": "Langue détectée",
-    "browserLanguage": "Langue du navigateur",
     "browser": "Navigateur",
-    "switchedTo": "changé en",
     "dismiss": "Fermer",
     "notSupported": "non supporté",
-    "using": "utilise",
-    "serverDetected": "Détecté côté serveur"
+    "using": "utilise"
   },
   "CookieBanner": {
     "title": "Je respecte votre vie privée",

@@ -6,7 +6,7 @@
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { BlogView } from "@/components/blog";
 import { generateBlogSEO } from "@/lib/configs/seo";
 import { getBlogBySlug } from "@/lib/hubs/blogs";
@@ -45,7 +45,6 @@ export async function generateMetadata({
 }: BlogPageProps): Promise<Metadata> {
   try {
     const { slug } = await params;
-    const locale = await getLocale();
     const blog = await getBlogBySlug(slug);
 
     if (!blog) {
@@ -55,7 +54,7 @@ export async function generateMetadata({
       };
     }
 
-    const seo = generateBlogSEO(blog, locale);
+    const seo = generateBlogSEO(blog);
 
     return {
       title: { absolute: seo.title },

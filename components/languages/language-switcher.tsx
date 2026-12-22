@@ -7,8 +7,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -16,8 +15,14 @@ import {
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import { Languages } from "lucide-react";
-import { LOCALE_NAMES, SUPPORTED_LOCALES } from "@/data/configs/i18n";
+import {
+  BROWSER_LANG_COOKIE,
+  LOCALE_NAMES,
+  SUPPORTED_LOCALES,
+} from "@/data/configs/i18n";
+import { useBasePathname } from "@/hooks/use-base-pathname";
 import { setLocalePreview } from "@/hooks/use-locale-preview";
+import { useSiteActions } from "@/hooks/use-site-actions";
 import type { SupportedLocale } from "@/types/configs/i18n";
 
 const languages: Record<string, { name: string }> = Object.fromEntries(
@@ -34,20 +39,8 @@ function getCookie(name: string): string | undefined {
     ?.split("=")[1];
 }
 
-function getInitialLocale(): string {
-  const cookieLocale = getCookie("PORTFOLIOVERSIONLATEST_LOCALE");
-  if (cookieLocale && languages[cookieLocale]) {
-    return cookieLocale;
-  }
-  if (typeof navigator !== "undefined") {
-    const browserLang = navigator.language.slice(0, 2);
-    return languages[browserLang] ? browserLang : "en";
-  }
-  return "en";
-}
-
 function getInitialBrowserLang(): string {
-  const cookieBrowserLang = getCookie("PORTFOLIOVERSIONLATEST_BROWSER_LANG");
+  const cookieBrowserLang = getCookie(BROWSER_LANG_COOKIE);
   // Prefer navigator.language over cookie if cookie is "unknown" (server couldn't detect)
   if (cookieBrowserLang && cookieBrowserLang !== "unknown")
     return cookieBrowserLang;
@@ -63,46 +56,26 @@ interface LanguageSwitcherProps {
 }
 
 const LanguageSwitcher = ({ className = "" }: LanguageSwitcherProps) => {
-  const router = useRouter();
-  const pathname = usePathname();
+  const { switchLocale } = useSiteActions();
+  const pathname = useBasePathname();
+  const currentLocale = useLocale();
   const t = useTranslations("Navigation");
 
-  // Use useSyncExternalStore for initial values from cookies/browser
-  const initialLocale = useSyncExternalStore(
-    emptySubscribe,
-    getInitialLocale,
-    () => "en",
-  );
-
-  const initialBrowserLang = useSyncExternalStore(
+  const browserLang = useSyncExternalStore(
     emptySubscribe,
     getInitialBrowserLang,
     () => "en",
   );
 
-  // State for user-changed values
-  const [locale, setLocale] = useState<string | null>(null);
   const [manuallySelected, setManuallySelected] = useState(false);
-
-  // Use state value if manually changed, otherwise use initial value
-  const currentLocale = locale ?? initialLocale;
-  const browserLang = initialBrowserLang;
   const isUnsupportedLang = !manuallySelected && !languages[browserLang];
   // Only the home page has the intro the preview rewrites.
   const canPreview = pathname === "/";
 
-  const changeLocale = (newLocale: string) => {
-    if (!languages[newLocale]) return;
-    setLocale(newLocale);
+  const changeLocale = (newLocale: SupportedLocale) => {
     setManuallySelected(true);
     setLocalePreview(null);
-    // Update cookie using a function to avoid direct mutation warning
-    const setCookie = (value: string) => {
-      document.cookie = value;
-    };
-    setCookie(`PORTFOLIOVERSIONLATEST_LOCALE=${newLocale}; path=/;`);
-    // Refresh current route to re-render server components with new locale
-    router.refresh();
+    switchLocale(newLocale);
   };
 
   const preview = (code: SupportedLocale) => {
@@ -170,14 +143,7 @@ const LanguageSwitcher = ({ className = "" }: LanguageSwitcherProps) => {
               currentLocale === key ? "font-bold" : ""
             }`}
           >
-            <span>
-              {LOCALE_NAMES[key]}
-              {locale === key && isUnsupportedLang && (
-                <span className="ml-2 text-xs font-normal text-muted-foreground">
-                  (Auto)
-                </span>
-              )}
-            </span>
+            <span>{LOCALE_NAMES[key]}</span>
             <span className="text-sm text-muted-foreground">
               {key.toUpperCase()}
             </span>

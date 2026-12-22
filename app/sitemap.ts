@@ -5,67 +5,43 @@
  */
 
 import type { MetadataRoute } from "next";
-import { BASE_CONFIG } from "@/data/configs/seo";
+import { SUPPORTED_LOCALES } from "@/data/configs/i18n";
+import { blogPostUrl, localizedUrl } from "@/lib/configs/seo";
 import { getBlogs } from "@/lib/hubs/blogs";
 
-const baseUrl = BASE_CONFIG.siteUrl;
+type Entry = Pick<
+  MetadataRoute.Sitemap[number],
+  "changeFrequency" | "priority"
+> & { path: string };
+
+/** Listed once per language. Their hreflang links are in each page's HTML. */
+const TRANSLATED_PAGES: Entry[] = [
+  { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/projects", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/feedback", changeFrequency: "weekly", priority: 0.5 },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/impressum", changeFrequency: "yearly", priority: 0.3 },
+];
+
+const ENGLISH_PAGES: Entry[] = [
+  { path: "/about-portfolio", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/mcp", changeFrequency: "monthly", priority: 0.6 },
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/projects`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about-portfolio`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/mcp`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/feedback`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/impressum`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
+    ...TRANSLATED_PAGES.flatMap(({ path, ...entry }) =>
+      SUPPORTED_LOCALES.map((locale) => ({
+        url: localizedUrl(path, locale),
+        ...entry,
+      })),
+    ),
+    ...ENGLISH_PAGES.map(({ path, ...entry }) => ({
+      url: localizedUrl(path, "en"),
+      ...entry,
+    })),
   ];
 
   try {
@@ -77,10 +53,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       sortOrder: "desc",
     });
 
-    // Generate blog post routes
+    // Each post once, in the language it is written in
     const blogRoutes: MetadataRoute.Sitemap = blogsResponse.blogs.map(
       (blog) => ({
-        url: `${baseUrl}/blog/${blog.slug}`,
+        url: blogPostUrl(blog.slug, blog.language),
         lastModified: new Date(blog.updatedAt),
         changeFrequency: "monthly" as const,
         priority: 0.6,

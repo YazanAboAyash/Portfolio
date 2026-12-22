@@ -6,7 +6,7 @@
 
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useId, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { SiGithub, SiNpm } from "react-icons/si";

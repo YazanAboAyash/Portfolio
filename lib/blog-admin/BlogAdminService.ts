@@ -21,6 +21,8 @@ import {
 } from "@/lib/blog-admin/BlogValidationService";
 import { BlogUtilityService } from "@/lib/blog-admin/BlogUtilityService";
 import { BlogQueryService } from "@/lib/blog-admin/BlogQueryService";
+import { blogPostUrl } from "@/lib/configs/seo";
+import { submitToIndexNow } from "@/lib/indexnow";
 import { indexBlog } from "@/lib/rag/indexer";
 
 // Rate limiter for admin operations
@@ -38,6 +40,19 @@ function scheduleBlogIndexing(blogId: string): void {
       console.error(`[rag] indexing blog ${blogId} failed:`, error);
     }
   });
+}
+
+/**
+ * Reports a change to IndexNow once the response has been sent. Takes the post
+ * before and after it, so a new slug or language, unpublishing and deleting
+ * report the old URL too. Versions that were not public are skipped.
+ */
+function scheduleIndexNow(...versions: (Blog | null)[]): void {
+  const urls = new Set<string>();
+  for (const blog of versions) {
+    if (blog?.isPublished) urls.add(blogPostUrl(blog.slug, blog.language));
+  }
+  if (urls.size > 0) after(() => submitToIndexNow([...urls]));
 }
 
 export class BlogAdminService {
@@ -90,6 +105,7 @@ export class BlogAdminService {
     try {
       const blog = await BlogQueryService.createBlog(data);
       scheduleBlogIndexing(blog.id);
+      scheduleIndexNow(blog);
       return blog;
     } catch (error) {
       BlogUtilityService.handleBlogError(error, "create blog");
@@ -113,8 +129,10 @@ export class BlogAdminService {
     }
 
     try {
+      const previous = await BlogQueryService.getAdminBlogById(id);
       const blog = await BlogQueryService.updateBlog(id, data);
       scheduleBlogIndexing(blog.id);
+      scheduleIndexNow(previous, blog);
       return blog;
     } catch (error) {
       BlogUtilityService.handleBlogError(error, "update blog");
@@ -128,7 +146,9 @@ export class BlogAdminService {
     BlogValidationService.validateAdminAccess(context);
 
     try {
+      const previous = await BlogQueryService.getAdminBlogById(id);
       await BlogQueryService.deleteBlog(id);
+      scheduleIndexNow(previous);
     } catch (error) {
       BlogUtilityService.handleBlogError(error, "delete blog");
     }

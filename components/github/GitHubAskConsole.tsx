@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { m, useInView, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, Check, Copy, Cpu } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { RevealGroup, RevealItem } from "@/components/visuals";

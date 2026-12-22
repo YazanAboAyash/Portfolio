@@ -18,14 +18,14 @@ import {
   Search,
 } from "lucide-react";
 import { ModeToggle } from "@/components/theme/theme-toggle";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import LanguageSwitcher from "@/components/languages/language-switcher";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { contactSectionHref } from "@/data/main/contact";
 import { feedbackHref } from "@/data/configs/feedback";
+import { useBasePathname } from "@/hooks/use-base-pathname";
 import { useIsApplePlatform } from "@/hooks/use-search-palette";
 
 interface NavItem {
@@ -98,7 +98,7 @@ function isCurrent(pathname: string, href: string) {
 }
 
 export function DesktopNavigation({ navItems }: { navItems: NavItem[] }) {
-  const pathname = usePathname();
+  const pathname = useBasePathname();
 
   return (
     <ul className="hidden items-center gap-6 lg:flex">
@@ -181,7 +181,7 @@ export function MobileNavigation({
   contactCTA,
 }: MobileNavigationProps) {
   const t = useTranslations("Navigation");
-  const pathname = usePathname();
+  const pathname = useBasePathname();
 
   return (
     <SheetContent

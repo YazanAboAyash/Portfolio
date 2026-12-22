@@ -660,13 +660,10 @@
   },
   "localeDetect": {
     "title": "Språk identifierat",
-    "browserLanguage": "Webbläsarspråk",
     "browser": "Webbläsare",
-    "switchedTo": "bytt till",
     "dismiss": "Stäng",
     "notSupported": "stöds ej",
-    "using": "använder",
-    "serverDetected": "Identifierat på serversidan"
+    "using": "använder"
   },
   "CookieBanner": {
     "title": "Jag värdesätter din integritet",

@@ -7,7 +7,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Mail } from "lucide-react";
 import { contactEmailLink } from "@/data/main/contact";

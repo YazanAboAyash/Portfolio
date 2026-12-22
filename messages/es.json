@@ -660,13 +660,10 @@
   },
   "localeDetect": {
     "title": "Idioma detectado",
-    "browserLanguage": "Idioma del navegador",
     "browser": "Navegador",
-    "switchedTo": "cambiado a",
     "dismiss": "Cerrar",
     "notSupported": "no soportado",
-    "using": "usando",
-    "serverDetected": "Detectado del servidor"
+    "using": "usando"
   },
   "CookieBanner": {
     "title": "Valoro tu privacidad",
