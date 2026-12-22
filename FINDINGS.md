@@ -14,10 +14,7 @@ Bugs and ideas noticed while working on something else. Not fixed yet.
 - The contact mailbox stays on Squarespace forwarding to a private Gmail account, without a data
   processing agreement (owner decision, 2026-12-22). `/privacy` names both providers, and an
   email provider probably doesn't need such an agreement in Germany (not fully settled).
-- The site runs on Vercel Hobby, but Vercel's data processing agreement covers only Pro and
-  Enterprise, so `Privacy.recipients.transfersDescription` is misleading in all five languages.
-  Correct the sentence or move to Pro.
-- Feedback that is still pending has no fixed retention period.
+- Feedback that is still pending has no fixed retention period (owner decision, 2026-12-22).
 
 ## SEO
 
