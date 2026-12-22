@@ -454,8 +454,8 @@
       "description": "Conservo los datos personales únicamente durante el tiempo necesario para la finalidad para la que se recogieron o mientras lo exijan las obligaciones legales de conservación.",
       "serverLogs": "Los registros de alojamiento y de peticiones los conserva Vercel durante el plazo fijado en su propia política de conservación; yo no mantengo registros de acceso separados.",
       "chatSessions": "Mi servidor conserva una conversación del asistente únicamente durante el tiempo necesario para responder al mensaje. Una vez enviada la respuesta, no queda nada del intercambio en el servidor, salvo que usted haya consentido su almacenamiento.",
-      "chatRecords": "Las conversaciones almacenadas en la base de datos con su consentimiento se eliminan actualmente de forma manual durante una revisión, y no según un calendario automático fijo. Puede solicitar su eliminación en cualquier momento escribiendo a la dirección indicada arriba; lo haré sin dilación indebida.",
-      "feedback": "Las opiniones se conservan hasta que solicite su eliminación o las borre durante la revisión. Las entradas rechazadas por la moderación se eliminan manualmente durante la revisión.",
+      "chatRecords": "Las conversaciones almacenadas en la base de datos con su consentimiento se eliminan a más tardar 90 días después del último mensaje. Puede solicitar su eliminación en cualquier momento escribiendo a la dirección indicada arriba; lo haré sin dilación indebida.",
+      "feedback": "Las opiniones se conservan hasta que solicite su eliminación o las borre durante la revisión. Las entradas rechazadas por la moderación o por mí se eliminan a más tardar 90 días después de su rechazo.",
       "emails": "Los correos que me envíe se eliminan una vez atendida por completo su consulta.",
       "browser": "Las entradas de su propio navegador permanecen hasta que caducan, hasta que borre el almacenamiento de su navegador o hasta que utilice el botón de eliminación de esta página."
     },

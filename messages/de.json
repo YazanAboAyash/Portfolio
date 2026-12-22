@@ -454,8 +454,8 @@
       "description": "Ich speichere personenbezogene Daten nur so lange, wie es für den Zweck der Erhebung erforderlich ist oder gesetzliche Aufbewahrungspflichten es verlangen.",
       "serverLogs": "Hosting- und Anfrageprotokolle werden von Vercel für den in dessen eigener Aufbewahrungsrichtlinie festgelegten Zeitraum gespeichert; eigene Zugriffsprotokolle führe ich nicht.",
       "chatSessions": "Mein Server hält eine Assistenten-Unterhaltung nur so lange vor, wie die Beantwortung der Nachricht dauert. Nach dem Versand der Antwort verbleibt nichts von dem Austausch auf dem Server, sofern Sie der Speicherung nicht zugestimmt haben.",
-      "chatRecords": "Mit Ihrer Einwilligung in der Datenbank gespeicherte Unterhaltungen werden derzeit im Rahmen einer manuellen Durchsicht gelöscht und nicht nach einem festen automatischen Zeitplan. Sie können die Löschung jederzeit unter der oben genannten Adresse verlangen; ich komme dem unverzüglich nach.",
-      "feedback": "Feedback wird aufbewahrt, bis Sie die Löschung verlangen oder ich es bei der Durchsicht lösche. Von der Moderation abgelehnte Einträge werden bei der manuellen Durchsicht gelöscht.",
+      "chatRecords": "Mit Ihrer Einwilligung in der Datenbank gespeicherte Unterhaltungen werden spätestens 90 Tage nach der letzten Nachricht gelöscht. Sie können die Löschung jederzeit unter der oben genannten Adresse verlangen; ich komme dem unverzüglich nach.",
+      "feedback": "Feedback wird aufbewahrt, bis Sie die Löschung verlangen oder ich es bei der Durchsicht lösche. Von der Moderation oder von mir abgelehnte Einträge werden spätestens 90 Tage nach der Ablehnung gelöscht.",
       "emails": "E-Mails, die Sie mir senden, werden gelöscht, sobald Ihre Anfrage abschließend bearbeitet ist.",
       "browser": "Einträge in Ihrem eigenen Browser bleiben bestehen, bis sie ablaufen, bis Sie Ihren Browserspeicher leeren oder bis Sie die Löschschaltfläche auf dieser Seite verwenden."
     },

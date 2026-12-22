@@ -454,8 +454,8 @@
       "description": "Jag sparar personuppgifter endast så länge det behövs för det ändamål de samlades in för, eller så länge lagstadgade lagringsskyldigheter kräver det.",
       "serverLogs": "Drift- och anropsloggar sparas av Vercel under den tid som anges i deras egen lagringspolicy; jag för inga separata åtkomstloggar.",
       "chatSessions": "Min server behåller en assistentkonversation endast så länge det tar att besvara meddelandet. När svaret har skickats finns ingenting av utbytet kvar på servern, såvida du inte har samtyckt till lagring.",
-      "chatRecords": "Konversationer som med ditt samtycke sparats i databasen raderas för närvarande manuellt vid genomgång, inte enligt ett fast automatiskt schema. Du kan när som helst begära radering genom att skriva till adressen ovan; jag gör det utan onödigt dröjsmål.",
-      "feedback": "Feedback sparas tills du begär att den tas bort eller jag raderar den vid granskning. Inlägg som avvisats av modereringen raderas manuellt vid granskning.",
+      "chatRecords": "Konversationer som med ditt samtycke sparats i databasen raderas senast 90 dagar efter det sista meddelandet. Du kan när som helst begära radering genom att skriva till adressen ovan; jag gör det utan onödigt dröjsmål.",
+      "feedback": "Feedback sparas tills du begär att den tas bort eller jag raderar den vid granskning. Inlägg som avvisats av modereringen eller av mig raderas senast 90 dagar efter att de avvisats.",
       "emails": "E-post som du skickar till mig raderas när din förfrågan har hanterats färdigt.",
       "browser": "Poster i din egen webbläsare finns kvar tills de löper ut, tills du rensar din webbläsarlagring, eller tills du använder raderingsknappen på den här sidan."
     },

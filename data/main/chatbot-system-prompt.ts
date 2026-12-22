@@ -47,7 +47,7 @@ export const REEM_FACTS = {
     serverSide:
       "The server does not keep the conversation after answering, unless the visitor accepted the consent prompt.",
     withConsent:
-      "Only if the visitor accepted: messages, timestamps, a shortened IP address, browser language and browser identification are stored in Yazan's database, to measure answer quality — never for advertising or profiling. Stored conversations are deleted on request by email.",
+      "Only if the visitor accepted: messages, timestamps, a shortened IP address, browser language and browser identification are stored in Yazan's database, to measure answer quality — never for advertising or profiling. Stored conversations are deleted no later than 90 days after the last message, or earlier on request by email.",
     openai:
       "Requests are marked so OpenAI does not store them or train on them, but OpenAI may retain API data for a limited period for abuse monitoring under its own terms.",
     advice:
