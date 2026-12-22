@@ -704,7 +704,6 @@
     "description": "Gå till en sida, en del av startsidan, ett projekt, ett blogginlägg eller en inställning.",
     "placeholder": "Gå till en sida, ett projekt eller en inställning",
     "trigger": "Sök",
-    "triggerLabel": "Sök och gå ({shortcut})",
     "groups": {
       "pages": "Sidor",
       "sections": "Delar av startsidan",

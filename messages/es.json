@@ -704,7 +704,6 @@
     "description": "Ve a una página, una sección de la página de inicio, un proyecto, una entrada del blog o un ajuste.",
     "placeholder": "Ir a una página, proyecto o ajuste",
     "trigger": "Buscar",
-    "triggerLabel": "Buscar e ir ({shortcut})",
     "groups": {
       "pages": "Páginas",
       "sections": "Secciones de inicio",

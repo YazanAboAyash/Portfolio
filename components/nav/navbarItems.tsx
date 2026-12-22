@@ -129,13 +129,17 @@ export function SearchTrigger({ onOpen }: { onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      aria-label={t("triggerLabel", { shortcut })}
       aria-keyshortcuts={isApple ? "Meta+K" : "Control+K"}
       className={NAV_TOOL}
     >
       <Search className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
-      <span className="hidden xl:inline">{t("trigger")}</span>
-      <kbd className="hidden bg-surface px-1.5 py-0.5 font-sans text-[0.8125rem] font-medium lg:inline">
+      {/* The visible word is the accessible name at every width, so the two
+          always match (WCAG 2.5.3); aria-keyshortcuts announces the shortcut */}
+      <span className="sr-only xl:not-sr-only">{t("trigger")}</span>
+      <kbd
+        aria-hidden="true"
+        className="hidden bg-surface px-1.5 py-0.5 font-sans text-[0.8125rem] font-medium lg:inline"
+      >
         {shortcut}
       </kbd>
     </button>

@@ -127,10 +127,14 @@ const LanguageSwitcher = ({ className = "" }: LanguageSwitcherProps) => {
         <button
           type="button"
           className={`inline-flex h-10 min-w-10 cursor-pointer items-center justify-center gap-1.5 px-3 text-[0.9375rem] font-semibold transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${className}`}
-          aria-label={t("languageCurrent", { language: getCurrentName() })}
         >
           <Languages className="h-4 w-4" aria-hidden="true" />
-          <span aria-hidden="true">{currentLocale.toUpperCase()}</span>
+          {/* The name starts with the visible code, so it matches what sighted
+              voice-control users say (WCAG 2.5.3) */}
+          <span>{currentLocale.toUpperCase()}</span>
+          <span className="sr-only">
+            , {t("languageCurrent", { language: getCurrentName() })}
+          </span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent

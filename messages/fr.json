@@ -704,7 +704,6 @@
     "description": "Allez à une page, une section de l'accueil, un projet, un article de blog ou un réglage.",
     "placeholder": "Aller à une page, un projet ou un réglage",
     "trigger": "Rechercher",
-    "triggerLabel": "Rechercher et aller ({shortcut})",
     "groups": {
       "pages": "Pages",
       "sections": "Sections de l'accueil",

@@ -704,7 +704,6 @@
     "description": "Jump to a page, a section of the home page, a project, a blog post or a setting.",
     "placeholder": "Jump to a page, project or setting",
     "trigger": "Search",
-    "triggerLabel": "Search and jump ({shortcut})",
     "groups": {
       "pages": "Pages",
       "sections": "Home page sections",

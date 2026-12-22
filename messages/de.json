@@ -704,7 +704,6 @@
     "description": "Springe zu einer Seite, einem Abschnitt der Startseite, einem Projekt, einem Blogbeitrag oder einer Einstellung.",
     "placeholder": "Zu Seite, Projekt oder Einstellung springen",
     "trigger": "Suche",
-    "triggerLabel": "Suchen und springen ({shortcut})",
     "groups": {
       "pages": "Seiten",
       "sections": "Abschnitte der Startseite",

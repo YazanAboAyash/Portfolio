@@ -98,7 +98,7 @@ export function PrivacyControls() {
             onClick={handleClearChatData}
             size="sm"
             variant="outline"
-            className="h-auto min-h-8 whitespace-normal py-1.5 text-left"
+            className="h-auto min-h-8 max-w-full whitespace-normal py-1.5 text-left"
           >
             <Trash2 className="w-4 h-4 mr-1" aria-hidden="true" />
             {t("clearChatData")}

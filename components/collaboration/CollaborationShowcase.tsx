@@ -112,9 +112,10 @@ export function CollaborationShowcase({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-2 bg-primary px-5 text-sm font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-                  aria-label={tProject("visitSite")}
                 >
+                  {/* Visible text first, so the name matches it (WCAG 2.5.3) */}
                   buettelborn.de
+                  <span className="sr-only">, {tProject("visitSite")}</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
